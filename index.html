@@ -466,7 +466,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 @media print{.topbar,.actionbar,.tabs,.side-nav{display:none!important}}
 
 /* ================= video mode ================= */
-#view-video .lead,#view-script .lead{max-width:74ch}
+#view-video .lead{max-width:74ch}
 .vstart{margin:20px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow)}
 .vstart-main{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn-lg{padding:14px 24px;font-size:17px;border-radius:14px}
@@ -478,7 +478,6 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .vnote>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .vnote p{margin:4px 0;font-size:14px;color:var(--ink-2)}
 .vnote code{font-family:var(--font-mono);font-size:.9em;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px}
-#scriptList{margin-top:22px;display:flex;flex-direction:column;gap:14px}
 .sc{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:16px 18px}
 .sc-h{display:flex;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
 .sc-n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font:700 14px/30px var(--font-en);text-align:center}
@@ -672,7 +671,6 @@ body.vxing{overflow:hidden}
       <button class="tab" role="tab" data-view="quiz" aria-selected="false">تدريب</button>
       <button class="tab" role="tab" data-view="glossary" aria-selected="false">المعجم</button>
       <button class="tab" role="tab" data-view="video" aria-selected="false">فيديو</button>
-      <button class="tab" role="tab" data-view="script" aria-selected="false">السكريبت</button>
       <button class="tab" role="tab" data-view="progress" aria-selected="false">تقدمي</button>
     </div>
   </div>
@@ -1741,17 +1739,7 @@ print(r)</code></pre>
   </div>
 </section>
 
-<section class="view" id="view-script">
-  <div class="wrap">
-    <header class="vh">
-      <h1>السكريبت</h1>
-      <p class="h-en">The narration, written out</p>
-    </header>
-    <p class="lead ar">ده الكلام اللي بيتقال في كل قسم، جملة في السطر. لو عايز تحط صوتك إنت بدل الصوت الجاهز، اقرأ من هنا: كل سطر هو سطر تعليق واحد على الشاشة.</p>
-    <p class="lead en">This is what each section says, one sentence per line. Read from here to record it in your own voice; each line is one caption on screen.</p>
-    <div id="scriptList"></div>
-  </div>
-</section>
+
 
 <div class="vx" id="vx" hidden>
   <div class="vx-prog"><i id="vxProg"></i></div>
@@ -5264,17 +5252,6 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catc
     open(sel ? (parseInt(sel.value, 10) || 0) : 0);
   });
 
-  function renderScript(){
-    const box = $('#scriptList'); if(!box || box.dataset.done) return;
-    box.dataset.done = '1';
-    box.innerHTML = SECTIONS.map(s => {
-      const lines = NARRATION[s.id] || [];
-      return '<div class="sc"><div class="sc-h"><span class="sc-n">' + s.n + '</span>' +
-        '<div class="sc-t"><h3>' + s.ar + '</h3><p>' + s.en + '</p></div>' +
-        '<button class="sc-copy" data-sec="' + s.id + '">انسخ</button></div>' +
-        '<ol>' + lines.map(l => '<li>' + l + '</li>').join('') + '</ol></div>';
-    }).join('');
-  }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('.sc-copy'); if(!b) return;
@@ -5293,8 +5270,6 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catc
     VX.totalDur = SECTIONS.reduce((a, s) => a + ((CUES[s.id] && CUES[s.id].dur) || estDur(s.id)), 0);
   }).catch(() => {});
 
-  renderScript();
-  document.addEventListener('click', e => { if(e.target.closest('[data-view="script"]')) renderScript(); });
   window.VXMODE = { open, close };
 })();
 </script>

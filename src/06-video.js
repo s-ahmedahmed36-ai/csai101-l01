@@ -324,17 +324,6 @@
     open(sel ? (parseInt(sel.value, 10) || 0) : 0);
   });
 
-  function renderScript(){
-    const box = $('#scriptList'); if(!box || box.dataset.done) return;
-    box.dataset.done = '1';
-    box.innerHTML = SECTIONS.map(s => {
-      const lines = NARRATION[s.id] || [];
-      return '<div class="sc"><div class="sc-h"><span class="sc-n">' + s.n + '</span>' +
-        '<div class="sc-t"><h3>' + s.ar + '</h3><p>' + s.en + '</p></div>' +
-        '<button class="sc-copy" data-sec="' + s.id + '">انسخ</button></div>' +
-        '<ol>' + lines.map(l => '<li>' + l + '</li>').join('') + '</ol></div>';
-    }).join('');
-  }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('.sc-copy'); if(!b) return;
@@ -353,8 +342,6 @@
     VX.totalDur = SECTIONS.reduce((a, s) => a + ((CUES[s.id] && CUES[s.id].dur) || estDur(s.id)), 0);
   }).catch(() => {});
 
-  renderScript();
-  document.addEventListener('click', e => { if(e.target.closest('[data-view="script"]')) renderScript(); });
   window.VXMODE = { open, close };
 })();
 </script>
