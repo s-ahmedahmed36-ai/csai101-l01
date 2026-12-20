@@ -1,0 +1,5 @@
+Before we start on anything, let's look at the whole lecture from above.
+The lecture is called First Program, and its agenda has eight parts, in order.
+Hardware and software, how to write a program, substitution, memory, input and output, arithmetic expressions, the first program, and sample programs.
+Each of those parts has its own section on this site, in the same order.
+One small thing that matters: the agenda puts the first program before memory, but memory has to come first, because a variable must exist before a program uses it.

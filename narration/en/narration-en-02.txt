@@ -1,0 +1,31 @@
+Right, let's start from the very beginning, and without any big words.
+A computer is a machine, but not one machine: it is five units working together.
+The lecture splits it into two big halves: hardware, which is everything you can touch.
+And software, which is the instructions that tell the hardware what to do.
+Hardware itself is split into five units, and that is the most important idea in the whole lecture.
+First: the Input Unit. It takes input from the user, translates it, and sends it to the processor.
+Examples: the keyboard, the mouse, the joystick, and the microphone.
+Second: the Output Unit. It shows what has been computed to the outside world.
+Examples: the screen, the printer, the speaker, and the projector, and that includes ordinary printers and 3D printers.
+Third: the Arithmetic and Logic Unit, the ALU. This is the part that actually computes.
+It reads the operands from memory, performs the operation, and puts the result back in memory.
+Fourth: the Memory Unit. It stores the programs and the data.
+It has two kinds: primary memory and secondary memory.
+Fifth and last: the Control Unit. It coordinates the work of every other unit.
+It is the nerve center: it sends control signals to each unit and checks what state it is in.
+Inside the processor there are two things: the Control Unit and the ALU.
+The two of them talk to each other, and to the rest of the units, over the Bus.
+The Bus is just a road that the data travels along between the units.
+Now, the mistake that comes up again and again in exams: people mix up the ALU and the Control Unit.
+The ALU computes. The Control Unit coordinates and sends signals. One does the work, the other directs it.
+And the last thing in this section: a program, or software, is a sequence of instructions.
+The computer executes a specific set of instructions, one at a time. Not everything at once.
+There is another table in the same section, and it matters: the five capabilities a computer has.
+First capability: it takes input. From the keyboard into memory.
+Second: it displays output. From memory to the screen.
+Third: it evaluates an arithmetic expression, with multiplication, division, addition and subtraction.
+Fourth: it evaluates a logical expression, decides, and picks a path. That is if.
+Fifth: it repeats instructions. That is a loop.
+The table ties the theory to what a program actually does.
+And one last note: the operator list gives multiplication, division, addition and subtraction, without power and without floor division.
+Those come later, with the arithmetic section, and the list here is exactly those four.

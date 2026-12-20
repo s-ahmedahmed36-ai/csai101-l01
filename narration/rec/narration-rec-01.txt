@@ -1,0 +1,5 @@
+قبل ما نبدأ في أي حاجة، خلينا نشوف المحاضرة كلها من فوق.
+المحاضرة اسمها First Program، وأجندتها فيها تمانية أجزاء بالترتيب.
+Hardware and software، وإزاي تكتب program، والـ substitution، والـ memory، والـ input و output، والـ arithmetic expressions، وأول program، و sample programs.
+وكل جزء من دول ليه قسم في الموقع، بنفس الترتيب.
+وحاجة صغيرة بس مهمة: الأجندة بتحط أول program قبل الـ memory، لكن الـ memory لازم تيجي الأول، لأن الـ variable لازم تكون موجودة قبل ما الـ program يستخدمها.
