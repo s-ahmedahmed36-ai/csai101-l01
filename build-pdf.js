@@ -186,7 +186,7 @@ const html = `<!doctype html>
     <p class="cover-name">Ahmed Gamaa</p>
     <p class="cover-name-ar">دليل مذاكرة شخصي · مبني على شرائح المحاضرة</p>
     <div class="cover-foot">
-      <span>٣٩ شريحة · ٨ أقسام · ١٥٠ سؤال · معجم مصطلحات</span>
+      <span>٣٩ شريحة · ٩ أقسام · ١٥٠ سؤال · معجم مصطلحات</span>
       <span class="r">CSAI 101 L01</span>
     </div>
   </div>
@@ -203,7 +203,7 @@ const html = `<!doctype html>
 </section>
 
 <section class="p-sec"><h2 class="ph">المحاضرة<span class="ph-en">The lecture, section by section</span></h2>
-<p class="ph-sub">كل الأقسام، النقاط، الرسومات، الكود والمصايد — من الشرائح 3 إلى 39.</p></section>
+<p class="ph-sub">كل الأقسام، النقاط، الرسومات، الكود والمصايد — من الشرائح 1 إلى 39.</p></section>
 
 ${articles.join('\n')}
 

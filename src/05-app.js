@@ -9,6 +9,8 @@ const TYPE_AR = {recall:'استرجاع', trace:'تتبّع', error:'اكتشف 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ARD='٠١٢٣٤٥٦٧٨٩';
+const arn = n => String(n).replace(/[0-9]/g, d => ARD[+d]);
 const splitBi = s => { const i = String(s).indexOf('|'); return i<0 ? [String(s),''] : [String(s).slice(0,i), String(s).slice(i+1)]; };
 const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
 
@@ -82,6 +84,7 @@ function poolFor(mode, sec, len){
 
 function buildSession(mode, sec, len){
   let pool = poolFor(mode, sec, len);
+  if(!pool.length){ alert('القسم ده ملخّص للمحاضرة ومفيش عليه أسئلة. اختار قسم من الأقسام اللي عليها أسئلة.'); return; }
   if(mode==='wrong'){ shuffle(pool); pool = pool.slice(0,20); }
   else if(mode==='full'){ shuffle(pool); }
   else { shuffle(pool); pool = pool.slice(0, len||25); }
@@ -199,7 +202,7 @@ function renderResults(total,right,pct,bySec){
     brk.appendChild(row);
   });
   const wrongs = S.results.filter(r=>!r.ok);
-  $('#wrongCount').textContent = wrongs.length;
+  $('#wrongCount').textContent = arn(wrongs.length);
   const list=$('#reviewList'); list.innerHTML='';
   if(!wrongs.length){ list.innerHTML='<div class="empty">مفيش ولا غلطة. جرّب جلسة أكبر أو قسم تاني.</div>'; }
   wrongs.forEach(r=>{
@@ -229,7 +232,8 @@ $$('.mode').forEach(b=>b.addEventListener('click',()=>{
 $('#lenBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-len]'); if(b) buildSession('mixed', null, +b.dataset.len); });
 $('#secBtns').innerHTML = SECTIONS.map(s=>{
   const n = QUESTIONS.filter(q=>q.s===s.id).length;
-  return '<button data-sec="'+s.id+'"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">'+n+'</span></button>';
+  if(!n) return '<button data-sec="'+s.id+'" class="off" disabled aria-disabled="true"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">مفيش أسئلة</span></button>';
+  return '<button data-sec="'+s.id+'"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">'+arn(n)+' سؤال</span></button>';
 }).join('');
 $('#secBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-sec]'); if(b) buildSession('section', b.dataset.sec); });
 $('#againBtn').addEventListener('click',()=>{ $('#quizDone').style.display='none'; $('#quizHome').style.display='block'; window.scrollTo({top:0,behavior:'instant'}); });
@@ -284,7 +288,7 @@ $('#resetBtn').addEventListener('click',()=>{ if(confirm('هتمسح كل الت
 let G_STATE = {q:'', g:'all'};
 function renderGlossary(){
   const body = $('#gBody'); if(!body) return;
-  $('#gCount').textContent = GLOSSARY.length + ' terms';
+  $('#gCount').textContent = arn(GLOSSARY.length) + ' مصطلح';
   if(!$('#gChips').childElementCount){
     const mk = (id,label)=>'<button class="gchip" data-g="'+id+'" aria-pressed="'+(id==='all')+'">'+label+'</button>';
     $('#gChips').innerHTML = mk('all','الكل') + GGROUPS.map(g=>mk(g.id,g.ar)).join('');
@@ -312,12 +316,12 @@ function renderGlossary(){
     html += '</div>';
   });
   body.innerHTML = total ? html : '<div class="empty">مفيش مصطلح بالكلمة دي. جرّب كلمة تانية.</div>';
-  if(q) $('#gCount').textContent = total + ' / ' + GLOSSARY.length;
+  if(q) $('#gCount').textContent = arn(total) + ' من ' + arn(GLOSSARY.length);
 }
 
 /* ============ boot ============ */
 applyTheme(STORE.theme||'auto');
-$('#bankCount').textContent = QUESTIONS.length+' questions';
+$('#bankCount').textContent = arn(QUESTIONS.length)+' سؤال';
 $$('pre code.py').forEach(highlight);
 navInit();
 const h=(location.hash||'').replace('#','');

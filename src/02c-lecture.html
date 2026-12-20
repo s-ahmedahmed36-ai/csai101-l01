@@ -188,15 +188,16 @@ print(r)</code></pre>
       <nav class="side-nav" aria-label="أقسام المحاضرة">
         <h3>أقسام المحاضرة</h3>
         <ol id="sideNav">
+          <li><a href="#s0">خطة المحاضرة</a></li>
           <li><a href="#s1">الهاردوير والسوفتوير</a></li>
-          <li><a href="#s2">إزاي تكتب برنامج؟ الخوارزميات</a></li>
+          <li><a href="#s2">الخوارزميات وإزاي تكتب برنامج</a></li>
           <li><a href="#s3">التعويض</a></li>
           <li><a href="#s4">الذاكرة والمتغيرات والأنواع</a></li>
           <li><a href="#s5">الإدخال والإخراج</a></li>
           <li><a href="#s6">التعابير الحسابية</a></li>
           <li><a href="#s7">أول برنامج</a></li>
           <li><a href="#s8">برامج نموذجية</a></li>
-          <li><a href="#s9">ملاحظات على الشرائح</a></li>
+          <li class="appx"><a href="#s9">ملاحظات على الشرائح</a></li>
         </ol>
       </nav>
     </aside>
@@ -216,28 +217,28 @@ print(r)</code></pre>
     </p>
 
     <div class="modes">
+      <button class="mode primary" data-mode="section">
+        <span class="mt">تدريب بقسم <span class="mh">ابدأ من هنا</span></span>
+        <span class="md">اختار قسم وركّز عليه، وبعد كل سؤال تشوف الشرح والشريحة.
+          <span class="en">Practice one section at a time; every answer shows its explanation and slide.</span>
+        </span>
+      </button>
       <button class="mode" data-mode="mixed">
-        <span class="mt"><span aria-hidden="true">◎</span> امتحان مختلط</span>
+        <span class="mt">امتحان مختلط</span>
         <span class="md">أسئلة من كل الأقسام عشوائي، وتصحيح في الآخر.
           <span class="en">Mixed test: random questions from every section, graded at the end.</span>
         </span>
       </button>
-      <button class="mode" data-mode="section">
-        <span class="mt"><span aria-hidden="true">▤</span> تدريب بقسم</span>
-        <span class="md">اختار قسم وركّز عليه.
-          <span class="en">Practice one section at a time.</span>
+      <button class="mode" data-mode="full">
+        <span class="mt">الـ ١٥٠ كلهم</span>
+        <span class="md">الجلسة الكاملة، زي امتحان.
+          <span class="en">All 150 in one run, like an exam.</span>
         </span>
       </button>
       <button class="mode" data-mode="wrong">
-        <span class="mt"><span aria-hidden="true">↻</span> اللي غلطت فيه</span>
+        <span class="mt">اللي غلطت فيه</span>
         <span class="md">يعيد عليك الأسئلة اللي غلطت فيها لحد ما تثبت.
           <span class="en">Drills the questions you got wrong, until they stick.</span>
-        </span>
-      </button>
-      <button class="mode" data-mode="full">
-        <span class="mt"><span aria-hidden="true">✱</span> الـ ١٥٠ كلهم</span>
-        <span class="md">الجلسة الكاملة — زي امتحان.
-          <span class="en">All 150 in one run, like an exam.</span>
         </span>
       </button>
     </div>

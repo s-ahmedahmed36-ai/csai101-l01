@@ -164,7 +164,7 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 .side{order:-1}
 @media(min-width:940px){
   .layout{grid-template-columns:232px minmax(0,1fr)}
-  .side{grid-column:1;grid-row:1;position:sticky;top:104px;align-self:start}
+  .side{grid-column:1;grid-row:1;position:sticky;top:131px;align-self:start}
   .layout>div{grid-column:2;grid-row:1}
 }
 .side-nav{
@@ -186,6 +186,9 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 .side-nav a:hover{background:var(--surface-2);color:var(--ink)}
 .side-nav a.active{background:var(--accent-soft);color:var(--accent-ink)}
 .side-nav a.active::before{background:var(--accent);color:#fff}
+.side-nav li.appx{counter-increment:none}
+.side-nav li.appx a::before{content:"◇";background:var(--line-2);color:var(--muted)}
+.side-nav li.appx a.active::before{background:var(--accent);color:#fff}
 @media(max-width:939px){
   .side-nav{overflow-x:auto;padding:8px}
   .side-nav h3{display:none}
@@ -195,8 +198,9 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 
 .sec{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
-  padding:20px; margin-bottom:18px; box-shadow:var(--shadow); scroll-margin-top:112px;
+  padding:20px; margin-bottom:18px; box-shadow:var(--shadow); scroll-margin-top:132px;
 }
+@media(max-width:939px){.sec{scroll-margin-top:126px}}
 .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
 .sec-head>div{flex:1;min-width:0}
 .sec-num{
@@ -349,6 +353,8 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 }
 .mode:hover{border-color:var(--accent-2);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
 .mode .mt{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.mode .mh{font-size:11px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);padding:2px 8px;border-radius:99px;letter-spacing:.2px}
+.mode.primary{border-color:color-mix(in srgb,var(--accent) 34%,var(--line));box-shadow:0 1px 2px rgba(20,40,35,.05),0 10px 26px -18px rgba(20,40,35,.35)}
 .mode .md{font-size:13.5px;color:var(--muted);line-height:1.6}
 .mode .md .en{display:block;font-family:var(--font-en);direction:ltr;text-align:left;font-size:12px;margin-top:3px;color:var(--muted)}
 .secpick{display:grid;gap:9px;grid-template-columns:1fr}
@@ -366,6 +372,9 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .secpick .lbl{flex:1;font-weight:700;font-size:14px;line-height:1.4}
 .secpick .lbl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;font-family:var(--font-en);direction:ltr;text-align:right}
 .secpick .cnt{font-size:11.5px;color:var(--muted);font-family:var(--font-en)}
+.secpick button.off{opacity:.55;cursor:not-allowed;background:var(--surface-2)}
+.secpick button.off:hover{border-color:var(--line);background:var(--surface-2)}
+.secpick button.off .cnt{font-family:inherit}
 
 /* results */
 .score-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:6px 0 18px}
@@ -386,7 +395,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .brk-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:13.5px}
 .brk-row .nm{font-weight:600}
 .brk-row .pc{font-family:var(--font-en);font-size:12.5px;color:var(--muted)}
-.brk-row .bar{margin:0;grid-column:1/-1;height:6px}
+.brk-row .bar{margin:4px 0 0;grid-column:1/-1;height:6px;background:var(--line)}
 .brk-row.weak .nm{color:var(--err)}
 .review{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
 .review h3{font-size:15.5px;margin:0 0 10px}
@@ -602,6 +611,44 @@ body.vxing{overflow:hidden}
   .vx::before,.vx-body .fig svg,.vx-h::after{animation:none}
 }
 .tbl td.num{direction:ltr;unicode-bidi:isolate;text-align:center}
+
+/* ---- designed portrait on the cover ---- */
+.cover-photo.portrait{
+  border-radius:120px 120px 22px 22px;
+  border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+  background:color-mix(in srgb,var(--accent) 12%,var(--surface-2));
+  box-shadow:0 1px 2px rgba(20,18,15,.06),0 26px 60px -34px color-mix(in srgb,var(--accent) 60%,transparent);
+}
+.cover-photo.portrait::after{display:none}
+.cover-photo.portrait img{
+  object-position:50% 16%;
+  filter:grayscale(1) contrast(1.12) brightness(1.01);
+}
+.cover-photo.portrait .tone{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(158deg,#0b6b5f 0%,#14413d 46%,#121417 100%);
+  mix-blend-mode:color;opacity:.72;
+}
+.cover-photo.portrait .vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 12%,transparent 42%,rgba(8,14,13,.42) 100%),
+             linear-gradient(180deg,transparent 62%,rgba(8,14,13,.72) 100%);
+}
+.cover-photo.portrait .cover-cap{
+  inset-inline:16px;bottom:16px;display:flex;flex-direction:column;gap:2px;
+  background:none;border:0;box-shadow:none;backdrop-filter:none;
+  color:#f3f1ea;text-transform:none;letter-spacing:0;padding:0;
+  text-shadow:0 1px 14px rgba(0,0,0,.6);
+}
+.cover-photo.portrait .cover-cap b{font:700 15px/1.2 var(--font-en);letter-spacing:.01em}
+.cover-photo.portrait .cover-cap span{font:500 11px/1.3 var(--font-en);letter-spacing:.1em;text-transform:uppercase;color:rgba(243,241,234,.78)}
+@media(min-width:820px){.cover-photo.portrait{border-radius:170px 170px 26px 26px}}
+@media(max-width:520px){.bs-en{display:none}}
+@media(max-width:819px){.cover-photo.portrait{aspect-ratio:1/1;max-height:none}}
+.cover-photo.portrait::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), inset 0 0 60px rgba(8,20,18,.35);
+}
 </style>
 </head>
 <body>
@@ -611,7 +658,7 @@ body.vxing{overflow:hidden}
       <span class="brand-mark">&gt;_</span>
       <span class="brand-txt">
         <span class="brand-title">CSAI 101 · المحاضرة 01</span>
-        <span class="brand-sub">First Program — مذاكرة و١٥٠ سؤال</span>
+        <span class="brand-sub"><span class="bs-en">First Program — </span>مذاكرة و١٥٠ سؤال</span>
       </span>
     </a>
     <span class="spacer"></span>
@@ -642,7 +689,7 @@ body.vxing{overflow:hidden}
         <p class="h-en">Fundamentals of Programming and Computer Science &middot; First Program</p>
         <div class="chips">
           <span class="chip acc">٣٩ شريحة</span>
-          <span class="chip">٨ أقسام</span>
+          <span class="chip">٩ أقسام</span>
           <span class="chip">١٥٠ سؤال بتصحيح</span>
           <span class="chip">معجم مصطلحات</span>
         </div>
@@ -657,9 +704,14 @@ body.vxing{overflow:hidden}
           <span class="name-sub">دليل مذاكرة شخصي</span>
         </div>
       </div>
-      <figure class="cover-photo">
-        <img src="assets/cover.jpg" alt="Ahmed Gamaa at Zewail City" width="880" height="1100" loading="eager" decoding="async">
-        <figcaption class="cover-cap">Zewail City</figcaption>
+      <figure class="cover-photo portrait">
+        <img src="assets/portrait.jpg" alt="Ahmed Gamaa" width="1200" height="1500" loading="eager" decoding="async">
+        <span class="tone" aria-hidden="true"></span>
+        <span class="vignette" aria-hidden="true"></span>
+        <figcaption class="cover-cap">
+          <b>Ahmed Gamaa</b>
+          <span>CSAI 101 &middot; Zewail City</span>
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -1493,15 +1545,16 @@ print(r)</code></pre>
       <nav class="side-nav" aria-label="أقسام المحاضرة">
         <h3>أقسام المحاضرة</h3>
         <ol id="sideNav">
+          <li><a href="#s0">خطة المحاضرة</a></li>
           <li><a href="#s1">الهاردوير والسوفتوير</a></li>
-          <li><a href="#s2">إزاي تكتب برنامج؟ الخوارزميات</a></li>
+          <li><a href="#s2">الخوارزميات وإزاي تكتب برنامج</a></li>
           <li><a href="#s3">التعويض</a></li>
           <li><a href="#s4">الذاكرة والمتغيرات والأنواع</a></li>
           <li><a href="#s5">الإدخال والإخراج</a></li>
           <li><a href="#s6">التعابير الحسابية</a></li>
           <li><a href="#s7">أول برنامج</a></li>
           <li><a href="#s8">برامج نموذجية</a></li>
-          <li><a href="#s9">ملاحظات على الشرائح</a></li>
+          <li class="appx"><a href="#s9">ملاحظات على الشرائح</a></li>
         </ol>
       </nav>
     </aside>
@@ -1521,28 +1574,28 @@ print(r)</code></pre>
     </p>
 
     <div class="modes">
+      <button class="mode primary" data-mode="section">
+        <span class="mt">تدريب بقسم <span class="mh">ابدأ من هنا</span></span>
+        <span class="md">اختار قسم وركّز عليه، وبعد كل سؤال تشوف الشرح والشريحة.
+          <span class="en">Practice one section at a time; every answer shows its explanation and slide.</span>
+        </span>
+      </button>
       <button class="mode" data-mode="mixed">
-        <span class="mt"><span aria-hidden="true">◎</span> امتحان مختلط</span>
+        <span class="mt">امتحان مختلط</span>
         <span class="md">أسئلة من كل الأقسام عشوائي، وتصحيح في الآخر.
           <span class="en">Mixed test: random questions from every section, graded at the end.</span>
         </span>
       </button>
-      <button class="mode" data-mode="section">
-        <span class="mt"><span aria-hidden="true">▤</span> تدريب بقسم</span>
-        <span class="md">اختار قسم وركّز عليه.
-          <span class="en">Practice one section at a time.</span>
+      <button class="mode" data-mode="full">
+        <span class="mt">الـ ١٥٠ كلهم</span>
+        <span class="md">الجلسة الكاملة، زي امتحان.
+          <span class="en">All 150 in one run, like an exam.</span>
         </span>
       </button>
       <button class="mode" data-mode="wrong">
-        <span class="mt"><span aria-hidden="true">↻</span> اللي غلطت فيه</span>
+        <span class="mt">اللي غلطت فيه</span>
         <span class="md">يعيد عليك الأسئلة اللي غلطت فيها لحد ما تثبت.
           <span class="en">Drills the questions you got wrong, until they stick.</span>
-        </span>
-      </button>
-      <button class="mode" data-mode="full">
-        <span class="mt"><span aria-hidden="true">✱</span> الـ ١٥٠ كلهم</span>
-        <span class="md">الجلسة الكاملة — زي امتحان.
-          <span class="en">All 150 in one run, like an exam.</span>
         </span>
       </button>
     </div>
@@ -4560,6 +4613,8 @@ const TYPE_AR = {recall:'استرجاع', trace:'تتبّع', error:'اكتشف 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ARD='٠١٢٣٤٥٦٧٨٩';
+const arn = n => String(n).replace(/[0-9]/g, d => ARD[+d]);
 const splitBi = s => { const i = String(s).indexOf('|'); return i<0 ? [String(s),''] : [String(s).slice(0,i), String(s).slice(i+1)]; };
 const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
 
@@ -4633,6 +4688,7 @@ function poolFor(mode, sec, len){
 
 function buildSession(mode, sec, len){
   let pool = poolFor(mode, sec, len);
+  if(!pool.length){ alert('القسم ده ملخّص للمحاضرة ومفيش عليه أسئلة. اختار قسم من الأقسام اللي عليها أسئلة.'); return; }
   if(mode==='wrong'){ shuffle(pool); pool = pool.slice(0,20); }
   else if(mode==='full'){ shuffle(pool); }
   else { shuffle(pool); pool = pool.slice(0, len||25); }
@@ -4750,7 +4806,7 @@ function renderResults(total,right,pct,bySec){
     brk.appendChild(row);
   });
   const wrongs = S.results.filter(r=>!r.ok);
-  $('#wrongCount').textContent = wrongs.length;
+  $('#wrongCount').textContent = arn(wrongs.length);
   const list=$('#reviewList'); list.innerHTML='';
   if(!wrongs.length){ list.innerHTML='<div class="empty">مفيش ولا غلطة. جرّب جلسة أكبر أو قسم تاني.</div>'; }
   wrongs.forEach(r=>{
@@ -4780,7 +4836,8 @@ $$('.mode').forEach(b=>b.addEventListener('click',()=>{
 $('#lenBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-len]'); if(b) buildSession('mixed', null, +b.dataset.len); });
 $('#secBtns').innerHTML = SECTIONS.map(s=>{
   const n = QUESTIONS.filter(q=>q.s===s.id).length;
-  return '<button data-sec="'+s.id+'"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">'+n+'</span></button>';
+  if(!n) return '<button data-sec="'+s.id+'" class="off" disabled aria-disabled="true"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">مفيش أسئلة</span></button>';
+  return '<button data-sec="'+s.id+'"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">'+arn(n)+' سؤال</span></button>';
 }).join('');
 $('#secBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-sec]'); if(b) buildSession('section', b.dataset.sec); });
 $('#againBtn').addEventListener('click',()=>{ $('#quizDone').style.display='none'; $('#quizHome').style.display='block'; window.scrollTo({top:0,behavior:'instant'}); });
@@ -4835,7 +4892,7 @@ $('#resetBtn').addEventListener('click',()=>{ if(confirm('هتمسح كل الت
 let G_STATE = {q:'', g:'all'};
 function renderGlossary(){
   const body = $('#gBody'); if(!body) return;
-  $('#gCount').textContent = GLOSSARY.length + ' terms';
+  $('#gCount').textContent = arn(GLOSSARY.length) + ' مصطلح';
   if(!$('#gChips').childElementCount){
     const mk = (id,label)=>'<button class="gchip" data-g="'+id+'" aria-pressed="'+(id==='all')+'">'+label+'</button>';
     $('#gChips').innerHTML = mk('all','الكل') + GGROUPS.map(g=>mk(g.id,g.ar)).join('');
@@ -4863,12 +4920,12 @@ function renderGlossary(){
     html += '</div>';
   });
   body.innerHTML = total ? html : '<div class="empty">مفيش مصطلح بالكلمة دي. جرّب كلمة تانية.</div>';
-  if(q) $('#gCount').textContent = total + ' / ' + GLOSSARY.length;
+  if(q) $('#gCount').textContent = arn(total) + ' من ' + arn(GLOSSARY.length);
 }
 
 /* ============ boot ============ */
 applyTheme(STORE.theme||'auto');
-$('#bankCount').textContent = QUESTIONS.length+' questions';
+$('#bankCount').textContent = arn(QUESTIONS.length)+' سؤال';
 $$('pre code.py').forEach(highlight);
 navInit();
 const h=(location.hash||'').replace('#','');
