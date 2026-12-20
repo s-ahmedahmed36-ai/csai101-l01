@@ -456,6 +456,124 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 @media(min-width:940px){.actionbar{position:static;background:transparent;border:0;padding:14px 0 0;backdrop-filter:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media print{.topbar,.actionbar,.tabs,.side-nav{display:none!important}}
+
+/* ================= video mode ================= */
+#view-video .lead,#view-script .lead{max-width:74ch}
+.vstart{margin:20px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow)}
+.vstart-main{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-lg{padding:14px 24px;font-size:17px;border-radius:14px}
+.vstart-pick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.vstart-pick select{font-family:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.vstart-tips{margin:16px 0 0;padding-inline-start:18px;color:var(--muted);font-size:14px;line-height:1.9}
+.vstart-tips b{color:var(--ink-2);font-family:var(--font-en)}
+.vnote{margin-top:18px;padding:14px 16px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line)}
+.vnote>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.vnote p{margin:4px 0;font-size:14px;color:var(--ink-2)}
+.vnote code{font-family:var(--font-mono);font-size:.9em;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px}
+#scriptList{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.sc{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:16px 18px}
+.sc-h{display:flex;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.sc-n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font:700 14px/30px var(--font-en);text-align:center}
+.sc-t{flex:1;min-width:0}
+.sc-t h3{margin:0;font-size:16px}
+.sc-t p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-family:var(--font-en);direction:ltr;text-align:right}
+.sc-copy{flex:none;font-size:12.5px;padding:5px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer}
+.sc ol{margin:10px 0 0;padding-inline-start:22px;color:var(--ink-2)}
+.sc li{padding:2px 0;line-height:1.95}
+.vx{
+  position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;overflow:hidden;cursor:none;
+  background:#0c0e11;color:#f2efe7;
+  --bg:#0c0e11;--surface:#141821;--surface-2:#171b24;--ink:#f2efe7;--ink-2:#d9d5cc;--muted:#9c978e;
+  --line:#2a2f3a;--line-2:#232833;--accent:#45d2ba;--accent-2:#6ee0cb;--accent-soft:#12312c;--accent-ink:#9df0e0;
+  --code-bg:#080a0e;--code-ink:#e8eef2;--warn:#f0b464;--err:#ff8b80;--ok:#7fd7a3;
+}
+.vx[hidden]{display:none}
+body.vxing{overflow:hidden}
+.vx-prog{position:absolute;inset-inline:0;top:0;height:3px;background:rgba(255,255,255,.10);z-index:5}
+.vx-prog i{display:block;height:100%;width:0;background:#45d2ba;transition:width .2s linear}
+.vx-top{position:absolute;top:22px;inset-inline:0;display:flex;justify-content:space-between;padding:0 3.6vw;
+  font:600 10.5px/1 var(--font-en);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,239,231,.38);z-index:4}
+.vx-stage{flex:1;display:flex;flex-direction:column;width:100%;max-width:1500px;margin:0 auto;
+  padding:5.2vh 6vw 1vh;min-height:0;overflow:hidden}
+.vx-head{flex:none;transition:all .45s cubic-bezier(.2,.7,.2,1)}
+.vx-head:not(.small){flex:1;display:flex;align-items:center}
+.vx-body:empty{display:none}
+.vx-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden}
+.vx-body .fig{display:flex;flex-direction:column;align-items:center}
+.vx-body .fig svg{max-height:44vh;width:auto;max-width:100%;display:block;margin:0 auto}
+.vx-head.small .vx-sec .n{font-size:clamp(16px,1.5vw,22px);opacity:.55;font-weight:700}
+.vx-head.small .vx-sec b{font-size:clamp(15px,1.5vw,21px);color:rgba(242,239,231,.72);font-weight:600}
+.vx-head.small .vx-sec .en{font-size:clamp(10px,.85vw,13px);margin-top:2px;opacity:.7}
+.vx-head.small{padding-bottom:1.6vh;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:1.6vh}
+.vx-sec{display:flex;align-items:baseline;gap:18px;transition:all .4s}
+.vx-sec .n{font:800 clamp(34px,7vmin,92px)/1 var(--font-en);color:#45d2ba;opacity:.42;letter-spacing:-.03em}
+.vx-sec b{display:block;font:800 clamp(24px,4.2vmin,58px)/1.25 var(--font-ar);color:#fff}
+.vx-sec .en{display:block;margin-top:6px;font:400 clamp(13px,1.7vmin,22px)/1.4 var(--font-en);color:rgba(242,239,231,.5);direction:ltr;text-align:right}
+.vx-h{margin:0 0 18px;font:700 clamp(19px,3vmin,42px)/1.35 var(--font-ar);color:#45d2ba}
+.vx-beat{animation:vxIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vxIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.vx-step{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.vx-step.on{opacity:1;transform:none}
+.vx-stage .ar{font:600 clamp(17px,2.7vmin,34px)/1.8 var(--font-ar);color:#f4f1ea;margin:0 0 8px}
+.vx-stage .en,.vx-stage p.en{font:400 clamp(13px,1.75vmin,22px)/1.6 var(--font-en);color:rgba(242,239,231,.55);direction:ltr;text-align:left;margin:0 0 16px}
+.vx-stage pre{font-family:var(--font-mono);font-size:clamp(13px,2vmin,24px);line-height:1.75;background:#080a0e;color:#e8eef2;
+  border:1px solid #232833;border-radius:12px;padding:16px 18px;overflow:auto;max-height:44vh;margin:0 0 16px;direction:ltr;text-align:left}
+.vx-stage pre span{color:inherit}
+.vx-stage .fig{margin:0 0 16px;background:#0f131a;border:1px solid #232833;border-radius:14px;padding:14px}
+.vx-stage .fig figcaption{color:rgba(242,239,231,.45);font-size:12px}
+.vx-stage .tbl{width:100%;border-collapse:collapse;font-size:clamp(12px,1.8vmin,22px)}
+.vx-stage .tbl td,.vx-stage .tbl th{border-bottom:1px solid #232833;padding:6px 8px;text-align:right}
+.vx-stage .pill,.vx-stage code{background:#1a1f28;color:#9df0e0}
+.vx-stage .note,.vx-stage .trap{border-inline-start:2px solid #45d2ba;padding:12px 16px;background:#11161e;border-radius:0 10px 10px 0;margin:0 0 14px}
+.vx-stage .note p,.vx-stage .trap p{margin:0 0 10px}
+.vx-stage .note p:last-child,.vx-stage .trap p:last-child{margin-bottom:0}
+.vx-quiz{width:100%}
+.vx-qtag{font:600 clamp(10px,1.2vmin,15px)/1 var(--font-en);letter-spacing:.14em;text-transform:uppercase;color:#45d2ba;margin-bottom:12px}
+.vx-q{font:700 clamp(18px,2.6vmin,34px)/1.6 var(--font-ar);color:#fff;margin:0 0 18px}
+.vx-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vx-opt{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid #2a2f3a;border-radius:12px;background:#12171f;
+  font:600 clamp(14px,2vmin,24px)/1.4 var(--font-ar);color:#e8e4dc;opacity:0;animation:vxOpt .5s cubic-bezier(.2,.7,.2,1) forwards}
+.vx-opt b{font:800 clamp(12px,1.6vmin,18px)/1 var(--font-en);color:#6d6873;flex:none}
+.vx-opt.right{border-color:#45d2ba;background:#12312c;color:#fff}
+.vx-opt.right b{color:#45d2ba}
+@keyframes vxOpt{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vx-end{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;flex:1;text-align:center}
+.vx-end b{font:800 clamp(30px,6vmin,72px)/1 var(--font-ar);color:#fff}
+.vx-end span{font:400 clamp(12px,1.8vmin,22px)/1 var(--font-en);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,239,231,.4)}
+.vx-cap{flex:none;padding:0 6vw 3.4vh;min-height:15vh;display:flex;flex-direction:column;justify-content:flex-end}
+.vx-cap p{margin:0;text-align:center}
+.vx-cap #vxCapAr{font:600 clamp(16px,2.5vmin,30px)/1.65 var(--font-ar);color:#fff}
+.vx-cap #vxCapEn{font:400 clamp(12px,1.6vmin,20px)/1.5 var(--font-en);color:rgba(242,239,231,.45);direction:ltr;margin-top:5px}
+.vx-cbar{display:block;height:2px;background:rgba(255,255,255,.10);margin:14px auto 0;width:min(560px,60%);border-radius:2px}
+.vx-cbar b{display:block;height:100%;width:0;background:#45d2ba;border-radius:2px}
+.vx-ctl{position:absolute;bottom:8px;inset-inline:0;display:flex;gap:6px;justify-content:center;align-items:center;
+  opacity:0;transition:opacity .25s;z-index:6}
+.vx.ctl-on .vx-ctl,.vx-ctl:focus-within{opacity:1}
+.vx-ctl button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f2efe7;cursor:pointer;font-size:13px;line-height:1}
+.vx-ctl button:hover{background:rgba(255,255,255,.16)}
+@media (max-aspect-ratio: 4/5){
+  .vx-stage{padding:7vh 6vw 1vh}
+  .vx-body{justify-content:center}
+  .vx-body .fig svg{max-height:33vh}
+  .vx-sec{flex-direction:column;gap:6px;align-items:flex-start}
+  .vx-sec .en{text-align:right;width:100%}
+  .vx-head.small .vx-sec{flex-direction:row;align-items:baseline;gap:10px}
+  .vx-head.small .vx-sec .en{display:none}
+  .vx-head.small .vx-sec b{font-size:clamp(14px,2.4vmin,22px)}
+  .vx-opts{grid-template-columns:1fr}
+  .vx-cap{padding:0 6vw 4.4vh;min-height:17vh}
+  .vx-cbar{width:74%}
+}
+@media print{.vx{display:none!important}}
+
+@media (max-width:560px){
+  .tab{padding:7px 9px;font-size:13.5px}
+  .tabs{gap:2px}
+  .tabline .tabs{padding:6px 6px}
+}
+@media (max-width:400px){
+  .tab{padding:7px 7px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -476,6 +594,8 @@ html[data-theme="dark"] .sec-num{color:#06231f}
       <button class="tab" role="tab" data-view="lecture" aria-selected="true">المحاضرة</button>
       <button class="tab" role="tab" data-view="quiz" aria-selected="false">تدريب</button>
       <button class="tab" role="tab" data-view="glossary" aria-selected="false">المعجم</button>
+      <button class="tab" role="tab" data-view="video" aria-selected="false">فيديو</button>
+      <button class="tab" role="tab" data-view="script" aria-selected="false">السكريبت</button>
       <button class="tab" role="tab" data-view="progress" aria-selected="false">تقدمي</button>
     </div>
   </div>
@@ -501,6 +621,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
         <div class="hero-actions">
           <button class="btn btn-primary" data-goto="quiz">ابدأ التدريب <span aria-hidden="true">←</span></button>
           <a class="btn btn-ghost" href="csai101-l01-study-guide.pdf" download>حمّل الدليل PDF</a>
+          <button class="btn btn-ghost" id="heroVideo">فيديو <span aria-hidden="true">▶</span></button>
           <button class="btn btn-ghost" id="printBtn">اطبع الصفحة</button>
         </div>
         <div class="name-row">
@@ -1470,6 +1591,162 @@ print(r)</code></pre>
   </div>
   <div id="gBody"></div>
 </section>
+
+<section class="view" id="view-video">
+  <div class="wrap">
+    <header class="vh">
+      <h1>وضع الفيديو</h1>
+      <p class="h-en">Video mode: the page narrates itself, nothing else on screen</p>
+    </header>
+    <p class="lead ar">الوضع ده بيحوّل المحاضرة لفيديو: كل قسم بيتشرح بصوت، والنقط بتظهر واحدة واحدة مع الكلام، والقسم اللي بعده يبدأ لوحده. مفيش زراير ولا قوايم على الشاشة، فتقدر تسجّل الشاشة زي ما هي.</p>
+    <p class="lead en">Video mode turns the lecture into a recording: each section is spoken, the points appear as they are said, and the next section starts on its own. No buttons or menus stay on screen, so a screen recording comes out clean.</p>
+
+    <div class="vstart">
+      <div class="vstart-main">
+        <button class="btn btn-primary btn-lg" id="vxStart">شغّل من الأول <span aria-hidden="true">▶</span></button>
+        <div class="vstart-pick">
+          <label for="vxFrom">ابدأ من قسم</label>
+          <select id="vxFrom"></select>
+        </div>
+      </div>
+      <ul class="vstart-tips">
+        <li><b>16:9</b> — سجّل الشاشة أفقياً، المحتوى بيتوزّع على عمودين.</li>
+        <li><b>9:16</b> — سجّل رأسياً (ريلز/شورتس)، كل حاجة بتتحول لعمود واحد بخط أكبر.</li>
+        <li>المسافة بتوقف، والسهمين بيغيّروا القسم، و<b>F</b> ملء الشاشة.</li>
+      </ul>
+    </div>
+
+    <div class="vnote">
+      <b>الصوت</b>
+      <p class="ar">كل قسم له ملف صوت في <code>audio/sN.mp3</code>. لو الملف مش موجود، الوضع بيمشي بالوقت بس من غير صوت، وده اللي بيشتغل دلوقتي لحد ما التسجيلات تتحط.</p>
+      <p class="en">Each section plays <code>audio/sN.mp3</code>. With no file present the mode still runs on timing, silently.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-script">
+  <div class="wrap">
+    <header class="vh">
+      <h1>السكريبت</h1>
+      <p class="h-en">The narration, written out</p>
+    </header>
+    <p class="lead ar">ده الكلام اللي بيتقال في كل قسم، جملة في السطر. لو عايز تحط صوتك إنت بدل الصوت الجاهز، اقرأ من هنا: كل سطر هو سطر تعليق واحد على الشاشة.</p>
+    <p class="lead en">This is what each section says, one sentence per line. Read from here to record it in your own voice; each line is one caption on screen.</p>
+    <div id="scriptList"></div>
+  </div>
+</section>
+
+<div class="vx" id="vx" hidden>
+  <div class="vx-prog"><i id="vxProg"></i></div>
+  <div class="vx-top"><span id="vxLabel">CSAI 101 · LECTURE 01</span><span id="vxCount" dir="ltr">1 / 8</span></div>
+  <div class="vx-stage" id="vxStage"><div class="vx-head" id="vxHead"></div><div class="vx-body" id="vxBody"></div></div>
+  <div class="vx-cap" id="vxCap"><p id="vxCapAr"></p><p id="vxCapEn"></p><i class="vx-cbar"><b id="vxCapBar"></b></i></div>
+  <div class="vx-ctl">
+    <button data-vx="prev" title="القسم السابق">‹</button>
+    <button data-vx="play" id="vxPlay" title="إيقاف مؤقت">❚❚</button>
+    <button data-vx="next" title="القسم التالي">›</button>
+    <span class="vx-sp"></span>
+    <button data-vx="fs" title="ملء الشاشة">⛶</button>
+    <button data-vx="close" title="خروج">✕</button>
+  </div>
+  <audio id="vxAudio" preload="auto"></audio>
+</div>
+
+<script>
+/* Narration scripts — one track per section. Arabic first; English added only if the video is the LinkedIn cut. */
+const NARRATION = {
+ "s1": [
+  "خلّينا نبدأ من أول سؤال: الكمبيوتر ده بيتكوّن من إيه؟",
+  "الشريحة ثلاثة بتقسمه لحاجتين: الهاردوير، وهو الجزء اللي بتلمسه، والسوفتوير، وهو التعليمات.",
+  "والهاردوير نفسه مقسوم لخمس وحدات، ودي أهم حاجة في المحاضرة كلها.",
+  "الإنبت يونيت بتاخد الإدخال من المستخدم، وتترجمه، وتبعته للمعالج. زي الكيبورد والماوس والمايك.",
+  "والأوت بت يونيت بتعرض اللي اتحسب للعالم برّه. زي الشاشة والطابعة والسماعة.",
+  "الـ ALU هي اللي بتحسب فعلاً: بتقرأ المعاملات من الذاكرة، وتعمل العملية، وترجّع الناتج.",
+  "والـ Memory Unit بتخزّن البرامج والبيانات، وليها نوعين: primary و secondary.",
+  "والـ Control Unit هي الـ nerve center: بتنسّق كل الوحدات، وتبعت إشارات التحكم، وتحس بحالتها.",
+  "أشهر غلطة في الامتحان إن حد يخلط بين الـ ALU والـ Control Unit. الـ ALU بتحسب، والـ Control Unit بتنسّق. مفيش حساب من غير حد ينسّق.",
+  "وآخر حاجة: البرنامج هو سلسلة تعليمات، والكمبيوتر بينفّذها واحدة واحدة."
+ ],
+ "s2": [
+  "القسم ده هو قلب المحاضرة: إزاي تحوّل مشكلة لكود.",
+  "الشريحة ستة بتبدأ من المطبخ: بيضة وسلطانية وملح. الخطوات ليها ترتيب.",
+  "ولو عكست الترتيب، الوصفة ممكن تخرّب. الشرائح بتقول may، مش always.",
+  "اللي بيحدد الترتيب هو الاعتماديات: كل خطوة بتبني على اللي قبلها.",
+  "ولو عايز تكرّر خطوات، عندك while، بتكرر طول ما الشرط صح، و for، بتكرر عدد معروف من المرات.",
+  "بس خد بالك: المحاضرة دي مابتكتبش كود بايثون ليهم. الفكرة بس.",
+  "وبعدين تيجي الطريقة اللي المفروض تمشي عليها، أربع خطوات.",
+  "واحد: اقرأ المشكلة، وحدّد الـ input والـ output، والعلاقة بينهم.",
+  "اتنين: اكتب أفكارك كسلسلة خطوات. دي الخوارزمية.",
+  "تلاتة: حوّل الخطوات لكود. ده البرنامج.",
+  "أربعة: اختبر، وقارن نتيجتك بنتيجة بشر.",
+  "أكبر قفزة بيعملها الطلبة إنهم ينطّوا من المشكلة للكود على طول. الخطوة التانية هي اللي بتمنعك من ده.",
+  "وتعريف الخوارزمية ببساطة: مجموعة خطوات بتوصف إزاي تتعمل مهمة.",
+  "والاسم نفسه جاي من الخوارزمي، من القرن التاسع الميلادي، من بيت الحكمة في بغداد.",
+  "والاقتباس اللي في الشرائح: لو مفيش خوارزمية لحل مشكلة، يبقى حلّها خارج قدرات الأجهزة.",
+  "وعشان تكتب الخوارزمية، عندك الـ pseudocode، وهو كتابة غير رسمية، والـ flowchart، وهو تمثيل رسومي.",
+  "بس المحاضرة بتعرّف الـ flowchart ومابترسمش ولا واحد. الموقع مش هيخترع رموز من برّه.",
+  "وآخر مثالين: مساحة دايرة، وتحويل من فهرنهايت لسيليزيوس، والاتنين بأربع خطوات."
+ ],
+ "s3": [
+  "القسم ده صغير، بس بيوقّع ناس كتير: التعويض.",
+  "الشريحة سبعتاشر بتكتب y يساوي e مرفوعة لأس جذر x. دي رياضة، مش بايثون.",
+  "وعشان تحوّلها لكود، لازم import math، لأن الدوال دي جواها.",
+  "وبعدين e تبقى math.exp، وجذر x تبقى math.sqrt.",
+  "والترتيب من جوّه لبرّه: أول حاجة تتحسب math.sqrt، بعدين اللي حواليها.",
+  "وفي المثال التاني، الشريحة تمنتاشر بتكتب y يساوي 2.7182. ده مش الناتج النهائي، ده التعويض عن e بقيمتها. الناتج 7.38.",
+  "كتير بيقف عند 2.7182 ويحسبه الإجابة. خد بالك من دي."
+ ],
+ "s4": [
+  "تاني قسم، وهندخل جوّه الكمبيوتر: الذاكرة.",
+  "الذاكرة مقسّمة لبايتات، وكل بايت ليه عنوان، والعنوان ده بيتكتب بالبناري.",
+  "أربعة أو تمانية بايت بيكوّنوا memory location، وده اللي بيشيل الأعداد.",
+  "والمتغير هو مساحة ليها اسم، عشان تخزّن فيها قيمة.",
+  "وأنواع الأرقام: int للأعداد الصحيحة، و float للكسور.",
+  "الشريحة واحد وعشرين بتقول لك إزاي تسمّي المتغير: حروف وأرقام و underscore، وميبدأش برقم، وميكونش كلمة محجوزة زي if.",
+  "والتحويل بين الأنواع هو أكتر حاجة بتتسأل: int بياخد النص ويحوّله لعدد صحيح.",
+  "بس int من 4.5 بتطلع 4. بتقطع، مش بتقرّب.",
+  "و float بيحوّل النص لعدد عشري: float من 4 بتطلع 4.0.",
+  "و str بيحوّل العكس، عشان تطبع، أو تجمع مع نص.",
+  "وآخر حاجة: 4 بين علامات تنصيص نص مش رقم، و 4.0 في 2 بتطلع 8.0، float مش int. النقطة بتفرق."
+ ],
+ "s5": [
+  "دلوقتي البرنامج بقى بيتكلم مع اللي قدامه.",
+  "الـ input بتوقف البرنامج، وتستنى المستخدم يكتب، وبترجّع نص دايماً.",
+  "وعشان كده لازم int حوالين الـ input لو عايز رقم: h يساوي int من input.",
+  "ولو نسيت، الـ h يبقى نص، و h في 2 مش هيبقى الضعف، هيبقى خمسة وخمسين مكررة.",
+  "والـ print ليها طريقتين: بـ + لازم تحوّل بنفسك بـ str، وبالفاصلة مفيش تحويل، وبايثون بتحط مسافة لوحدها.",
+  "والفاصلة أنضف في الطباعة، والـ + محتاج منك تحويل.",
+  "وسؤال متكرر: جملة تاخد نص القطر من المستخدم. R يساوي int من input. بالتحويل، عشان تقدر تحسب بيها."
+ ],
+ "s6": [
+  "قسم قصير: التعابير الحسابية.",
+  "الفاصلة المنقوطة بتفصل أكتر من جملة في سطر واحد.",
+  "العمليات بتتنفّذ واحدة واحدة حسب الأولوية، مش من الشمال لليمين على طول.",
+  "بس المحاضرة مابتديش جدول أولويات كامل، وبتقول إنه جاي في محاضرات بعدين.",
+  "علشان كده أسئلة القسم ده بتسأل عن التتابع اللي في الشريحة نفسها، مش عن ترتيب عمليات مش مشروح.",
+  "والقايمة اللي في الشريحة تلاتين فيها ضرب وقسمة وجمع وطرح، من غير الباقي والقسمة الصحيحة، مع إن الشريحة تسعة وتلاتين بتستخدمهم. ده نقص في الشريحة، مش في الكود."
+ ],
+ "s7": [
+  "هنا بنكتب أول برنامج كامل: مساحة المستطيل.",
+  "تاخد الطول، وتاخد العرض، وتضربهم، وتطبع الناتج.",
+  "لاحظ الـ int في السطرين. من غيره، الطول هيبقى نص، والضرب هيكرّر النص، مش يحسب المساحة.",
+  "والمثال التاني: مساحة دايرة بـ math.pi في r تربيع.",
+  "ولو استخدمت math.pi من غير import math، هيطلع NameError. المكتبة لازم تتحمّل الأول.",
+  "و r يساوي int، معناه إن القطر لازم يكون عدد صحيح. الشريحة بتاخده int، فمفيش 5.5.",
+  "والنجمتين هي الأس، وليها أولوية أعلى من الضرب."
+ ],
+ "s8": [
+  "آخر قسم، وفيه البرامج اللي بتحل مسائل حقيقية.",
+  "الأول: عدد الأتوبيسات. تقسم عدد الطلبة على سعة الأتوبيس، وتقرّب لفوق بـ math.ceil.",
+  "ولو سبتها قسمة عادية، بتطلع واحد فاصلة اتنين أتوبيس. وده مش إجابة. لازم ceil.",
+  "التاني: الدرزن والباقي. N على 12 بـ // بتشيل الكسر، و N باقي 12 بتديك الباقي.",
+  "الـ // هي القسمة اللي بترمي الكسر، والباقي هو الباقي. الاتنين مش محتاجين math.",
+  "والبرنامج ده فيه import math من غير استخدام. ده موجود في الشريحة، وسايبناه زي ما هو.",
+  "وقاعدة تختصر عليك: ceil لفوق، floor لتحت، // بتشيل الكسر، والباقي هو الباقي.",
+  "ولو عايز تختبر نفسك: غيّر الأرقام، وتوقّع الناتج قبل ما تشغّل."
+ ]
+};
+</script>
 
 <script>
 const SECTIONS = [
@@ -4433,5 +4710,316 @@ if(['quiz','progress','lecture','glossary'].includes(h)){ show(h,false); if(h===
 else if(h){ show('lecture',false); setTimeout(()=>{ const el=document.getElementById(h); if(el) el.scrollIntoView(); },60); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>
+</body>
+</html>
+
+<script>
+/* ============ video mode + narration ============ */
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  let CUES = {};
+  const TRACK = document.documentElement.getAttribute('data-vtrack') || 'ar';
+  const A = $('#vxAudio');
+
+  const VX = { i:0, beats:[], steps:[], dur:0, t:0, playing:false, silent:true,
+               cues:null, capIdx:-1, lastBeat:-1, lastUpto:-1, raf:0, last:0, totalDur:0, prevDur:0 };
+
+  const chars = el => (el.textContent || '').trim().length;
+  const estDur = id => {
+    const lines = NARRATION[id] || [];
+    const n = lines.join(' ').length;
+    return Math.max(14, n / 12.5);
+  };
+
+  function beatsOf(id){
+    const art = document.getElementById(id);
+    if(!art) return [];
+    const beats = []; let cur = null;
+    [...art.children].forEach(el => {
+      if(el.classList.contains('sec-head')) return;
+      if(el.tagName === 'H4'){ cur = { head: el, items: [] }; beats.push(cur); return; }
+      if(!cur){ cur = { head: null, items: [] }; beats.push(cur); }
+      cur.items.push(el);
+    });
+    return beats.filter(b => b.head || b.items.length);
+  }
+
+  function buildSteps(beats, secId){
+    const steps = [];
+    beats.forEach((b, bi) => {
+      if(!b.items.length){ steps.push({ b: bi, ii: -1, w: 60 }); return; }
+      b.items.forEach((it, ii) => steps.push({ b: bi, ii, w: Math.max(45, chars(it)) }));
+    });
+    if(QUESTIONS.some(q => q.s === secId)) steps.push({ quiz: true, b: -1, ii: -1, w: 190 });
+    return steps;
+  }
+
+  function renderQuiz(secId){
+    const st = $('#vxBody');
+    const qs = QUESTIONS.filter(q => q.s === secId);
+    if(!qs.length) return;
+    const q = qs[0];
+    const opts = q.o.map((o, i) => {
+      const parts = String(o).split('|');
+      return { ar: parts[0], en: parts[1] || '', ok: i === q.a };
+    });
+    st.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'vx-quiz';
+    box.innerHTML = '<div class="vx-qtag">اختبر نفسك · slide ' + q.slide + '</div>' +
+      '<p class="vx-q">' + q.ar + '</p>' +
+      '<div class="vx-opts">' + opts.map((o, i) =>
+        '<div class="vx-opt" style="animation-delay:' + (0.15 + i * 0.16).toFixed(2) + 's">' +
+        '<b>' + 'ABCD'[i] + '</b><span>' + o.ar + '</span></div>').join('') + '</div>';
+    st.appendChild(box);
+    $('#vxHead').classList.add('small');
+    VX.lastBeat = -3; VX.lastUpto = -3;
+    setTimeout(() => {
+      const els = [...box.querySelectorAll('.vx-opt')];
+      opts.forEach((o, i) => { if(o.ok && els[i]) els[i].classList.add('right'); });
+    }, 1500);
+  }
+
+  function typeInto(pre){
+    const text = pre.textContent;
+    pre.textContent = '';
+    let i = 0;
+    const step = () => {
+      pre.textContent += text.slice(i, i + 2); i += 2;
+      if(i < text.length) setTimeout(step, 14);
+    };
+    step();
+  }
+
+  function renderStep(bi, ii){
+    const st = $('#vxBody');
+    const b = VX.beats[bi];
+    if(!b) return;
+    st.innerHTML = '';
+    const wrap = document.createElement('div');
+    wrap.className = 'vx-beat';
+    if(b.head){
+      const h = document.createElement('div');
+      h.className = 'vx-h'; h.textContent = b.head.textContent.trim();
+      wrap.appendChild(h);
+    }
+    const items = ii < 0 ? b.items : [b.items[ii]];
+    items.forEach(it => {
+      const d = document.createElement('div');
+      d.className = 'vx-step on';
+      d.appendChild(it.cloneNode(true));
+      wrap.appendChild(d);
+    });
+    st.appendChild(wrap);
+    $('#vxHead').classList.add('small');
+    wrap.querySelectorAll('pre').forEach(typeInto);
+    VX.lastBeat = bi; VX.lastUpto = ii;
+  }
+
+  function renderSecHead(s){
+    const head = $('#vxHead');
+    head.classList.remove('small');
+    head.innerHTML = '<div class="vx-sec"><span class="n">' + s.n + '</span><span><b>' + s.ar + '</b><i class="en">' + s.en + '</i></span></div>';
+    $('#vxBody').innerHTML = '';
+  }
+
+  function startSection(i){
+    VX.i = i;
+    const s = SECTIONS[i];
+    if(!s) return finish();
+    $('#vxCount').textContent = (i + 1) + ' / ' + SECTIONS.length;
+    VX.beats = beatsOf(s.id);
+    VX.steps = buildSteps(VX.beats, s.id);
+    VX.capIdx = -1; VX.lastBeat = -1; VX.lastUpto = -1;
+    VX.cues = (CUES[s.id] && CUES[s.id].cues) || null;
+    VX.dur = (CUES[s.id] && CUES[s.id].dur) || estDur(s.id);
+    VX.t = 0;
+    renderSecHead(s);
+    $('#vxCapAr').textContent = ''; $('#vxCapEn').textContent = '';
+    $('#vxCapBar').style.width = '0%';
+
+    A.pause();
+    A.src = 'audio/' + TRACK + '/' + s.id + '.mp3';
+    VX.silent = false;
+    const p = A.play();
+    if(p && p.catch) p.catch(() => { VX.silent = true; });
+    VX.playing = true;
+    $('#vxPlay').textContent = '❚❚';
+    cancelAnimationFrame(VX.raf);
+    VX.last = performance.now();
+    VX.raf = requestAnimationFrame(tick);
+  }
+
+  function tick(){
+    if(!VX.playing) return;
+    const now = performance.now();
+    if(VX.silent){
+      VX.t += (now - VX.last) / 1000;
+      if(VX.t >= VX.dur) return nextSection();
+    } else {
+      if(A.ended) return nextSection();
+      VX.t = A.currentTime;
+    }
+    VX.last = now;
+    paint();
+    VX.raf = requestAnimationFrame(tick);
+  }
+
+  function paint(){
+    const t = VX.t, d = VX.dur;
+    const total = VX.steps.reduce((a, s) => a + s.w, 0) || 1;
+    let acc = 0, active = VX.steps.length - 1;
+    for(let k = 0; k < VX.steps.length; k++){
+      const st = VX.steps[k];
+      if(t / d <= (acc + st.w) / total){ active = k; break; }
+      acc += st.w;
+    }
+    if(t < Math.min(2.4, d * 0.14)){
+      if(VX.lastBeat !== -2){ renderSecHead(SECTIONS[VX.i]); VX.lastBeat = -2; VX.lastUpto = -2; }
+    } else {
+      const cur = VX.steps[active] || { b: 0, ii: -1 };
+      if(cur.quiz){ if(VX.lastBeat !== -3) renderQuiz(SECTIONS[VX.i].id); }
+      else if(cur.b !== VX.lastBeat || cur.ii !== VX.lastUpto) renderStep(cur.b, cur.ii);
+    }
+    if(VX.cues){
+      let ci = -1;
+      for(let k = 0; k < VX.cues.length; k++){ if(t >= VX.cues[k].t0) ci = k; }
+      if(ci !== VX.capIdx){
+        VX.capIdx = ci;
+        const c = VX.cues[ci];
+        $('#vxCapAr').textContent = c ? c.ar : '';
+        $('#vxCapEn').textContent = c ? (c.en || '') : '';
+      }
+      const c = VX.cues[VX.capIdx];
+      if(c && c.t1 > c.t0){
+        const p = Math.max(0, Math.min(1, (t - c.t0) / (c.t1 - c.t0)));
+        $('#vxCapBar').style.width = (p * 100).toFixed(1) + '%';
+      }
+    }
+    $('#vxProg').style.width = ((((VX.prevDur || 0) + Math.min(t, d)) / (VX.totalDur || 1)) * 100).toFixed(2) + '%';
+  }
+
+  function nextSection(){
+    VX.prevDur = (VX.prevDur || 0) + VX.dur;
+    if(VX.i + 1 >= SECTIONS.length) return finish();
+    startSection(VX.i + 1);
+  }
+  function prevSection(){
+    VX.prevDur = Math.max(0, (VX.prevDur || 0) - (VX.dur || 0));
+    startSection(Math.max(0, VX.i - 1));
+  }
+  function finish(){
+    VX.playing = false; cancelAnimationFrame(VX.raf); A.pause();
+    $('#vxBody').innerHTML = '<div class="vx-end"><b>خلصنا.</b><span>CSAI 101 · Lecture 01 · Ahmed Gamaa</span></div>';
+    $('#vxProg').style.width = '100%';
+    $('#vxCapAr').textContent = ''; $('#vxCapEn').textContent = '';
+  }
+
+  function open(from){
+    VX.prevDur = 0;
+    VX.totalDur = SECTIONS.reduce((a, s) => a + ((CUES[s.id] && CUES[s.id].dur) || estDur(s.id)), 0);
+    const el = $('#vx'); el.hidden = false; el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('vxing');
+    startSection(from || 0);
+  }
+  function close(){
+    VX.playing = false; cancelAnimationFrame(VX.raf); A.pause();
+    const el = $('#vx'); el.hidden = true; el.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('vxing');
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  }
+
+  function toggle(){
+    VX.playing = !VX.playing;
+    $('#vxPlay').textContent = VX.playing ? '❚❚' : '▶';
+    if(VX.playing){
+      VX.last = performance.now();
+      if(!VX.silent) A.play().catch(() => { VX.silent = true; });
+      VX.raf = requestAnimationFrame(tick);
+    } else {
+      if(!VX.silent) A.pause();
+      cancelAnimationFrame(VX.raf);
+    }
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-vx]'); if(!b) return;
+    const k = b.dataset.vx;
+    if(k === 'play') toggle();
+    if(k === 'next') nextSection();
+    if(k === 'prev') prevSection();
+    if(k === 'fs'){
+      const el = $('#vx');
+      if(document.fullscreenElement) document.exitFullscreen();
+      else if(el.requestFullscreen) el.requestFullscreen();
+    }
+    if(k === 'close') close();
+  });
+
+  let ctlTimer = 0;
+  document.addEventListener('mousemove', () => {
+    const el = $('#vx'); if(!el || el.hidden) return;
+    el.classList.add('ctl-on');
+    clearTimeout(ctlTimer);
+    ctlTimer = setTimeout(() => el.classList.remove('ctl-on'), 2200);
+  });
+  document.addEventListener('keydown', e => {
+    if($('#vx').hidden) return;
+    if(e.code === 'Space'){ e.preventDefault(); toggle(); }
+    if(e.code === 'ArrowLeft') nextSection();
+    if(e.code === 'ArrowRight') prevSection();
+    if(e.key === 'Escape') close();
+    if(e.key === 'f' || e.key === 'F'){
+      const el = $('#vx');
+      if(document.fullscreenElement) document.exitFullscreen();
+      else if(el.requestFullscreen) el.requestFullscreen();
+    }
+  });
+
+  const heroBtn = $('#heroVideo');
+  if(heroBtn) heroBtn.addEventListener('click', () => open(0));
+  const startBtn = $('#vxStart');
+  if(startBtn) startBtn.addEventListener('click', () => {
+    const sel = $('#vxFrom');
+    open(sel ? (parseInt(sel.value, 10) || 0) : 0);
+  });
+
+  function renderScript(){
+    const box = $('#scriptList'); if(!box || box.dataset.done) return;
+    box.dataset.done = '1';
+    box.innerHTML = SECTIONS.map(s => {
+      const lines = NARRATION[s.id] || [];
+      return '<div class="sc"><div class="sc-h"><span class="sc-n">' + s.n + '</span>' +
+        '<div class="sc-t"><h3>' + s.ar + '</h3><p>' + s.en + '</p></div>' +
+        '<button class="sc-copy" data-sec="' + s.id + '">انسخ</button></div>' +
+        '<ol>' + lines.map(l => '<li>' + l + '</li>').join('') + '</ol></div>';
+    }).join('');
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.sc-copy'); if(!b) return;
+    const txt = (NARRATION[b.dataset.sec] || []).join('\n');
+    navigator.clipboard.writeText(txt).then(() => {
+      const old = b.textContent; b.textContent = 'اتنسخ';
+      setTimeout(() => { b.textContent = old; }, 1400);
+    }).catch(() => {});
+  });
+
+  const sel = $('#vxFrom');
+  if(sel) sel.innerHTML = SECTIONS.map((s, i) => '<option value="' + i + '">' + s.n + ' — ' + s.ar + '</option>').join('');
+
+  fetch('audio/' + TRACK + '/cues.json').then(r => r.ok ? r.json() : {}).then(j => {
+    CUES = j || {};
+    VX.totalDur = SECTIONS.reduce((a, s) => a + ((CUES[s.id] && CUES[s.id].dur) || estDur(s.id)), 0);
+  }).catch(() => {});
+
+  renderScript();
+  document.addEventListener('click', e => { if(e.target.closest('[data-view="script"]')) renderScript(); });
+  window.VXMODE = { open, close };
+})();
+</script>
+
+
 </body>
 </html>

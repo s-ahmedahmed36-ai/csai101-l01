@@ -1,0 +1,59 @@
+<section class="view" id="view-video">
+  <div class="wrap">
+    <header class="vh">
+      <h1>وضع الفيديو</h1>
+      <p class="h-en">Video mode: the page narrates itself, nothing else on screen</p>
+    </header>
+    <p class="lead ar">الوضع ده بيحوّل المحاضرة لفيديو: كل قسم بيتشرح بصوت، والنقط بتظهر واحدة واحدة مع الكلام، والقسم اللي بعده يبدأ لوحده. مفيش زراير ولا قوايم على الشاشة، فتقدر تسجّل الشاشة زي ما هي.</p>
+    <p class="lead en">Video mode turns the lecture into a recording: each section is spoken, the points appear as they are said, and the next section starts on its own. No buttons or menus stay on screen, so a screen recording comes out clean.</p>
+
+    <div class="vstart">
+      <div class="vstart-main">
+        <button class="btn btn-primary btn-lg" id="vxStart">شغّل من الأول <span aria-hidden="true">▶</span></button>
+        <div class="vstart-pick">
+          <label for="vxFrom">ابدأ من قسم</label>
+          <select id="vxFrom"></select>
+        </div>
+      </div>
+      <ul class="vstart-tips">
+        <li><b>16:9</b> — سجّل الشاشة أفقياً، المحتوى بيتوزّع على عمودين.</li>
+        <li><b>9:16</b> — سجّل رأسياً (ريلز/شورتس)، كل حاجة بتتحول لعمود واحد بخط أكبر.</li>
+        <li>المسافة بتوقف، والسهمين بيغيّروا القسم، و<b>F</b> ملء الشاشة.</li>
+      </ul>
+    </div>
+
+    <div class="vnote">
+      <b>الصوت</b>
+      <p class="ar">كل قسم له ملف صوت في <code>audio/sN.mp3</code>. لو الملف مش موجود، الوضع بيمشي بالوقت بس من غير صوت، وده اللي بيشتغل دلوقتي لحد ما التسجيلات تتحط.</p>
+      <p class="en">Each section plays <code>audio/sN.mp3</code>. With no file present the mode still runs on timing, silently.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-script">
+  <div class="wrap">
+    <header class="vh">
+      <h1>السكريبت</h1>
+      <p class="h-en">The narration, written out</p>
+    </header>
+    <p class="lead ar">ده الكلام اللي بيتقال في كل قسم، جملة في السطر. لو عايز تحط صوتك إنت بدل الصوت الجاهز، اقرأ من هنا: كل سطر هو سطر تعليق واحد على الشاشة.</p>
+    <p class="lead en">This is what each section says, one sentence per line. Read from here to record it in your own voice; each line is one caption on screen.</p>
+    <div id="scriptList"></div>
+  </div>
+</section>
+
+<div class="vx" id="vx" hidden>
+  <div class="vx-prog"><i id="vxProg"></i></div>
+  <div class="vx-top"><span id="vxLabel">CSAI 101 · LECTURE 01</span><span id="vxCount" dir="ltr">1 / 8</span></div>
+  <div class="vx-stage" id="vxStage"><div class="vx-head" id="vxHead"></div><div class="vx-body" id="vxBody"></div></div>
+  <div class="vx-cap" id="vxCap"><p id="vxCapAr"></p><p id="vxCapEn"></p><i class="vx-cbar"><b id="vxCapBar"></b></i></div>
+  <div class="vx-ctl">
+    <button data-vx="prev" title="القسم السابق">‹</button>
+    <button data-vx="play" id="vxPlay" title="إيقاف مؤقت">❚❚</button>
+    <button data-vx="next" title="القسم التالي">›</button>
+    <span class="vx-sp"></span>
+    <button data-vx="fs" title="ملء الشاشة">⛶</button>
+    <button data-vx="close" title="خروج">✕</button>
+  </div>
+  <audio id="vxAudio" preload="auto"></audio>
+</div>

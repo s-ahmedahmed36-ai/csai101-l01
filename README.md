@@ -46,3 +46,22 @@ Nothing on the site is added from outside the deck: where the lecture is thin (f
 - Slide 30's operator list has no `%`, although slide 39 uses it.
 - The dozens program (slide 39) imports `math` but never uses it.
 - Slide 11 spells "Bagdad"; slide 12 has a stray comma in the algorithm definition.
+
+## Video mode · وضع الفيديو
+
+The site narrates itself so it can be screen-recorded and published as a video.
+
+- **Video tab, or the ▶ button on the cover.** Full-screen, no chrome, a thin progress line at the top. The section title holds for a beat, then each point lands on its own, the code types itself in, and the section ends into the next one automatically. Space pauses, ← → change section, F is fullscreen, Esc exits, the mouse shows controls for two seconds and then they fade.
+- **Both aspect ratios.** 16:9 and 9:16 are laid out separately: the header collapses to a single line, type sizes are set in `vmin` so they read the same in either frame, and figures are capped so nothing is ever cropped.
+- **Narration.** One track per section in `audio/ar/s1.mp3` … `s8.mp3` (96 kbps mono, 4.9 MB total), spoken from the scripts in `src/03-narration.js`. The section advances when its audio ends.
+- **Captions.** `audio/ar/cues.json` holds one timed line per spoken sentence. Timings come from measuring the pauses in each file with `ffmpeg silencedetect` and snapping the sentence boundaries onto them, so a caption changes when the sentence does.
+- **Script view.** The same lines as plain text, one sentence per line, with a copy button per section, for recording it in his own voice.
+- **A second language track** drops in beside the Arabic one rather than replacing it: add `audio/en/s1.mp3` … `s8.mp3` and `audio/en/cues.json` with the same shape, then set `data-vtrack="en"` on `<html>` (the default is `ar`).
+
+### Rebuilding the timings
+
+    python3 make-cues.py        # Arabic track
+    python3 make-cues.py en     # if a second track is added
+    node build.js
+
+The cue file is rebuilt from the narration sentences and each file's length; nothing else needs touching.
