@@ -34,7 +34,7 @@ const gen = '<script>\nconst SECTIONS = ' + JSON.stringify(box.SECTIONS, null, 1
 fs.writeFileSync(path.join(root, 'src', '04-data.gen.js'), gen, 'utf8');
 
 const parts = ['01-head.html','02a-lecture.html','02b-lecture.html','02c-lecture.html',
-  '02d-glossary.html','04-data.gen.js','05-app.js','06-tail.html'].filter(f => fs.existsSync(path.join(root,'src',f)));
+  '02d-glossary.html','04-data.gen.js','04f-glossary.js','05-app.js','06-tail.html'].filter(f => fs.existsSync(path.join(root,'src',f)));
 let html = parts.map(src).join('\n');
 // tag python code blocks for highlighting (skip numbered recipes / Step pseudocode)
 html = html.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (m, body) => {

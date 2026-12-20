@@ -37,7 +37,7 @@ function show(view, push){
   if(push && location.hash!=='#'+view) history.replaceState(null,'','#'+view);
   window.scrollTo({top:0,behavior:'instant'});
 }
-$$('.tab').forEach(t=>t.addEventListener('click',()=>{ show(t.dataset.view,true); if(t.dataset.view==='progress') renderProgress(); }));
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{ show(t.dataset.view,true); if(t.dataset.view==='progress') renderProgress(); if(t.dataset.view==='glossary') renderGlossary(); }));
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto,true)));
 $('#printBtn').addEventListener('click',()=>window.print());
 
@@ -279,13 +279,49 @@ function renderProgress(){
 }
 $('#resetBtn').addEventListener('click',()=>{ if(confirm('هتمسح كل التقدم على الجهاز ده. متأكد؟')){ STORE={answers:{},sessions:[],theme:STORE.theme}; save(STORE); renderProgress(); } });
 
+
+/* ============ glossary ============ */
+let G_STATE = {q:'', g:'all'};
+function renderGlossary(){
+  const body = $('#gBody'); if(!body) return;
+  $('#gCount').textContent = GLOSSARY.length + ' terms';
+  if(!$('#gChips').childElementCount){
+    const mk = (id,label)=>'<button class="gchip" data-g="'+id+'" aria-pressed="'+(id==='all')+'">'+label+'</button>';
+    $('#gChips').innerHTML = mk('all','الكل') + GGROUPS.map(g=>mk(g.id,g.ar)).join('');
+    $('#gChips').addEventListener('click',e=>{
+      const b=e.target.closest('[data-g]'); if(!b) return;
+      G_STATE.g=b.dataset.g;
+      $$('#gChips .gchip').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.g===G_STATE.g)));
+      renderGlossary();
+    });
+    $('#gSearch').addEventListener('input',e=>{ G_STATE.q=e.target.value.trim().toLowerCase(); renderGlossary(); });
+  }
+  const q=G_STATE.q;
+  const match = t => !q || (t.en+' '+t.ar+' '+t.da+' '+t.de).toLowerCase().includes(q);
+  const groups = GGROUPS.filter(g=>G_STATE.g==='all'||g.id===G_STATE.g);
+  let html='', total=0;
+  groups.forEach(g=>{
+    const items = GLOSSARY.filter(t=>t.g===g.id && match(t));
+    if(!items.length) return;
+    total += items.length;
+    html += '<div class="ghead"><span>'+g.ar+'</span><span class="en">'+g.en+'</span><span class="sl">slides '+g.slides+'</span></div><div class="glist">';
+    items.forEach(t=>{
+      html += '<div class="gitem"><div class="gtop"><span class="gen">'+esc(t.en)+'</span><span class="gar">'+esc(t.ar)+'</span><span class="gs">slide '+t.s+'</span></div>'+
+              '<p class="gd">'+esc(t.da)+'</p><p class="gd en2">'+esc(t.de)+'</p></div>';
+    });
+    html += '</div>';
+  });
+  body.innerHTML = total ? html : '<div class="empty">مفيش مصطلح بالكلمة دي. جرّب كلمة تانية.</div>';
+  if(q) $('#gCount').textContent = total + ' / ' + GLOSSARY.length;
+}
+
 /* ============ boot ============ */
 applyTheme(STORE.theme||'auto');
 $('#bankCount').textContent = QUESTIONS.length+' questions';
 $$('pre code.py').forEach(highlight);
 navInit();
 const h=(location.hash||'').replace('#','');
-if(['quiz','progress','lecture'].includes(h)) show(h,false);
+if(['quiz','progress','lecture','glossary'].includes(h)){ show(h,false); if(h==='glossary') renderGlossary(); }
 else if(h){ show('lecture',false); setTimeout(()=>{ const el=document.getElementById(h); if(el) el.scrollIntoView(); },60); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>

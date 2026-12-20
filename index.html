@@ -107,11 +107,38 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 /* ---------- lecture ---------- */
 .hero{
   background:linear-gradient(160deg,var(--surface),var(--surface-2));
-  border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; margin-bottom:22px;
+  border:1px solid var(--line); border-radius:var(--r-lg); padding:20px; margin-bottom:22px;
   box-shadow:var(--shadow);
 }
+.cover{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.cover{grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:stretch}}
+.cover-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.eyebrow{
+  font-family:var(--font-en);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;direction:ltr;text-align:right;font-weight:600;
+}
+.cover-photo{
+  margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16/10;background:var(--surface-2);
+}
+@media(max-width:819px){.cover-photo{order:-1;aspect-ratio:5/4;max-height:320px}}
+@media(min-width:820px){.cover-photo{aspect-ratio:4/5;order:2}}
+.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.cover-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--surface) 78%,transparent) 100%);
+}
+.cover-cap{
+  position:absolute;inset-inline-start:12px;bottom:10px;z-index:1;
+  font-family:var(--font-en);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-2);background:color-mix(in srgb,var(--surface) 82%,transparent);
+  padding:3px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+.name-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.name{font-family:var(--font-en);font-size:14.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.name-sub{font-size:12.5px;color:var(--muted)}
 .hero h1{font-size:clamp(21px,4.4vw,30px);line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
-.hero .h-en{font-family:var(--font-en);direction:ltr;text-align:left;color:var(--muted);font-size:14px;margin:0 0 14px}
+.hero .h-en{font-family:var(--font-en);direction:ltr;text-align:right;color:var(--muted);font-size:14px;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{
   font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--surface-2);
@@ -178,7 +205,7 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 }
 html[data-theme="dark"] .sec-num{color:#06231f}
 .sec h2{font-size:clamp(18px,3.4vw,22px);margin:2px 0 2px;line-height:1.3}
-.sec .h-en{font-family:var(--font-en);direction:ltr;text-align:left;font-size:13px;color:var(--muted);margin:0}
+.sec .h-en{font-family:var(--font-en);direction:ltr;text-align:right;font-size:13px;color:var(--muted);margin:0}
 .sec-slides{font-size:12px;color:var(--muted);margin:2px 0 14px;font-family:var(--font-en)}
 .sec h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
 .sec p{margin:0 0 10px}
@@ -386,6 +413,37 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .foot{max-width:var(--maxw);margin:0 auto;padding:26px 16px 40px;color:var(--muted);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
 .foot .en{font-family:var(--font-en);direction:ltr;text-align:left;display:block;margin-top:6px;font-size:12px}
 
+
+/* ---------- glossary ---------- */
+.gbar{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}
+#gSearch{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink);min-height:46px;
+}
+#gSearch:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.gchips::-webkit-scrollbar{display:none}
+.gchip{
+  flex:none;font-size:12.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;font-weight:600;min-height:34px;
+  transition:background .15s,border-color .15s;
+}
+.gchip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.ghead{display:flex;align-items:baseline;gap:9px;margin:24px 0 9px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+.ghead .en{font-family:var(--font-en);font-size:11.5px;font-weight:500;color:var(--muted)}
+.ghead .sl{margin-inline-start:auto;font-family:var(--font-en);font-size:11px;color:var(--muted);font-weight:500}
+.glist{display:grid;gap:8px}
+.gitem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}
+.gtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:5px}
+.gen{
+  font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--accent-ink);
+  direction:ltr;background:var(--accent-soft);padding:1px 7px;border-radius:6px;
+}
+.gar{font-weight:700;font-size:14.5px}
+.gs{margin-inline-start:auto;font-family:var(--font-en);font-size:11px;color:var(--muted);white-space:nowrap}
+.gd{font-size:14px;margin:0;line-height:1.7}
+.gd.en2{font-family:var(--font-en);direction:ltr;text-align:left;font-size:12.5px;color:var(--muted);margin-top:4px;border-left:2px solid var(--line);padding-left:9px}
+
 /* sticky action bar on mobile */
 .actionbar{
   position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
@@ -417,6 +475,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
     <div class="tabs" role="tablist" aria-label="أقسام الموقع">
       <button class="tab" role="tab" data-view="lecture" aria-selected="true">المحاضرة</button>
       <button class="tab" role="tab" data-view="quiz" aria-selected="false">تدريب</button>
+      <button class="tab" role="tab" data-view="glossary" aria-selected="false">المعجم</button>
       <button class="tab" role="tab" data-view="progress" aria-selected="false">تقدمي</button>
     </div>
   </div>
@@ -428,18 +487,31 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 <section class="view on" id="view-lecture">
 
   <div class="hero">
-    <h1>المحاضرة 01: أول برنامج</h1>
-    <p class="h-en">CSAI 101 — Fundamentals of Programming and Computer Science · Lecture 01: First Program</p>
-    <div class="chips">
-      <span class="chip acc">٣٩ شريحة</span>
-      <span class="chip">٨ أقسام</span>
-      <span class="chip">١٥٠ سؤال بتصحيح</span>
-      <span class="chip">Zewail University</span>
-      <span class="chip">كل حاجة من الشرائح</span>
-    </div>
-    <div class="hero-actions">
-      <button class="btn btn-primary" data-goto="quiz">ابدأ التدريب <span aria-hidden="true">←</span></button>
-      <button class="btn btn-ghost" id="printBtn">اطبع الصفحة</button>
+    <div class="cover">
+      <div class="cover-txt">
+        <p class="eyebrow">CSAI 101 &middot; Lecture 01</p>
+        <h1>المحاضرة 01: أول برنامج</h1>
+        <p class="h-en">Fundamentals of Programming and Computer Science &middot; First Program</p>
+        <div class="chips">
+          <span class="chip acc">٣٩ شريحة</span>
+          <span class="chip">٨ أقسام</span>
+          <span class="chip">١٥٠ سؤال بتصحيح</span>
+          <span class="chip">معجم مصطلحات</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-goto="quiz">ابدأ التدريب <span aria-hidden="true">←</span></button>
+          <a class="btn btn-ghost" href="csai101-l01-study-guide.pdf" download>حمّل الدليل PDF</a>
+          <button class="btn btn-ghost" id="printBtn">اطبع الصفحة</button>
+        </div>
+        <div class="name-row">
+          <span class="name">Ahmed Gamaa</span>
+          <span class="name-sub">دليل مذاكرة شخصي</span>
+        </div>
+      </div>
+      <figure class="cover-photo">
+        <img src="assets/cover.jpg" alt="Ahmed Gamaa at Zewail City" width="880" height="1100" loading="eager" decoding="async">
+        <figcaption class="cover-cap">Zewail City</figcaption>
+      </figure>
     </div>
   </div>
 
@@ -1380,6 +1452,23 @@ print(r)</code></pre>
     <h2 style="font-size:16px;margin:0 0 6px">الأسئلة اللي محتاجة شغل</h2>
     <div id="weakList"></div>
   </div>
+</section>
+
+<!-- ==================== GLOSSARY ==================== -->
+<section class="view" id="view-glossary">
+  <div class="qhead">
+    <h2>المعجم</h2>
+    <span class="pill num" id="gCount"></span>
+  </div>
+  <p class="bi">
+    <span class="ar">كل مصطلح تقني في المحاضرة، بالعربي والإنجليزي، وتعريفه من الشرائح نفسها مش من قاموس. مرتّب في مجموعات تقدر تذاكرها واحدة واحدة، وتقدر تدوّر على أي كلمة.</span>
+    <span class="en">Every technical term the lecture uses, English and Arabic, defined from the deck itself rather than a dictionary. Grouped so it can be studied a group at a time, and searchable.</span>
+  </p>
+  <div class="gbar">
+    <input id="gSearch" type="search" placeholder="دوّر على مصطلح… (عربي أو إنجليزي)" autocomplete="off" aria-label="بحث في المعجم">
+    <div class="gchips" id="gChips"></div>
+  </div>
+  <div id="gBody"></div>
 </section>
 
 <script>
@@ -3846,6 +3935,178 @@ const QUESTIONS = [
 </script>
 
 <script>
+const GGROUPS = [
+  {id:'g1', ar:'الهاردوير والسوفتوير', en:'Hardware & software', slides:'3–5'},
+  {id:'g2', ar:'الخوارزميات والبرمجة', en:'Algorithms', slides:'6–16'},
+  {id:'g3', ar:'الذاكرة والمتغيرات', en:'Memory & variables', slides:'20–21'},
+  {id:'g4', ar:'الأنواع والتحويل', en:'Types & conversion', slides:'22–25'},
+  {id:'g5', ar:'الإدخال والإخراج', en:'Input & output', slides:'26–29'},
+  {id:'g6', ar:'التعابير ومكتبة math', en:'Expressions & math', slides:'17–19, 30, 35–39'}
+];
+
+const GLOSSARY = [
+/* ---- g1 hardware & software ---- */
+{en:'Input Unit', ar:'وحدة الإدخال', s:4, g:'g1',
+ da:'بتستقبل الإدخال من المستخدم، وتترجمه، وتبعته للمعالج. أمثلتها: keyboard و joystick و microphone و mouse.',
+ de:'Accepts inputs from users, translates it, and transmits it to the processor. Examples: keyboard, joystick, microphone, mouse.'},
+{en:'Output Unit', ar:'وحدة الإخراج', s:4, g:'g1',
+ da:'بتعرض المعلومات اللي اتشغّلت للعالم برّه. أمثلتها: monitors و printers (2D و3D) و speakers و projectors.',
+ de:'Displays processed information to the outside world. Examples: monitors, printers (2D and 3D), speakers, projectors.'},
+{en:'Arithmetic and Logic Unit (ALU)', ar:'وحدة الحساب والمنطق', s:4, g:'g1',
+ da:'بتحسب التعابير الحسابية والمنطقية: بتقرأ المعاملات من الذاكرة، وتعمل العملية، وتخزّن الناتج في الذاكرة.',
+ de:'Calculates arithmetic and logical expressions: reads the operands from memory, performs the operation, and stores the resultant value in memory.'},
+{en:'Control Unit', ar:'وحدة التحكم', s:4, g:'g1',
+ da:'بتنسّق عمل كل الوحدات التانية. هي «nerve center» اللي بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.',
+ de:'Coordinates the operation of all other units. It is the nerve center that sends control signals to all units and senses their status.'},
+{en:'Memory Unit', ar:'وحدة الذاكرة', s:4, g:'g1',
+ da:'بتخزّن البرامج والبيانات. ليها فئتين: primary و secondary.',
+ de:'Stores programs and data. Two classes: primary and secondary.'},
+{en:'Processor', ar:'المعالج', s:3, g:'g1',
+ da:'الصندوق اللي جوه الكمبيوتر وفيه الـ Control Unit والـ ALU (في رسم الشريحة 3).',
+ de:'The box inside the computer that holds the Control Unit and the ALU (slide 3 diagram).'},
+{en:'Bus', ar:'الناقل', s:3, g:'g1',
+ da:'الشريط اللي كل الوحدات متوصلة بيه في الرسم، وبيتبادل عليه البيانات. الشريحة بتعرضه في الرسم من غير تعريف في النص.',
+ de:'The bar every unit connects to in the diagram, over which data is exchanged. The deck shows it in the drawing without defining it in the text.'},
+{en:'Software program', ar:'برنامج', s:5, g:'g1',
+ da:'سلسلة من التعليمات. الكمبيوتر بينفّذ مجموعة محددة من التعليمات، واحدة في المرة.',
+ de:'A sequence of instructions. A computer performs a specific set of instructions, one at a time.'},
+{en:'Instruction set', ar:'مجموعة التعليمات', s:5, g:'g1',
+ da:'القدرات اللي الكمبيوتر بينفّذها: get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions.',
+ de:'The capabilities the computer performs: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions.'},
+
+/* ---- g2 algorithms ---- */
+{en:'Algorithm', ar:'خوارزمية', s:11, g:'g2',
+ da:'مجموعة خطوات بتوصف إزاي تتعمل مهمة (تعريف غير رسمي). وبشكل رسمي: ordered و executable و terminating.',
+ de:'A set of steps that describes how a task can be performed (informal). Formally: an ordered set of executable steps that defines a terminating process.'},
+{en:'Ordered', ar:'مرتّب', s:12, g:'g2',
+ da:'الخطوات بتتنفذ في تسلسل. الخوارزميات المتوازية ليها أكتر من مسار تنفيذ، والـ nondeterministic مش بتلتزم بالقيد ده.',
+ de:'Steps are executed in a sequence. Parallel algorithms may have more than one execution path, and nondeterministic algorithms do not conform to this restriction.'},
+{en:'Executable', ar:'قابل للتنفيذ', s:12, g:'g2',
+ da:'خطوة ممكن تتعمل فعلاً. «اعمل ليستة بكل الأعداد الصحيحة الموجبة» مش executable.',
+ de:'A step that can be done. "Make a list of all the positive integers" is not executable.'},
+{en:'Terminating', ar:'منتهي', s:12, g:'g2',
+ da:'التنفيذ لازم يوصل لنهاية. فيه عمليات مفيدة مالهاش نهاية زي متابعة العلامات الحيوية لمريض.',
+ de:'The execution must lead to an end. Some meaningful non-terminating processes exist, such as monitoring the vital signs of a patient.'},
+{en:'Pseudocode', ar:'كود شبه برمجي', s:13, g:'g2',
+ da:'نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، وأقل رسمية من لغة البرمجة الهدف.',
+ de:'An intuitive notational system in which ideas are expressed informally; less formal than the target programming language.'},
+{en:'Flowchart', ar:'مخطط سير', s:13, g:'g2',
+ da:'تمثيل رسومي للخوارزمية، بيوضّح الانتقالات ويسهّل تحليل مسارات التنفيذ. الشريحة بتعرّفه من غير ما ترسم واحد.',
+ de:'A graphical representation of an algorithm that visualizes transitions and execution paths. The deck defines it without drawing one.'},
+{en:'while loop', ar:'حلقة while', s:8, g:'g2',
+ da:'بتكرر طول ما الشرط صح (valid / True). مثال الشريحة: «While not well mixed» في وصفة الأومليت.',
+ de:'Repeats as long as a condition remains valid (True). The deck\'s example: "While not well mixed" in the omelette recipe.'},
+{en:'for loop', ar:'حلقة for', s:9, g:'g2',
+ da:'بتكرر عدد معروف من المرات (count). مثال الشريحة: «Repeat 5 times» لعمل ٥ أطباق.',
+ de:'Repeats a known number of times (the count). The deck\'s example: "Repeat 5 times" to make five plates.'},
+{en:'Dependencies', ar:'الاعتماديات', s:7, g:'g2',
+ da:'كل خطوة بتبني على اللي قبلها، وهي المفتاح اللي بيحدد الترتيب الصح للخطوات.',
+ de:'Each step builds on the previous ones; dependencies are the key to determining the correct order.'},
+{en:'Testing', ar:'الاختبار', s:10, g:'g2',
+ da:'مقارنة ناتج البرنامج بنتيجة بشر متوقعة — مش مجرد إن الكود اشتغل.',
+ de:'Comparing the program\'s result against a human result — not merely that the code ran.'},
+{en:'Input range', ar:'مدى الإدخال', s:10, g:'g2',
+ da:'حدود القيم اللي الإدخال ممكن يكون فيها؛ بتتحدد في الخطوة الأولى مع الـ output والعلاقة بينهم.',
+ de:'The bounds the input can take; identified in step 1 together with the output and the relationship between them.'},
+
+/* ---- g3 memory & variables ---- */
+{en:'Byte', ar:'بايت', s:20, g:'g3',
+ da:'الذاكرة مقسّمة لبايتات، وكل بايت له عنوان بيتكتب بالأرقام الثنائية (binary).',
+ de:'Memory is divided into bytes, and each byte has its own address represented by binary numbers.'},
+{en:'Memory location', ar:'مكان في الذاكرة', s:20, g:'g3',
+ da:'٤ أو ٨ بايت بتكوّنه، وبيتخزن فيه عدد صحيح أو عدد عشري (زي 10.2345).',
+ de:'Formed by 4 or 8 bytes; it stores an integer or a floating number (e.g. 10.2345).'},
+{en:'Variable', ar:'متغير', s:21, g:'g3',
+ da:'مساحة ليها اسم لتخزين قيمة. الاسم لازم يبدأ بحرف أو _، وبعدها حروف وأرقام و _.',
+ de:'A named space for storing a value. The name must start with a letter or _, then letters, digits or _.'},
+{en:'Case sensitive', ar:'حساس لحالة الحروف', s:21, g:'g3',
+ da:'area و Area متغيرين مختلفين، لأن Python (زي معظم اللغات) بيفرّق بين الحروف الكبيرة والصغيرة.',
+ de:'area and Area are different variables, because Python (like most languages) is case sensitive.'},
+{en:'Reserved words', ar:'كلمات محجوزة', s:21, g:'g3',
+ da:'كلمات محجوزة للغة نفسها؛ الشريحة بتقول استخدم أسماء معبّرة وابعد عنها.',
+ de:'Words reserved by the language itself; the deck says use meaningful names and avoid them.'},
+
+/* ---- g4 types ---- */
+{en:'Integer (int)', ar:'عدد صحيح', s:22, g:'g4',
+ da:'عدد من غير كسر، زي x = 4. نوعه int، و type(x) بترجع int.',
+ de:'A whole number, as in x = 4. Its type is int, and type(x) returns int.'},
+{en:'Float', ar:'عدد عشري', s:23, g:'g4',
+ da:'عدد فيه نقطة عشرية، زي x = 4.0. و 4.0 * 2 بتطلع 8.0 — يعني float بيفضل float.',
+ de:'A number with a decimal point, as in x = 4.0. And 4.0 * 2 gives 8.0 — a float stays a float.'},
+{en:'String (str)', ar:'نص', s:24, g:'g4',
+ da:'قيمة بين علامات تنصيص، زي \'A\' أو \'4\'. النص اللي فيه رقم لسه نص، مش رقم.',
+ de:'A value inside quotes, as in \'A\' or \'4\'. A string that looks like a number is still a string.'},
+{en:'type()', ar:'دالة النوع', s:22, g:'g4',
+ da:'دالة جاهزة بترجع نوع الكائن. لازم تعوّض بالمتغير الأول قبل ما تجاوب.',
+ de:'A built-in function that returns the type of the object. Substitute the variable first before answering.'},
+{en:'Conversion (int, float, str)', ar:'تحويل النوع', s:25, g:'g4',
+ da:'int(\'4\') = 4، و int(4.5) = 4 (بيقطع مش بيقرّب)، و float(\'4\') = 4.0، و str(4.2) = \'4.2\'.',
+ de:'int(\'4\') = 4, int(4.5) = 4 (truncates, does not round), float(\'4\') = 4.0, str(4.2) = \'4.2\'.'},
+{en:'Concatenation', ar:'دمج النصوص', s:24, g:'g4',
+ da:'جمع نصين بيدمجهم: \'A\' + \'3\' = \'A3\'. وجمع نص مع رقم من غير تحويل بيدي خطأ.',
+ de:'Adding two strings joins them: \'A\' + \'3\' = \'A3\'. Adding a string and a number without conversion raises an error.'},
+{en:'String repetition', ar:'تكرار النص', s:24, g:'g4',
+ da:'ضرب نص في عدد بيكرره: \'A\' * 2 = \'AA\'، و \'4\' * 2 = \'44\'.',
+ de:'Multiplying a string by a number repeats it: \'A\' * 2 = \'AA\', and \'4\' * 2 = \'44\'.'},
+
+/* ---- g5 input/output ---- */
+{en:'input()', ar:'الإدخال', s:26, g:'g5',
+ da:'بتوقف تنفيذ البرنامج وتاخد إدخال من الكيبورد، وبترجع النص اللي المستخدم كتبه — النوع الافتراضي نص.',
+ de:'Holds program execution to get input from the keyboard and returns the text the user typed — the default type is string.'},
+{en:'Message (prompt)', ar:'الرسالة', s:26, g:'g5',
+ da:'النص اللي بيتكتب جوه input() وبيظهر للمستخدم قبل ما يكتب، زي \'Enter height: \'.',
+ de:'The text inside input() shown to the user before they type, as in \'Enter height: \'.'},
+{en:'print()', ar:'الطباعة', s:28, g:'g5',
+ da:'بتعرض قيمة أو نص على الشاشة: print(h) بتطبع اللي في h.',
+ de:'Displays a value or text on the screen: print(h) prints what h holds.'},
+{en:'Comma in print', ar:'الفاصلة في print', s:29, g:'g5',
+ da:'مابتطلبش تحويل نوع، وبتضيف مسافة أوتوماتيك بين العناصر: print(\'Height =\', h) بتطبع Height = 5.',
+ de:'Needs no type conversion and automatically inserts a space between elements: print(\'Height =\', h) prints Height = 5.'},
+
+/* ---- g6 expressions & math ---- */
+{en:'Substitution', ar:'التعويض', s:17, g:'g6',
+ da:'إنك تحط قيمة الاسم مكانه وتكمّل خطوة خطوة، من جوّه لبرّه في الدوال المتداخلة.',
+ de:'Replacing a name with its value and continuing step by step, inside-out for nested function calls.'},
+{en:'import', ar:'الاستيراد', s:19, g:'g6',
+ da:'استيراد مكتبة قبل استخدام أي دالة من جواها: import math.',
+ de:'Importing a library before calling any function from inside it: import math.'},
+{en:'math.exp(x)', ar:'الأس الطبيعي', s:19, g:'g6',
+ da:'e مرفوعة لأس x. math.exp(2) = 7.38، و math.exp(0) = 1.',
+ de:'e raised to the power x. math.exp(2) = 7.38, and math.exp(0) = 1.'},
+{en:'math.sqrt(x)', ar:'الجذر التربيعي', s:19, g:'g6',
+ da:'الجذر التربيعي: math.sqrt(4) بترجع 2.',
+ de:'The square root: math.sqrt(4) returns 2.'},
+{en:'math.pi', ar:'باي', s:35, g:'g6',
+ da:'قيمة π من مكتبة math، ومستخدمة في مساحة الدايرة: area = math.pi*r**2.',
+ de:'The value of π from the math library, used for the circle area: area = math.pi*r**2.'},
+{en:'math.cos / math.sin', ar:'جيب التمام والجيب', s:19, g:'g6',
+ da:'دوال مثلثية في مكتبة math. math.cos(math.pi) = -1، و math.sin(math.pi/2) = 1.',
+ de:'Trigonometric functions in the math library. math.cos(math.pi) = -1, and math.sin(math.pi/2) = 1.'},
+{en:'math.ceil / math.floor', ar:'التقريب لفوق ولتحت', s:37, g:'g6',
+ da:'ceil بتقرّب لفوق (1.2 → 2)، و floor بتقرّب لتحت (1.2 → 1).',
+ de:'ceil rounds up (1.2 → 2), floor rounds down (1.2 → 1).'},
+{en:'Exponentiation (**)', ar:'الأس', s:30, g:'g6',
+ da:'** هي الأس: 5**2 = 25.',
+ de:'** is exponentiation: 5**2 = 25.'},
+{en:'Division (/)', ar:'القسمة', s:30, g:'g6',
+ da:'القسمة العادية بترجع الناتج بالكسر: 5/2 = 2.5.',
+ de:'Ordinary division keeps the fraction: 5/2 = 2.5.'},
+{en:'Floor division (//)', ar:'القسمة الصحيحة', s:39, g:'g6',
+ da:'قسمة بترمي الكسر، وهي نفس math.floor(N / 12).',
+ de:'Division that drops the fraction; it is the same as math.floor(N / 12).'},
+{en:'Remainder (%)', ar:'الباقي', s:39, g:'g6',
+ da:'باقي القسمة: N % 12. الشريحة 30 مش كاتبة % في قايمة العمليات، مع إن الشريحة 39 بتستخدمه.',
+ de:'The remainder of a division: N % 12. Slide 30 does not list % among the operations, although slide 39 uses it.'},
+{en:'Semicolon (;)', ar:'الفاصلة المنقوطة', s:30, g:'g6',
+ da:'بتفصل أكتر من جملة في سطر واحد: x = 4; y = 3.5; z = 2.',
+ de:'Separates multiple statements on one line: x = 4; y = 3.5; z = 2.'},
+{en:'Precedence', ar:'أسبقية العمليات', s:30, g:'g6',
+ da:'العمليات بتتنفذ واحدة في المرة حسب أولويتها. الشرائح بتقول إنها هتتدرس في محاضرة جاية، فالمحاضرة دي مابتديش الجدول الكامل.',
+ de:'Operations are executed one at a time according to their precedence. The deck defers this to a future lecture, so this lecture gives no full table.'}
+];
+</script>
+
+<script>
 /* ============ data join ============ */
 const QBY = {}; QUESTIONS.forEach(q=>QBY[q.id]=q);
 const SECBY = {}; SECTIONS.forEach(s=>SECBY[s.id]=s);
@@ -3884,7 +4145,7 @@ function show(view, push){
   if(push && location.hash!=='#'+view) history.replaceState(null,'','#'+view);
   window.scrollTo({top:0,behavior:'instant'});
 }
-$$('.tab').forEach(t=>t.addEventListener('click',()=>{ show(t.dataset.view,true); if(t.dataset.view==='progress') renderProgress(); }));
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{ show(t.dataset.view,true); if(t.dataset.view==='progress') renderProgress(); if(t.dataset.view==='glossary') renderGlossary(); }));
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto,true)));
 $('#printBtn').addEventListener('click',()=>window.print());
 
@@ -4126,13 +4387,49 @@ function renderProgress(){
 }
 $('#resetBtn').addEventListener('click',()=>{ if(confirm('هتمسح كل التقدم على الجهاز ده. متأكد؟')){ STORE={answers:{},sessions:[],theme:STORE.theme}; save(STORE); renderProgress(); } });
 
+
+/* ============ glossary ============ */
+let G_STATE = {q:'', g:'all'};
+function renderGlossary(){
+  const body = $('#gBody'); if(!body) return;
+  $('#gCount').textContent = GLOSSARY.length + ' terms';
+  if(!$('#gChips').childElementCount){
+    const mk = (id,label)=>'<button class="gchip" data-g="'+id+'" aria-pressed="'+(id==='all')+'">'+label+'</button>';
+    $('#gChips').innerHTML = mk('all','الكل') + GGROUPS.map(g=>mk(g.id,g.ar)).join('');
+    $('#gChips').addEventListener('click',e=>{
+      const b=e.target.closest('[data-g]'); if(!b) return;
+      G_STATE.g=b.dataset.g;
+      $$('#gChips .gchip').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.g===G_STATE.g)));
+      renderGlossary();
+    });
+    $('#gSearch').addEventListener('input',e=>{ G_STATE.q=e.target.value.trim().toLowerCase(); renderGlossary(); });
+  }
+  const q=G_STATE.q;
+  const match = t => !q || (t.en+' '+t.ar+' '+t.da+' '+t.de).toLowerCase().includes(q);
+  const groups = GGROUPS.filter(g=>G_STATE.g==='all'||g.id===G_STATE.g);
+  let html='', total=0;
+  groups.forEach(g=>{
+    const items = GLOSSARY.filter(t=>t.g===g.id && match(t));
+    if(!items.length) return;
+    total += items.length;
+    html += '<div class="ghead"><span>'+g.ar+'</span><span class="en">'+g.en+'</span><span class="sl">slides '+g.slides+'</span></div><div class="glist">';
+    items.forEach(t=>{
+      html += '<div class="gitem"><div class="gtop"><span class="gen">'+esc(t.en)+'</span><span class="gar">'+esc(t.ar)+'</span><span class="gs">slide '+t.s+'</span></div>'+
+              '<p class="gd">'+esc(t.da)+'</p><p class="gd en2">'+esc(t.de)+'</p></div>';
+    });
+    html += '</div>';
+  });
+  body.innerHTML = total ? html : '<div class="empty">مفيش مصطلح بالكلمة دي. جرّب كلمة تانية.</div>';
+  if(q) $('#gCount').textContent = total + ' / ' + GLOSSARY.length;
+}
+
 /* ============ boot ============ */
 applyTheme(STORE.theme||'auto');
 $('#bankCount').textContent = QUESTIONS.length+' questions';
 $$('pre code.py').forEach(highlight);
 navInit();
 const h=(location.hash||'').replace('#','');
-if(['quiz','progress','lecture'].includes(h)) show(h,false);
+if(['quiz','progress','lecture','glossary'].includes(h)){ show(h,false); if(h==='glossary') renderGlossary(); }
 else if(h){ show('lecture',false); setTimeout(()=>{ const el=document.getElementById(h); if(el) el.scrollIntoView(); },60); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 </script>

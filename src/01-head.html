@@ -107,11 +107,38 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 /* ---------- lecture ---------- */
 .hero{
   background:linear-gradient(160deg,var(--surface),var(--surface-2));
-  border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; margin-bottom:22px;
+  border:1px solid var(--line); border-radius:var(--r-lg); padding:20px; margin-bottom:22px;
   box-shadow:var(--shadow);
 }
+.cover{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.cover{grid-template-columns:minmax(0,1fr) 330px;gap:30px;align-items:stretch}}
+.cover-txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.eyebrow{
+  font-family:var(--font-en);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;direction:ltr;text-align:right;font-weight:600;
+}
+.cover-photo{
+  margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  aspect-ratio:16/10;background:var(--surface-2);
+}
+@media(max-width:819px){.cover-photo{order:-1;aspect-ratio:5/4;max-height:320px}}
+@media(min-width:820px){.cover-photo{aspect-ratio:4/5;order:2}}
+.cover-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.cover-photo::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--surface) 78%,transparent) 100%);
+}
+.cover-cap{
+  position:absolute;inset-inline-start:12px;bottom:10px;z-index:1;
+  font-family:var(--font-en);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-2);background:color-mix(in srgb,var(--surface) 82%,transparent);
+  padding:3px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+.name-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.name{font-family:var(--font-en);font-size:14.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.name-sub{font-size:12.5px;color:var(--muted)}
 .hero h1{font-size:clamp(21px,4.4vw,30px);line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
-.hero .h-en{font-family:var(--font-en);direction:ltr;text-align:left;color:var(--muted);font-size:14px;margin:0 0 14px}
+.hero .h-en{font-family:var(--font-en);direction:ltr;text-align:right;color:var(--muted);font-size:14px;margin:0 0 14px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{
   font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--surface-2);
@@ -178,7 +205,7 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 }
 html[data-theme="dark"] .sec-num{color:#06231f}
 .sec h2{font-size:clamp(18px,3.4vw,22px);margin:2px 0 2px;line-height:1.3}
-.sec .h-en{font-family:var(--font-en);direction:ltr;text-align:left;font-size:13px;color:var(--muted);margin:0}
+.sec .h-en{font-family:var(--font-en);direction:ltr;text-align:right;font-size:13px;color:var(--muted);margin:0}
 .sec-slides{font-size:12px;color:var(--muted);margin:2px 0 14px;font-family:var(--font-en)}
 .sec h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
 .sec p{margin:0 0 10px}
@@ -386,6 +413,37 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .foot{max-width:var(--maxw);margin:0 auto;padding:26px 16px 40px;color:var(--muted);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
 .foot .en{font-family:var(--font-en);direction:ltr;text-align:left;display:block;margin-top:6px;font-size:12px}
 
+
+/* ---------- glossary ---------- */
+.gbar{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}
+#gSearch{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);font-family:inherit;font-size:15px;color:var(--ink);min-height:46px;
+}
+#gSearch:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.gchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.gchips::-webkit-scrollbar{display:none}
+.gchip{
+  flex:none;font-size:12.5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);cursor:pointer;font-weight:600;min-height:34px;
+  transition:background .15s,border-color .15s;
+}
+.gchip[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.ghead{display:flex;align-items:baseline;gap:9px;margin:24px 0 9px;font-size:13.5px;color:var(--ink-2);font-weight:800}
+.ghead .en{font-family:var(--font-en);font-size:11.5px;font-weight:500;color:var(--muted)}
+.ghead .sl{margin-inline-start:auto;font-family:var(--font-en);font-size:11px;color:var(--muted);font-weight:500}
+.glist{display:grid;gap:8px}
+.gitem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}
+.gtop{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:5px}
+.gen{
+  font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--accent-ink);
+  direction:ltr;background:var(--accent-soft);padding:1px 7px;border-radius:6px;
+}
+.gar{font-weight:700;font-size:14.5px}
+.gs{margin-inline-start:auto;font-family:var(--font-en);font-size:11px;color:var(--muted);white-space:nowrap}
+.gd{font-size:14px;margin:0;line-height:1.7}
+.gd.en2{font-family:var(--font-en);direction:ltr;text-align:left;font-size:12.5px;color:var(--muted);margin-top:4px;border-left:2px solid var(--line);padding-left:9px}
+
 /* sticky action bar on mobile */
 .actionbar{
   position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
@@ -417,6 +475,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
     <div class="tabs" role="tablist" aria-label="أقسام الموقع">
       <button class="tab" role="tab" data-view="lecture" aria-selected="true">المحاضرة</button>
       <button class="tab" role="tab" data-view="quiz" aria-selected="false">تدريب</button>
+      <button class="tab" role="tab" data-view="glossary" aria-selected="false">المعجم</button>
       <button class="tab" role="tab" data-view="progress" aria-selected="false">تقدمي</button>
     </div>
   </div>
