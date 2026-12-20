@@ -1,0 +1,123 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>CSAI 101 L01 — cinematic render</title>
+<style>
+:root{--bg:#07100f;--teal:#45d2ba;--teal-2:#0b6b5f;--ink:#eef4f1;--muted:#8fa6a0;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:"Cairo","Noto Naskh Arabic",system-ui,sans-serif;color:var(--ink)}
+#stage{position:fixed;inset:0;perspective:1400px;perspective-origin:50% 45%;overflow:hidden}
+#world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.layer{position:absolute;inset:0;transform-style:preserve-3d}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+#g1{width:1100px;height:1100px;left:-14%;top:-24%;background:radial-gradient(circle,#0e7a6a,transparent 65%)}
+#g2{width:900px;height:900px;right:-12%;bottom:-22%;background:radial-gradient(circle,#123f6b,transparent 65%)}
+.grid{position:absolute;inset:-40%;background-image:linear-gradient(rgba(69,210,186,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(69,210,186,.16) 1px,transparent 1px);background-size:140px 140px;transform:rotateX(64deg) translateZ(-420px) translateY(120px);opacity:.85;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 70%)}
+.card{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform,opacity}
+.cap{width:1360px;margin-left:-680px;margin-top:-120px;padding:38px 46px;border-radius:26px;transform:rotateX(4deg) rotateY(-3deg);
+ background:linear-gradient(150deg,rgba(12,34,32,.92),rgba(7,18,20,.92));border:1px solid rgba(69,210,186,.18);
+ box-shadow:0 90px 160px -50px #000,0 0 0 1px rgba(255,255,255,.05) inset,0 -1px 0 rgba(69,210,186,.35) inset}
+.cap .ar{font-size:52px;line-height:1.45;font-weight:700}
+.cap .en{margin-top:16px;font-family:ui-sans-serif,system-ui;font-size:26px;line-height:1.5;color:var(--muted);direction:ltr;text-align:left}
+.term{display:inline-block;padding:0 12px;margin:0 4px;border-radius:12px;color:#06231f;background:var(--teal);
+ transform:translateZ(28px);box-shadow:0 14px 40px -14px rgba(69,210,186,.8)}
+h1.title{font-size:120px;line-height:1.1;font-weight:800}
+.sub{font-size:34px;color:var(--muted);margin-top:18px;font-family:ui-sans-serif,system-ui;direction:ltr;text-align:center}
+.sec-h{width:1400px;margin-left:-700px;margin-top:-180px;text-align:center}
+.sec-h .n{font-size:150px;font-weight:800;color:transparent;-webkit-text-stroke:2px rgba(69,210,186,.55);line-height:1}
+.sec-h .ar{font-size:96px;font-weight:800;margin-top:-24px}
+.sec-h .en{font-size:30px;color:var(--muted);margin-top:14px;font-family:ui-sans-serif,system-ui;direction:ltr}
+.code{width:1240px;margin-left:-620px;margin-top:-220px;border-radius:22px;background:rgba(4,12,12,.94);
+ border:1px solid rgba(69,210,186,.22);box-shadow:0 70px 140px -60px #000;overflow:hidden}
+.code .bar{height:44px;background:rgba(69,210,186,.08);display:flex;align-items:center;gap:8px;padding:0 18px}
+.code .bar i{width:12px;height:12px;border-radius:50%;background:#2f4a45;display:block}
+.code pre{padding:26px 30px;font-family:ui-monospace,Menlo,monospace;font-size:30px;line-height:1.6;direction:ltr;text-align:left;color:#d9efe9;min-height:340px;white-space:pre-wrap}
+.code pre .out{color:var(--teal)}
+.portrait{width:460px;margin-left:-230px;margin-top:-320px;border-radius:230px 230px 28px 28px;overflow:hidden;border:1px solid rgba(69,210,186,.35);box-shadow:0 80px 160px -60px #000}
+.portrait img{width:100%;display:block;filter:saturate(1.05)}
+.portrait .cap2{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(transparent,rgba(3,10,9,.9));text-align:center}
+.portrait .cap2 b{font-size:34px;display:block}
+.portrait .cap2 span{font-size:17px;letter-spacing:.14em;color:var(--muted);font-family:ui-sans-serif,system-ui}
+#hud{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(69,210,186,.12)}
+#hud i{display:block;height:100%;width:0;background:var(--teal)}
+#brand{position:fixed;top:34px;right:44px;font-family:ui-sans-serif,system-ui;font-size:15px;letter-spacing:.22em;color:rgba(238,244,241,.45)}
+</style></head><body>
+<div id="stage"><div id="world">
+  <div class="layer" id="bg"><div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="grid"></div></div>
+  <div class="layer" id="mid"></div><div class="layer" id="fg"><div style="position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(transparent,rgba(4,10,10,.9));transform:translateZ(220px)"></div></div>
+</div></div>
+<div id="brand">CSAI 101 · LECTURE 01</div>
+<div id="hud"><i id="bar"></i></div>
+<audio id="a" preload="auto"></audio>
+<script>
+const SECTIONS=[{id:'s0',n:1,ar:'خطة المحاضرة',en:'The lecture plan'},{id:'s1',n:2,ar:'الهاردوير والسوفتوير',en:'Hardware & software'},
+{id:'s2',n:3,ar:'الخوارزميات وإزاي تكتب برنامج',en:'Algorithms: how to write a program'},{id:'s3',n:4,ar:'التعويض',en:'Substitution'},
+{id:'s4',n:5,ar:'الذاكرة والمتغيرات والأنواع',en:'Memory, variables, types'},{id:'s5',n:6,ar:'الإدخال والإخراج',en:'Input and output'},
+{id:'s6',n:7,ar:'التعابير الحسابية',en:'Arithmetic expressions'},{id:'s7',n:8,ar:'أول برنامج',en:'First program'},
+{id:'s8',n:9,ar:'برامج نموذجية',en:'Sample programs'}];
+const TERMS=['Input Unit','Output Unit','ALU','Control Unit','Memory Unit','Bus','int','float','str','input','print','math.ceil','math.floor','math.pi','math.sqrt','math.exp','TypeError','NameError','while','for','if','loop','pseudocode','flowchart','dependencies','ordered','executable','terminating','byte','memory location','variable','Python','power','floor division','precedence','operators','statement','semicolon','import math','cos','sin','pi','recipe','omelette','dozen','primary memory','secondary memory','keyboard','mouse','joystick','microphone','monitor','printer','projector','processor','code','algorithm','program','computer','hardware','software','instructions','data','operands','operation','conversion','string','integer','hyphen','keyword','address','parallel algorithms','non-deterministic algorithms','Brookshear','Fahrenheit','Celsius','subtraction'];
+let CUES={},NAR={},audio=document.getElementById('a'),world=document.getElementById('world'),mid=document.getElementById('mid'),bar=document.getElementById('bar');
+let scenes=[],cur=-1,t0=0,raf=0;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function mark(line){
+  let out=esc(line);
+  const re=new RegExp('('+TERMS.slice().sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g');
+  out=out.replace(re,'<span class="term">$1</span>');
+  return out;
+}
+function buildScenes(){
+  scenes.push({type:'intro',dur:5000});
+  SECTIONS.forEach(s=>{
+    const lines=(CUES[s.id]&&CUES[s.id].cues)||[];
+    const dur=(CUES[s.id]&&CUES[s.id].dur)||10;
+    scenes.push({type:'sec',sec:s,dur:Math.min(5200,dur*0.12*1000)});
+    const per=dur/lines.length;
+    lines.forEach((c,i)=>scenes.push({type:'cap',sec:s,ar:c.ar,en:c.en,dur:per*1000,idx:i}));
+  });
+  scenes.push({type:'outro',dur:6000});
+}
+function el(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d;}
+let curEl=null;
+function show(sc,now){
+  if(curEl) curEl.remove();
+  if(sc.type==='intro'){
+    curEl=el('card portrait','<img src="assets/portrait.jpg" alt=""><div class="cap2"><b>Ahmed Gamaa</b><span>CSAI 101 · ZEWAIL CITY</span></div>');
+  } else if(sc.type==='outro'){
+    curEl=el('card','<div style="text-align:center;width:1500px;margin-left:-750px"><h1 class="title">CSAI 101 · Lecture 01</h1><div class="sub">First Program — Ahmed Gamaa</div></div>');
+  } else if(sc.type==='sec'){
+    curEl=el('card sec-h','<div class="n">'+sc.sec.n+'</div><div class="ar">'+sc.sec.ar+'</div><div class="en">'+sc.sec.en+'</div>');
+  } else {
+    curEl=el('card cap','<div class="ar">'+mark(sc.ar)+'</div><div class="en">'+esc(sc.en||'')+'</div>');
+  }
+  mid.appendChild(curEl);
+}
+function frame(){
+  const t=performance.now()-t0;
+  let acc=0,i=0;
+  for(;i<scenes.length;i++){ if(t<acc+scenes[i].dur) break; acc+=scenes[i].dur; }
+  if(i>=scenes.length){ return; }
+  if(i!==cur){ cur=i; show(scenes[i],t); }
+  const p=(t-acc)/scenes[i].dur;
+  // continuous cinematic drift
+  const rx=Math.sin(t/9000)*2.2, ry=Math.cos(t/11000)*2.6;
+  world.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  const g1=document.getElementById('g1'),g2=document.getElementById('g2');
+  g1.style.transform='translate3d('+(Math.sin(t/7000)*60)+'px,'+(Math.cos(t/9000)*40)+'px,0)';
+  g2.style.transform='translate3d('+(Math.cos(t/8000)*70)+'px,'+(Math.sin(t/10000)*50)+'px,0)';
+  if(curEl){
+    const inP=Math.min(1,p*6), outP=Math.min(1,(1-p)*6);
+    const z=(1-inP)*-420, sc=0.92+0.08*inP;
+    curEl.style.opacity=Math.min(inP,outP).toFixed(3);
+    curEl.style.transform='translateZ('+z+'px) scale('+sc+')';
+  }
+  bar.style.width=(100*t/total).toFixed(2)+'%';
+  raf=requestAnimationFrame(frame);
+}
+let total=1;
+async function go(){
+  const [c,n]=await Promise.all([fetch('audio/ar/cues.json').then(r=>r.json()),fetch('narration.json').then(r=>r.json())]);
+  CUES=c;NAR=n;buildScenes();
+  total=scenes.reduce((a,s)=>a+s.dur,0);
+  t0=performance.now(); raf=requestAnimationFrame(frame);
+}
+window.__go=go;
+</script></body></html>

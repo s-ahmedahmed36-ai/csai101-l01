@@ -250,7 +250,7 @@
   }
   function finish(){
     VX.playing = false; cancelAnimationFrame(VX.raf); A.pause();
-    $('#vxBody').innerHTML = '<div class="vx-end"><b>خلصنا.</b><span>CSAI 101 · Lecture 01 · Ahmed Gamaa</span></div>';
+    $('#vxBody').innerHTML = '<div class="vx-end"><b>CSAI 101 · Lecture 01 · First Program</b><span>Ahmed Gamaa</span></div>';
     $('#vxProg').style.width = '100%';
     $('#vxCapAr').textContent = ''; $('#vxCapEn').textContent = '';
   }
@@ -260,7 +260,23 @@
     VX.totalDur = SECTIONS.reduce((a, s) => a + ((CUES[s.id] && CUES[s.id].dur) || estDur(s.id)), 0);
     const el = $('#vx'); el.hidden = false; el.setAttribute('aria-hidden', 'false');
     document.body.classList.add('vxing');
+    if(!from) return showTitle();
     startSection(from || 0);
+  }
+
+  window.__vxGo = () => startSection(0);
+  function showTitle(){
+    VX.playing = false;
+    $('#vxCount').textContent = '';
+    $('#vxCapAr').textContent = ''; $('#vxCapEn').textContent = '';
+    $('#vxHead').innerHTML = '';
+    $('#vxBody').innerHTML =
+      '<div class="vx-title">' +
+        '<figure class="cover-photo portrait"><img src="assets/portrait.jpg" alt="Ahmed Gamaa" width="1200" height="1500">' +
+        '<span class="tone" aria-hidden="true"></span><span class="vignette" aria-hidden="true"></span>' +
+        '<figcaption class="cover-cap"><b>Ahmed Gamaa</b><span>CSAI 101 &middot; Zewail City</span></figcaption></figure>' +
+      '</div>';
+    setTimeout(() => { if(!document.querySelector('#vx').hidden) startSection(0); }, 4000);
   }
   function close(){
     VX.playing = false; cancelAnimationFrame(VX.raf); A.pause();
@@ -318,6 +334,7 @@
 
   const heroBtn = $('#heroVideo');
   if(heroBtn) heroBtn.addEventListener('click', () => open(0));
+  if(/[?&]render=1/.test(location.search)){ setTimeout(() => open(0), 300); }
   const startBtn = $('#vxStart');
   if(startBtn) startBtn.addEventListener('click', () => {
     const sel = $('#vxFrom');
