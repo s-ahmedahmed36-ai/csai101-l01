@@ -521,7 +521,9 @@ body.vxing{overflow:hidden}
 .vx-h{margin:0 0 18px;font:700 clamp(19px,3vmin,42px)/1.35 var(--font-ar);color:#45d2ba;text-wrap:balance}
 .vx-beat{animation:vxIn .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vxIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.vx-step{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.vx-body{transition:opacity .6s ease,transform .6s ease}
+.vx-body.vx-out{opacity:0;transform:translateY(-8px)}
+.vx-step{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .vx-step.on{opacity:1;transform:none}
 .vx-stage .ar{font:600 clamp(17px,2.7vmin,34px)/1.8 var(--font-ar);color:#f4f1ea;margin:0 0 8px}
 .vx-stage .en,.vx-stage p.en{font:400 clamp(13px,1.75vmin,22px)/1.6 var(--font-en);color:rgba(242,239,231,.55);direction:ltr;text-align:left;margin:0 0 16px}

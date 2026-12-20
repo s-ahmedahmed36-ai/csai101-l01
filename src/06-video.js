@@ -72,34 +72,66 @@
     let i = 0;
     const step = () => {
       pre.textContent += text.slice(i, i + 2); i += 2;
-      if(i < text.length) setTimeout(step, 14);
+      if(i < text.length) setTimeout(step, 26);
     };
     step();
+  }
+
+  function stepEl(it){
+    const d = document.createElement('div');
+    d.className = 'vx-step';
+    d.appendChild(it.cloneNode(true));
+    return d;
   }
 
   function renderStep(bi, ii){
     const st = $('#vxBody');
     const b = VX.beats[bi];
     if(!b) return;
-    st.innerHTML = '';
-    const wrap = document.createElement('div');
-    wrap.className = 'vx-beat';
-    if(b.head){
-      const h = document.createElement('div');
-      h.className = 'vx-h'; h.textContent = b.head.textContent.trim();
-      wrap.appendChild(h);
+    const sameBeat = bi === VX.lastBeat && st.querySelector('.vx-beat');
+    if(sameBeat){
+      // same heading: let the new point fade in under the ones already read
+      const wrap = st.querySelector('.vx-beat');
+      const items = ii < 0 ? [] : (ii >= 0 && VX.lastUpto >= 0 && ii > VX.lastUpto ? b.items.slice(VX.lastUpto + 1, ii + 1) : [b.items[ii]]);
+      items.forEach(it => {
+        const d = stepEl(it);
+        wrap.appendChild(d);
+        requestAnimationFrame(() => d.classList.add('on'));
+        d.querySelectorAll('pre').forEach(typeInto);
+      });
+      // keep the stage inside the frame: drop the oldest point when it overflows
+      let guard = 0;
+      while(wrap.scrollHeight > st.clientHeight - 10 && wrap.children.length > 2 && guard++ < 8){
+        const first = wrap.querySelector('.vx-step');
+        if(!first) break;
+        wrap.removeChild(first);
+      }
+      VX.lastUpto = ii;
+      return;
     }
-    const items = ii < 0 ? b.items : [b.items[ii]];
-    items.forEach(it => {
-      const d = document.createElement('div');
-      d.className = 'vx-step on';
-      d.appendChild(it.cloneNode(true));
-      wrap.appendChild(d);
-    });
-    st.appendChild(wrap);
+    // new heading: fade the stage out, swap, fade back in
+    st.classList.add('vx-out');
+    setTimeout(() => {
+      st.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'vx-beat';
+      if(b.head){
+        const h = document.createElement('div');
+        h.className = 'vx-h'; h.textContent = b.head.textContent.trim();
+        wrap.appendChild(h);
+      }
+      const items = ii < 0 ? b.items : [b.items[ii]];
+      items.forEach(it => {
+        const d = stepEl(it);
+        wrap.appendChild(d);
+        requestAnimationFrame(() => d.classList.add('on'));
+        d.querySelectorAll('pre').forEach(typeInto);
+      });
+      st.appendChild(wrap);
+      st.classList.remove('vx-out');
+      VX.lastBeat = bi; VX.lastUpto = ii;
+    }, 520);
     $('#vxHead').classList.add('small');
-    wrap.querySelectorAll('pre').forEach(typeInto);
-    VX.lastBeat = bi; VX.lastUpto = ii;
   }
 
   function renderSecHead(s){
@@ -195,10 +227,20 @@
     $('#vxProg').style.width = ((((VX.prevDur || 0) + Math.min(t, d)) / (VX.totalDur || 1)) * 100).toFixed(2) + '%';
   }
 
+  let CHANGING = false;
   function nextSection(){
+    if(CHANGING) return;
     VX.prevDur = (VX.prevDur || 0) + VX.dur;
     if(VX.i + 1 >= SECTIONS.length) return finish();
-    startSection(VX.i + 1);
+    CHANGING = true;
+    VX.playing = false;
+    cancelAnimationFrame(VX.raf);
+    $('#vxBody').classList.add('vx-out');
+    setTimeout(() => {
+      CHANGING = false;
+      $('#vxBody').classList.remove('vx-out');
+      startSection(VX.i + 1);
+    }, 1500);
   }
   function prevSection(){
     VX.prevDur = Math.max(0, (VX.prevDur || 0) - (VX.dur || 0));
