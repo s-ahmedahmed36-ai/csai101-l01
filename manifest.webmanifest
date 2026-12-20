@@ -1,0 +1,15 @@
+{
+  "name": "CSAI 101 — Lecture 01: First Program",
+  "short_name": "CSAI 101 L01",
+  "description": "مذاكرة المحاضرة الأولى CSAI 101 مع 150 سؤال بتصحيح",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#0b6b5f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

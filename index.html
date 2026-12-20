@@ -1,0 +1,4140 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CSAI 101 — المحاضرة 01: أول برنامج | Lecture 01: First Program</title>
+<meta name="description" content="مذاكرة المحاضرة الأولى CSAI 101 مع 150 سؤال بتصحيح — من شرائح المحاضرة نفسها. Bilingual study site for CSAI 101 Lecture 01.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b5f'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff' font-family='monospace'%3E&gt;_%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#f6f4ee; --surface:#ffffff; --surface-2:#fbfaf6; --ink:#16151a; --ink-2:#3d3a44;
+  --muted:#6d6873; --line:#e3dfd5; --line-2:#efece4;
+  --accent:#0b6b5f; --accent-2:#0e8577; --accent-soft:#e5f2ee; --accent-ink:#064d44;
+  --warn:#9a5b06; --warn-soft:#fdf2df; --warn-line:#f0dcb8;
+  --err:#a0221c; --err-soft:#fdeceb; --ok:#1c6b3c; --ok-soft:#e7f4ec;
+  --code-bg:#11151b; --code-ink:#e8eef2;
+  --shadow:0 1px 2px rgba(20,18,15,.05), 0 8px 24px -12px rgba(20,18,15,.18);
+  --shadow-lg:0 2px 6px rgba(20,18,15,.06), 0 24px 48px -24px rgba(20,18,15,.28);
+  --r:16px; --r-lg:22px;
+  --font-ar:"Noto Sans Arabic","SF Arabic","Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif;
+  --font-en:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    --bg:#0f1114; --surface:#171a1f; --surface-2:#1b1f25; --ink:#eceae4; --ink-2:#c9c6c0;
+    --muted:#98949c; --line:#282d35; --line-2:#20242b;
+    --accent:#45d2ba; --accent-2:#6ee0cb; --accent-soft:#12312c; --accent-ink:#9df0e0;
+    --warn:#f0b464; --warn-soft:#2b2113; --warn-line:#4a3a1d;
+    --err:#ff8b80; --err-soft:#2e1614; --ok:#7fd7a3; --ok-soft:#122a1c;
+    --code-bg:#0a0d11; --code-ink:#e8eef2;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.4), 0 24px 48px -24px rgba(0,0,0,.7);
+  }
+}
+html[data-theme="dark"]{
+  --bg:#0f1114; --surface:#171a1f; --surface-2:#1b1f25; --ink:#eceae4; --ink-2:#c9c6c0;
+  --muted:#98949c; --line:#282d35; --line-2:#20242b;
+  --accent:#45d2ba; --accent-2:#6ee0cb; --accent-soft:#12312c; --accent-ink:#9df0e0;
+  --warn:#f0b464; --warn-soft:#2b2113; --warn-line:#4a3a1d;
+  --err:#ff8b80; --err-soft:#2e1614; --ok:#7fd7a3; --ok-soft:#122a1c;
+  --code-bg:#0a0d11; --code-ink:#e8eef2;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4), 0 24px 48px -24px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font-ar); font-size:16px; line-height:1.75;
+  -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:var(--accent);text-underline-offset:3px}
+button{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:var(--accent-soft);color:var(--accent-ink)}
+
+/* ---------- shell ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding-top:env(safe-area-inset-top);
+}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:var(--accent); color:#fff; font-family:var(--font-mono); font-weight:700; font-size:15px;
+  box-shadow:0 2px 8px -2px color-mix(in srgb,var(--accent) 60%,transparent);
+}
+.brand-txt{min-width:0}
+.brand-title{font-weight:700;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11.5px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;font-size:16px;line-height:1;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn:hover{background:var(--surface-2)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:14px;
+  padding:9px 13px;border-radius:11px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.tab:hover{color:var(--ink);background:var(--line-2)}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-ink)}
+.tabline{border-top:1px solid var(--line)}
+.tabline .tabs{max-width:var(--maxw);margin:0 auto;padding:6px 12px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:22px 16px 96px}
+
+/* ---------- views ---------- */
+.view{display:none;animation:fade .22s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- lecture ---------- */
+.hero{
+  background:linear-gradient(160deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.hero h1{font-size:clamp(21px,4.4vw,30px);line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
+.hero .h-en{font-family:var(--font-en);direction:ltr;text-align:left;color:var(--muted);font-size:14px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--ink-2);font-weight:600;
+}
+.chip.acc{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 16px;
+  font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;text-decoration:none;
+  transition:transform .1s,filter .15s,background .15s;min-height:44px;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff}
+html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color:#06231f}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-sm{padding:8px 12px;font-size:13px;min-height:38px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.layout>*{min-width:0}
+.side{order:-1}
+@media(min-width:940px){
+  .layout{grid-template-columns:232px minmax(0,1fr)}
+  .side{grid-column:1;grid-row:1;position:sticky;top:104px;align-self:start}
+  .layout>div{grid-column:2;grid-row:1}
+}
+.side-nav{
+  border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px;
+  box-shadow:var(--shadow);min-width:0;
+}
+.side-nav h3{margin:6px 8px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.side-nav ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.side-nav li{counter-increment:n}
+.side-nav a{
+  display:flex;gap:9px;align-items:flex-start;padding:8px 9px;border-radius:10px;
+  color:var(--ink-2);text-decoration:none;font-size:13.5px;line-height:1.45;font-weight:600;
+}
+.side-nav a::before{
+  content:counter(n);flex:none;width:20px;height:20px;border-radius:6px;background:var(--line-2);
+  color:var(--muted);font-size:11.5px;display:grid;place-items:center;font-family:var(--font-en);
+  margin-top:1px;
+}
+.side-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.side-nav a.active{background:var(--accent-soft);color:var(--accent-ink)}
+.side-nav a.active::before{background:var(--accent);color:#fff}
+@media(max-width:939px){
+  .side-nav{overflow-x:auto;padding:8px}
+  .side-nav h3{display:none}
+  .side-nav ol{display:flex;gap:6px}
+  .side-nav a{white-space:nowrap;background:var(--surface-2);border:1px solid var(--line)}
+}
+
+.sec{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:20px; margin-bottom:18px; box-shadow:var(--shadow); scroll-margin-top:112px;
+}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+.sec-head>div{flex:1;min-width:0}
+.sec-num{
+  flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-family:var(--font-en);font-weight:800;font-size:15px;
+}
+html[data-theme="dark"] .sec-num{color:#06231f}
+.sec h2{font-size:clamp(18px,3.4vw,22px);margin:2px 0 2px;line-height:1.3}
+.sec .h-en{font-family:var(--font-en);direction:ltr;text-align:left;font-size:13px;color:var(--muted);margin:0}
+.sec-slides{font-size:12px;color:var(--muted);margin:2px 0 14px;font-family:var(--font-en)}
+.sec h4{font-size:15.5px;margin:22px 0 8px;color:var(--ink)}
+.sec p{margin:0 0 10px}
+
+/* bilingual pair */
+.bi{margin:0 0 12px}
+.bi .ar{display:block;margin:0 0 3px;font-size:15.5px;line-height:1.85}
+.bi .en{
+  display:block;margin:0; font-family:var(--font-en); direction:ltr; text-align:left;
+  font-size:13.2px; line-height:1.6; color:var(--muted);
+  border-left:2px solid var(--line); padding-left:10px;
+}
+.bi.tight .en{font-size:12.6px}
+.points{list-style:none;margin:0;padding:0}
+.points>li{
+  padding:11px 0;border-bottom:1px dashed var(--line-2);
+}
+.points>li:last-child{border-bottom:0}
+.points .k{font-weight:700;color:var(--ink)}
+.term{
+  font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);color:var(--accent-ink);
+  padding:1px 6px;border-radius:6px;white-space:nowrap;direction:ltr;display:inline-block;
+}
+.term.n{background:var(--line-2);color:var(--ink-2)}
+
+/* code */
+.code{
+  position:relative;background:var(--code-bg);border-radius:14px;margin:10px 0 12px;
+  border:1px solid color-mix(in srgb,var(--code-bg) 70%, #fff 8%);overflow:hidden;
+}
+.code-bar{
+  display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:var(--font-en);font-size:11px;color:#8f9aa6;letter-spacing:.03em;
+}
+.code-bar .dot{width:8px;height:8px;border-radius:50%;background:#3b4652}
+.code-bar .name{margin-inline-start:auto}
+.code pre{
+  margin:0;padding:13px 14px;overflow-x:auto;direction:ltr;text-align:left;
+  font-family:var(--font-mono);font-size:13px;line-height:1.72;color:var(--code-ink);
+  -webkit-overflow-scrolling:touch;
+}
+.code pre .k{color:#ff9d7a}
+.code pre .s{color:#a8e6a0}
+.code pre .n{color:#8fd0ff}
+.code pre .c{color:#6f7c8a;font-style:italic}
+.code pre .f{color:#ffd479}
+.code-out{
+  margin:0;padding:10px 14px;border-top:1px solid rgba(255,255,255,.07);
+  font-family:var(--font-mono);font-size:12.5px;color:#9fb3c2;direction:ltr;text-align:left;
+  white-space:pre-wrap;background:rgba(255,255,255,.03);
+}
+.code-out b{color:#e8eef2;font-weight:600}
+
+/* callouts */
+.callout{border-radius:14px;padding:13px 15px;margin:12px 0;border:1px solid var(--line)}
+.callout .ct{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13.5px;margin-bottom:5px}
+.callout .ct .ico{font-size:15px}
+.callout.trap{background:var(--warn-soft);border-color:var(--warn-line)}
+.callout.trap .ct{color:var(--warn)}
+.callout.note{background:var(--accent-soft);border-color:transparent}
+.callout.note .ct{color:var(--accent-ink)}
+.callout.deck{background:var(--surface-2);border-color:var(--line)}
+.callout.deck .ct{color:var(--muted)}
+.callout .bi:last-child{margin-bottom:0}
+.callout .en{border-left-color:color-mix(in srgb,var(--line) 60%,transparent)}
+
+/* svg figure */
+.fig{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface-2);margin:12px 0}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+.fig figcaption .en{font-family:var(--font-en);direction:ltr;text-align:left;display:block;font-size:12px}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0 12px;font-size:14px;overflow:hidden;border-radius:12px}
+.tbl th,.tbl td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line-2);vertical-align:top}
+.tbl th{background:var(--surface-2);font-size:12.5px;color:var(--muted);font-weight:700}
+.tbl td.ltr{font-family:var(--font-mono);direction:ltr;text-align:left;font-size:13px}
+.tbl tr:last-child td{border-bottom:0}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.qhead h2{font-size:clamp(18px,3.6vw,23px);margin:0}
+.bar{height:7px;border-radius:99px;background:var(--line-2);overflow:hidden;margin:12px 0}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.pill{font-size:11.5px;padding:3px 9px;border-radius:99px;background:var(--line-2);color:var(--ink-2);font-weight:700}
+.pill.t-type{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.t-slide{font-family:var(--font-en)}
+.pill.num{direction:ltr;font-family:var(--font-en)}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.q-text{font-size:17px;line-height:1.8;font-weight:600;margin:0 0 4px}
+.q-en{font-family:var(--font-en);direction:ltr;text-align:left;font-size:13.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+.opts{display:grid;gap:9px;margin:14px 0 0}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:right;width:100%;
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:13px;
+  padding:12px 13px;cursor:pointer;transition:border-color .12s,background .12s,transform .08s;
+  font-size:15px;line-height:1.65;min-height:48px;
+}
+.opt:hover:not(.locked){border-color:var(--accent-2);background:var(--surface)}
+.opt:active:not(.locked){transform:scale(.99)}
+.opt .letter{
+  flex:none;width:24px;height:24px;border-radius:7px;background:var(--surface);border:1px solid var(--line);
+  display:grid;place-items:center;font-family:var(--font-en);font-size:12px;font-weight:800;color:var(--muted);
+  margin-top:2px;
+}
+.opt .txt{flex:1;min-width:0}
+.opt .txt .en2{display:block;font-family:var(--font-en);direction:ltr;text-align:left;font-size:12.5px;color:var(--muted);margin-top:2px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .letter{background:var(--accent);color:#fff;border-color:transparent}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .letter{background:var(--ok);color:#fff;border-color:transparent}
+.opt.wrong{border-color:var(--err);background:var(--err-soft)}
+.opt.wrong .letter{background:var(--err);color:#fff;border-color:transparent}
+.opt.locked{cursor:default}
+.opt code{font-family:var(--font-mono);direction:ltr;unicode-bidi:embed;font-size:.92em;background:color-mix(in srgb,var(--line) 55%,transparent);padding:1px 5px;border-radius:5px}
+
+.verdict{
+  margin-top:14px;border-radius:14px;padding:13px 15px;border:1px solid var(--line);
+  animation:fade .2s ease;
+}
+.verdict.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.verdict.no{background:var(--err-soft);border-color:color-mix(in srgb,var(--err) 30%,transparent)}
+.verdict .vt{font-weight:800;margin-bottom:4px;font-size:14.5px}
+.verdict.ok .vt{color:var(--ok)}
+.verdict.no .vt{color:var(--err)}
+
+.qfoot{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qfoot .spacer{flex:1}
+
+/* mode cards */
+.modes{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.modes{grid-template-columns:1fr 1fr}}
+.mode{
+  text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;cursor:pointer;transition:border-color .15s,transform .1s,box-shadow .15s;box-shadow:var(--shadow);
+}
+.mode:hover{border-color:var(--accent-2);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.mode .mt{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.mode .md{font-size:13.5px;color:var(--muted);line-height:1.6}
+.mode .md .en{display:block;font-family:var(--font-en);direction:ltr;text-align:left;font-size:12px;margin-top:3px;color:var(--muted)}
+.secpick{display:grid;gap:9px;grid-template-columns:1fr}
+@media(min-width:640px){.secpick{grid-template-columns:1fr 1fr}}
+.secpick button{
+  display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+  border-radius:13px;padding:12px 13px;cursor:pointer;text-align:right;min-height:56px;
+  transition:border-color .15s,background .15s;
+}
+.secpick button:hover{border-color:var(--accent-2);background:var(--surface-2)}
+.secpick .n{
+  width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);
+  display:grid;place-items:center;font-family:var(--font-en);font-weight:800;font-size:12.5px;flex:none;
+}
+.secpick .lbl{flex:1;font-weight:700;font-size:14px;line-height:1.4}
+.secpick .lbl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;font-family:var(--font-en);direction:ltr;text-align:right}
+.secpick .cnt{font-size:11.5px;color:var(--muted);font-family:var(--font-en)}
+
+/* results */
+.score-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:6px 0 18px}
+.donut{
+  --p:0; --sz:132px; width:var(--sz);height:var(--sz);border-radius:50%;flex:none;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%), var(--line-2) 0);
+  display:grid;place-items:center;position:relative;
+}
+.donut::after{
+  content:"";position:absolute;inset:11px;border-radius:50%;background:var(--surface);
+}
+.donut .val{position:relative;z-index:1;text-align:center;line-height:1.15}
+.donut .val b{display:block;font-size:30px;font-family:var(--font-en);letter-spacing:-.5px}
+.donut .val span{font-size:11.5px;color:var(--muted)}
+.verdict-line{font-size:15px;font-weight:700;margin:0 0 4px}
+.res-sub{font-size:13.5px;color:var(--muted);margin:0}
+.brk{display:grid;gap:10px;margin:16px 0 0}
+.brk-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:13.5px}
+.brk-row .nm{font-weight:600}
+.brk-row .pc{font-family:var(--font-en);font-size:12.5px;color:var(--muted)}
+.brk-row .bar{margin:0;grid-column:1/-1;height:6px}
+.brk-row.weak .nm{color:var(--err)}
+.review{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.review h3{font-size:15.5px;margin:0 0 10px}
+.rv{border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:10px;background:var(--surface-2)}
+.rv .rq{font-weight:700;font-size:14.5px;margin:0 0 6px;line-height:1.7}
+.rv .rq .en{display:block;font-family:var(--font-en);direction:ltr;text-align:left;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:3px}
+.rv .ans{font-size:13.5px;margin:5px 0}
+.rv .ans b{color:var(--ok)}
+.rv .yours{font-size:13.5px;color:var(--err);margin:0 0 5px}
+.rv .why{font-size:13.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.7}
+.rv .why .en{display:block;font-family:var(--font-en);direction:ltr;text-align:left;font-size:12px;color:var(--muted);margin-top:3px}
+
+/* progress view */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--font-en);font-size:24px;letter-spacing:-.5px;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.hist li:last-child{border-bottom:0}
+.hist .d{color:var(--muted);font-size:12.5px}
+.hist .s{font-family:var(--font-en);font-weight:700}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:26px 10px}
+.foot{max-width:var(--maxw);margin:0 auto;padding:26px 16px 40px;color:var(--muted);font-size:12.5px;line-height:1.7;border-top:1px solid var(--line)}
+.foot .en{font-family:var(--font-en);direction:ltr;text-align:left;display:block;margin-top:6px;font-size:12px}
+
+/* sticky action bar on mobile */
+.actionbar{
+  position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;align-items:center;
+}
+.actionbar .prog{font-size:12.5px;color:var(--muted);font-family:var(--font-en)}
+.actionbar .btn{flex:1;justify-content:center}
+@media(min-width:940px){.actionbar{position:static;background:transparent;border:0;padding:14px 0 0;backdrop-filter:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.topbar,.actionbar,.tabs,.side-nav{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#lecture">
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-txt">
+        <span class="brand-title">CSAI 101 · المحاضرة 01</span>
+        <span class="brand-sub">First Program — مذاكرة و١٥٠ سؤال</span>
+      </span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="themeBtn" title="الوضع الليلي / Dark mode" aria-label="تبديل الوضع">◐</button>
+  </div>
+  <div class="tabline">
+    <div class="tabs" role="tablist" aria-label="أقسام الموقع">
+      <button class="tab" role="tab" data-view="lecture" aria-selected="true">المحاضرة</button>
+      <button class="tab" role="tab" data-view="quiz" aria-selected="false">تدريب</button>
+      <button class="tab" role="tab" data-view="progress" aria-selected="false">تقدمي</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== LECTURE ==================== -->
+<section class="view on" id="view-lecture">
+
+  <div class="hero">
+    <h1>المحاضرة 01: أول برنامج</h1>
+    <p class="h-en">CSAI 101 — Fundamentals of Programming and Computer Science · Lecture 01: First Program</p>
+    <div class="chips">
+      <span class="chip acc">٣٩ شريحة</span>
+      <span class="chip">٨ أقسام</span>
+      <span class="chip">١٥٠ سؤال بتصحيح</span>
+      <span class="chip">Zewail University</span>
+      <span class="chip">كل حاجة من الشرائح</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-goto="quiz">ابدأ التدريب <span aria-hidden="true">←</span></button>
+      <button class="btn btn-ghost" id="printBtn">اطبع الصفحة</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <p class="bi" style="margin-bottom:16px">
+        <span class="ar">الصفحة دي مبنية على شرائح المحاضرة نفسها. كل نقطة هنا ليها شريحة مصدر مكتوبة تحتها، وكل سؤال في التدريب بيرجع لشريحة. الأقسام اللي الشرائح بتغطيها بسرعة مكتوب عليها إنها مختصرة، مش مليانة من برّه.</span>
+        <span class="en">This page is built from the lecture slides themselves. Every point carries its slide source, and every practice question points back to a slide. Where the deck is thin, the page says so instead of filling the gap from outside sources.</span>
+      </p>
+
+<!-- SECTION 1 -->
+<article class="sec" id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <div>
+      <h2>الهاردوير والسوفتوير</h2>
+      <p class="h-en">Computer hardware and software</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 3–5</p>
+
+  <h4>وحدات الكمبيوتر الخمسة · The five hardware units</h4>
+  <figure class="fig">
+    <svg viewBox="0 0 900 430" role="img" aria-label="Computer hardware block diagram: Input Unit, Output Unit, Bus, Memory Unit, Processor with Control Unit and ALU" style="direction:ltr">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+      <!-- outer machine box -->
+      <rect x="60" y="132" width="640" height="262" rx="16" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="76" y="156" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">COMPUTER</text>
+      <!-- input / output -->
+      <rect x="90" y="26" width="170" height="64" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="175" y="64" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Input Unit</text>
+      <rect x="500" y="26" width="170" height="64" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="585" y="64" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Output Unit</text>
+      <!-- bus -->
+      <rect x="96" y="196" width="570" height="14" rx="7" fill="var(--line)"/>
+      <text x="381" y="184" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="ui-monospace,monospace">Bus</text>
+      <!-- arrows in/out -->
+      <line x1="175" y1="90" x2="175" y2="194" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <line x1="585" y1="194" x2="585" y2="92" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <!-- memory -->
+      <rect x="110" y="268" width="170" height="88" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="195" y="306" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Memory</text>
+      <text x="195" y="326" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Unit</text>
+      <line x1="195" y1="268" x2="195" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <!-- processor -->
+      <rect x="330" y="240" width="330" height="140" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="344" y="262" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">PROCESSOR</text>
+      <rect x="350" y="276" width="140" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="420" y="308" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Control Unit</text>
+      <text x="420" y="328" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="ui-monospace,monospace">coordinates</text>
+      <rect x="502" y="276" width="140" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="572" y="304" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Arithmetic</text>
+      <text x="572" y="322" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Logic Unit</text>
+      <text x="572" y="340" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="ui-monospace,monospace">(ALU)</text>
+      <line x1="420" y1="276" x2="420" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <line x1="572" y1="276" x2="572" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+    </svg>
+    <figcaption>
+      رسم من الشريحة 3 (أعيد رسمه) — المعالج جواه Control Unit و ALU، وكل الوحدات بتتبادل البيانات على الـ Bus.
+      <span class="en">Redrawn from slide 3 — the processor holds the Control Unit and the ALU, and the units exchange data over the Bus.</span>
+    </figcaption>
+  </figure>
+
+  <ul class="points">
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Input Unit</span> بتستقبل الإدخال من المستخدم، وتترجمه، وتبعته للمعالج. أمثلة: keyboard، joystick، microphone، mouse.</p>
+        <p class="en">The Input Unit accepts input from users, translates it, and transmits it to the processor. Examples: keyboard, joystick, microphone, mouse.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Output Unit</span> بتعرض المعلومات اللي اتشغّلت للعالم برّه. أمثلة: monitors، printers (2D و3D)، speakers، projectors.</p>
+        <p class="en">The Output Unit displays processed information to the outside world. Examples: monitors, printers (2D and 3D), speakers, projectors.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Arithmetic and Logic Unit (ALU)</span> بتحسب التعابير الحسابية والمنطقية. بتقرأ المعاملات (operands) من الذاكرة، وتعمل العملية، وتخزّن الناتج في الذاكرة.</p>
+        <p class="en">The Arithmetic and Logic Unit calculates arithmetic and logical expressions. It reads the operands from memory, performs the operation, and stores the resultant value in memory.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Memory Unit</span> بتخزّن البرامج والبيانات. ليها نوعين: <span class="term">primary</span> و <span class="term">secondary</span>.</p>
+        <p class="en">The Memory Unit stores programs and data (two classes: primary and secondary).</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Control Unit</span> بتنسّق عمل كل الوحدات التانية. هي «nerve center» اللي بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.</p>
+        <p class="en">The Control Unit coordinates the operation of all other units. It is the nerve center that sends control signals to all units and senses their status.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Software program</span> هو سلسلة من التعليمات (sequence of instructions). الكمبيوتر بينفّذ مجموعة محددة من التعليمات، <b>واحدة في المرة</b>.</p>
+        <p class="en">A software program is a sequence of instructions. A computer can perform a specific set of instructions, one at a time.</p>
+      </div>
+    </li>
+  </ul>
+
+  <h4>القدرات الخمسة اللي بيعملها الكمبيوتر · The five things it can do</h4>
+  <table class="tbl">
+    <thead><tr><th>التعليمة</th><th>Instruction</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td>Get input</td><td class="ltr">keyboard → memory</td><td>تاخد إدخال</td></tr>
+      <tr><td>Display output</td><td class="ltr">memory → screen</td><td>تعرض ناتج</td></tr>
+      <tr><td>Compute an arithmetic expression</td><td class="ltr">* , / , + , -</td><td>تحسب تعبير حسابي</td></tr>
+      <tr><td>Compute a logical expression and branch</td><td class="ltr">if / decision</td><td>تقرر وتختار مسار</td></tr>
+      <tr><td>Repeat instructions</td><td class="ltr">loop</td><td>تكرر تعليمات</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">أشهر غلطة: خلط <b>Control Unit</b> بـ <b>ALU</b>. الـ ALU هي اللي «بتحسب»، والـ Control Unit هي اللي «بتنسّق وتبعت إشارات». كمان الذاكرة بتخزّن <b>البرامج</b> مش البيانات بس.</p>
+      <p class="en">The classic mix-up: Control Unit vs ALU. The ALU does the calculating; the Control Unit coordinates and sends control signals. Also, memory stores programs as well as data.</p>
+    </div>
+  </div>
+  <div class="callout deck">
+    <div class="ct"><span class="ico">◇</span> ملاحظة على الشرائح</div>
+    <div class="bi">
+      <p class="ar">الشريحة 5 كاتبة العمليات الحسابية كـ <span class="term">(*, /, +, -)</span> من غير <span class="term">**</span> و <span class="term">//</span>، مع إن الشريحة 30 بتضيفهم. القايمة هنا زي ما هي في الشريحة 5 بالظبط.</p>
+      <p class="en">Slide 5 lists the arithmetic operations as (*, /, +, -) without ** or //, although slide 30 adds them. The list here is reproduced exactly as slide 5 has it.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 2 -->
+<article class="sec" id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <div>
+      <h2>إزاي تكتب برنامج؟ الخوارزميات</h2>
+      <p class="h-en">How to write a program? Algorithms</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 6–16</p>
+
+  <h4>١. المطبخ: الوصفة = خوارزمية · The kitchen analogy</h4>
+  <p class="bi">
+    <span class="ar">الشرائح بتبدأ من وصفة أومليت عشان توضّح إن الخوارزمية سلسلة خطوات ليها ترتيب، والترتيب مش تفصيلة.</span>
+    <span class="en">The deck starts from an omelette recipe to show that an algorithm is an ordered sequence of steps, and the order is not a detail.</span>
+  </p>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 7 · omelette recipe</span></div>
+    <pre><code>1. Break 2 eggs in the bowl
+2. Put grains of salt in the bowl
+3. Mix together in the bowl
+4. Pour in a hot pan</code></pre>
+  </div>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><b>المشترك بين الوصفة والخوارزمية:</b> سلسلة خطوات، ولها ترتيب. تنفيذ الخطوة 3 معناه إن الخطوتين 1 و2 خلصوا.</p>
+      <p class="en">Common between recipes and algorithms: a sequence of steps, and it has an order. Performing step 3 means steps 1 and 2 are complete.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">تغيير الترتيب <b>ممكن</b> يخرّب الوصفة — الشرائح بتقول <span class="term">MAY</span> مش <span class="term">always</span>. اللي بيحدد الترتيب هو <b>الاعتماديات</b> (dependencies): كل خطوة بتبني على اللي قبلها.</p>
+      <p class="en">Changing the order MAY ruin it — the deck says MAY, not always. What determines the order is dependencies: each step builds on the previous ones.</p>
+    </div></li>
+  </ul>
+
+  <h4>٢. while و for من المطبخ · Loops, from the kitchen</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 8 · while loop</span></div>
+    <pre><code>1. Break 2 eggs in the bowl
+2. Put grains of salt in the bowl
+3. While not well mixed:
+       i. Mix together in the bowl
+4. Pour in a hot pan</code></pre>
+    <div class="code-out">The condition that must remain valid for a while loop to keep iterating</div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 9 · for loop</span></div>
+    <pre><code>1. Repeat 5 times:
+      i.  Break 2 eggs in the bowl
+      ii. Put grains of salt in the bowl
+      iii.While not well mixed:
+             a. Mix together in the bowl
+      iv. Pour in a hot pan</code></pre>
+    <div class="code-out">Count (number of iterations) — a for loop repeats a known number of times</div>
+  </div>
+  <div class="callout note">
+    <div class="ct"><span class="ico">◆</span> الفرق في سطر</div>
+    <div class="bi">
+      <p class="ar"><span class="term">while</span> بتكرر طول ما شرط صح، و<span class="term">for</span> بتكرر عدد معروف من المرات. الشريحة بتوضّح الفكرتين بالمطبخ، ومابتكتبش كود Python ليهم في المحاضرة دي.</p>
+      <p class="en">while repeats as long as a condition is valid; for repeats a known number of times. The deck shows both ideas through cooking and does not write Python code for them in this lecture.</p>
+    </div>
+  </div>
+
+  <h4>٣. الخطوات الأربعة لكتابة برنامج · The four steps</h4>
+  <ol class="points" style="list-style:none;counter-reset:st">
+    <li><div class="bi">
+      <p class="ar"><b>1) اقرأ المشكلة وحدد:</b> الـ input ومداه (range)، والـ output، والعلاقة بينهم (إزاي تحسب الـ output) — دي خطوة الفهم.</p>
+      <p class="en">1) Read the problem statement and identify: the input and its range, the output, and the relationship between input and output (how to compute the output) — comprehension.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>2) اكتب أفكارك كسلسلة خطوات</b> — دي الـ <span class="term">Algorithm</span>.</p>
+      <p class="en">2) Write your thoughts as a sequence of steps — the Algorithm.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>3) حوّل الخطوات لكود</b> — ده الـ <span class="term">Program</span>.</p>
+      <p class="en">3) Convert these steps to code — the Program.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>4) اختبر الكود</b> وقارن نتيجته بنتيجة بشر — الـ <span class="term">Testing</span>.</p>
+      <p class="en">4) Test your code and compare your program's result against a human result — Testing.</p>
+    </div></li>
+  </ol>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">أكبر قفزة بيعملها الطلبة: من المشكلة للكود على طول. الخطوة 2 (الخوارزمية) هي اللي بتمنعك تكتب كود بتحاول تصلّحه بعدين. وكمان الاختبار مش «شغّلته واشتغل» — الاختبار مقارنة بنتيجة بشر متوقعة.</p>
+      <p class="en">The usual leap: problem → code directly. Step 2 (the algorithm) is what stops you writing code you then have to debug. And testing is not "it ran" — it is comparing against an expected human result.</p>
+    </div>
+  </div>
+
+  <h4>٤. الخوارزمية: من الرياضيات للكمبيوتر · Definition and history</h4>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><b>تعريف غير رسمي:</b> الخوارزمية مجموعة خطوات بتوصف إزاي تتعمل مهمة.</p>
+      <p class="en">Informal definition: an algorithm is a set of steps that describes how a task can be performed.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>الاسم:</b> جاي من محمد بن موسى <b>الخوارزمي</b>، من أول مديري <b>بيت الحكمة</b> في بغداد، القرن التاسع الميلادي.</p>
+      <p class="en">The word comes from Muḥammad ibn Musa al-Khwarizmi, one of the first Directors of the House of Wisdom in Baghdad (9th century).</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>بدأ كموضوع في الرياضيات:</b> الهدف كان مجموعة directions واحدة توصف إزاي كل مسائل نوع معيّن تتحل.</p>
+      <p class="en">It began as a subject in mathematics: the goal was a single set of directions describing how all problems of a particular type could be solved.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>اقتباس الشرائح (Brookshear):</b> «لو مفيش خوارزمية لحل مشكلة، يبقى حل المشكلة دي خارج قدرات الأجهزة.»</p>
+      <p class="en">Quoted from the deck (Brookshear, <i>Computer Science: an overview</i>): "If no algorithm exists for solving a problem, then the solution of that problem lies beyond the capabilities of machines."</p>
+    </div></li>
+  </ul>
+
+  <h4>٥. التعريف الرسمي — وثلاث كلمات امتحان · The formal definition</h4>
+  <p class="bi">
+    <span class="ar">الخوارزمية هي <b>ordered</b> و<b>executable</b> و<b>terminating</b>: خطوات مرتّبة، قابلة للتنفيذ، وعملية بتنتهي. والشرائح بتضيف استثناءات مهمة لكل صفة.</span>
+    <span class="en">An algorithm is an ordered set of executable steps that defines a terminating process: ordered, executable, terminating. The deck adds an important exception to each.</span>
+  </p>
+  <table class="tbl">
+    <thead><tr><th>الصفة</th><th>المعنى</th><th>الاستثناء اللي في الشرائح</th></tr></thead>
+    <tbody>
+      <tr><td>Ordered</td><td>الخطوات بتتنفذ بالتسلسل</td><td>الخوارزميات المتوازية (parallel) ليها أكتر من مسار تنفيذ، والـ nondeterministic مش بتلتزم</td></tr>
+      <tr><td>Executable</td><td>خطوة ممكن تتعمل فعلاً</td><td>«اعمل ليستة بكل الأعداد الصحيحة الموجبة» — مش executable</td></tr>
+      <tr><td>Terminating</td><td>التنفيذ لازم يوصل لنهاية</td><td>فيه عمليات مالهاش نهاية وليها معنى، زي متابعة العلامات الحيوية لمريض</td></tr>
+    </tbody>
+  </table>
+
+  <h4>٦. إزاي نكتب الخوارزمية: Pseudocode و Flowchart</h4>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><b>Pseudocode:</b> نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، أقل رسمية من لغة البرمجة الهدف، وأسهل وأوضح.</p>
+      <p class="en">Pseudocode: an intuitive notational system in which ideas can be expressed informally — less formal than the target programming language, flexible, less complex and easy to understand.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>Flowchart:</b> تمثيل رسومي (graphical) للخوارزمية، بيوضّح الانتقالات ومسارات التنفيذ.</p>
+      <p class="en">Flowchart: a graphical representation of an algorithm; a simple way to visualize transitions and analyze the execution paths.</p>
+    </div></li>
+  </ul>
+  <div class="callout deck">
+    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="bi">
+      <p class="ar">الشريحة 13 بتعرّف الـ Flowchart وبس — مفيش ولا flowchart واحد مرسوم في المحاضرة كلها. الموقع مش هيخترع رموز من برّه؛ اللي عايز flowchart يرسمه من الـ pseudocode اللي في الشرائح.</p>
+      <p class="en">Slide 13 defines a flowchart and stops there — the deck never draws one. This site does not invent symbol conventions from outside; you can draw one from the pseudocode the deck gives.</p>
+    </div>
+  </div>
+
+  <h4>٧. ثلاث أمثلة pseudocode · Three worked examples</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 14 · area of a circle</span></div>
+    <pre><code>Step 1: Get Radius from user
+Step 2: Set Pi = 3.14
+Step 3: Calculate Area = Pi * Radius * Radius
+Step 4: Print Area</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 15 · Fahrenheit to Celsius</span></div>
+    <pre><code class="py">T(°C) = (T(°F) - 32) × 5/9
+
+Step 1: Get Temp in Fahrenheit (F) from user
+Step 2: Calculate C = 5/9 * (F-32)
+Step 3: Print C</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 16 · X² and X³</span></div>
+    <pre><code>Step 1: Get X from user
+Step 2: Set XSquare = X * X
+Step 3: Set XCube = XSquare * X
+Step 4: Print XSquare, XCube</code></pre>
+  </div>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">في مثال X² و X³، الخطوة 3 بتستخدم <span class="term">XSquare</span> اللي اتعمل في الخطوة 2 — لو عكستهم، الخطوة هتستخدم حاجة لسه مش موجودة. ده بالظبط معنى dependencies اللي في شريحة 7.</p>
+      <p class="en">In the X²/X³ example, step 3 uses XSquare from step 2 — swap them and a step uses something that does not exist yet. This is exactly the dependency idea from slide 7.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 3 -->
+<article class="sec" id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <div>
+      <h2>التعويض في الرياضيات والبرمجة</h2>
+      <p class="h-en">Substitution in mathematics &amp; programming</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 17–19</p>
+
+  <p class="bi">
+    <span class="ar">السوفتوير اتطوّر الأول عشان يحل مسائل رياضية، فبيتبع نفس مفاهيم تقييم التعابير. التعويض في الرياضيات بيعمل بنفس الطريقة في الكود: بتحط قيمة الاسم مكانه، خطوة خطوة.</span>
+    <span class="en">Software evolved first to serve solving mathematical problems, so it follows the same concepts of evaluating expressions. Substitution in mathematical expressions works the same way in code: you replace a name with its value, step by step.</span>
+  </p>
+
+  <h4>يدويًا · By hand</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 18</span></div>
+    <pre><code>x = 4
+y = e ** sqrt(x)</code></pre>
+    <div class="code-out">y = e ** sqrt(4)
+y = e ** 2
+y = 2.7182 ** 2        (e is replaced by its value 2.7182)
+y = 7.38</div>
+  </div>
+
+  <h4>في Python · In Python</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 19</span></div>
+    <pre><code class="py">import math
+x = 4
+y = math.exp(math.sqrt(x))</code></pre>
+    <div class="code-out">1. First 4 is assigned to x
+2. Then x is substituted for:  y = math.exp(math.sqrt(4))
+3. math.sqrt(4) returns 2      →  y = math.exp(2)
+4. math.exp(2) returns 7.38    →  y = 7.38</div>
+  </div>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><span class="term">import math</span> بتستورد المكتبة اللي فيها الدوال الرياضية — لازم تستوردها قبل ما تنادي أي دالة من جواها.</p>
+      <p class="en">import math imports the library that contains the mathematical functions — refer to the library before calling any function from inside it.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">الترتيب من جوّه لبرّه: أول حاجة بتتحسب هي <span class="term">math.sqrt(4)</span>، بعدين اللي حواليها.</p>
+      <p class="en">Evaluation runs inside-out: math.sqrt(4) is computed first, then what wraps it.</p>
+    </div></li>
+  </ul>
+
+  <h4>تمرين الشريحة · The deck's exercise</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 19 · exercise</span></div>
+    <pre><code class="py">x = 4
+y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
+  </div>
+  <p class="bi">
+    <span class="ar">لو عوّضنا: <span class="term">x/2-2</span> = 0، و<span class="term">math.exp(0)</span> = 1، يبقى <span class="term">1*math.pi</span> = π، و<span class="term">math.cos(π)</span> = -1، و<span class="term">math.sin(π/2)</span> = 1، يبقى <span class="term">y = -1.0</span>.</span>
+    <span class="en">Substituting: x/2-2 = 0, math.exp(0) = 1, so 1*math.pi = π, math.cos(π) = -1, math.sin(π/2) = 1, therefore y = -1.0.</span>
+  </p>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">في الشريحة 18 سطر <span class="term">y = 2.7182</span> مش الناتج النهائي — ده سطر التعويض عن <span class="term">e</span> بقيمتها. الناتج النهائي هو <b>7.38</b>. كتير بيقف عند 2.7182 ويحسبه إجابة.</p>
+      <p class="en">On slide 18 the line y = 2.7182 is not the final answer — it is the step that replaces e with its value. The final answer is 7.38. Students often stop at 2.7182.</p>
+    </div>
+    <div class="bi">
+      <p class="ar">و<span class="term">math.exp(x)</span> معناها e مرفوعة لأس x، مش «exp للأس» بمعنى قوة.</p>
+      <p class="en">And math.exp(x) means e raised to the power x — not exponentiation in the x**2 sense.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 4 -->
+<article class="sec" id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <div>
+      <h2>الذاكرة والمتغيرات وأنواع البيانات</h2>
+      <p class="h-en">Memory, variables and types</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 20–25</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 760 380" role="img" aria-label="Memory locations: names on the left, values in cells, binary addresses on the far left" style="direction:ltr">
+      <text x="14" y="22" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">address (binary)</text>
+      <text x="300" y="22" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">name</text>
+      <text x="430" y="22" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">value</text>
+      <g font-family="ui-monospace,monospace" font-size="12" fill="var(--muted)">
+        <text x="14" y="60">0000 0000</text><text x="14" y="116">0000 0100</text>
+        <text x="14" y="172">0000 1000</text><text x="14" y="228">0000 1100</text>
+        <text x="14" y="284">0001 0000</text><text x="14" y="340">0001 0100</text>
+      </g>
+      <g font-family="ui-monospace,monospace" font-size="15" fill="var(--ink)" text-anchor="end">
+        <text x="290" y="62">x</text><text x="290" y="118">y</text><text x="290" y="174">sum</text>
+        <text x="290" y="230">A</text><text x="290" y="286">A1</text><text x="290" y="342">numOfBus</text>
+      </g>
+      <g>
+        <rect x="306" y="38" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+        <rect x="306" y="94" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+        <rect x="306" y="150" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+        <rect x="306" y="206" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+        <rect x="306" y="262" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+        <rect x="306" y="318" width="190" height="34" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+      </g>
+      <g font-family="ui-monospace,monospace" font-size="15" fill="var(--ink)" text-anchor="middle">
+        <text x="401" y="61">15</text><text x="401" y="117">12</text><text x="401" y="173">45</text>
+        <text x="401" y="229">2</text><text x="401" y="285">-3</text><text x="401" y="341">4</text>
+      </g>
+      <text x="520" y="61" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
+      <text x="520" y="117" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
+      <text x="520" y="173" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
+      <text x="520" y="229" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
+      <text x="520" y="285" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
+      <text x="520" y="341" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
+    </svg>
+    <figcaption>
+      من الشريحة 20 — كل بايت له عنوان بالأرقام الثنائية، و٤ أو ٨ بايت بيكوّنوا memory location واحدة. البرامج بتسمّي الأماكن دي بحروف وأرقام.
+      <span class="en">From slide 20 — each byte has an address in binary; 4 or 8 bytes form one memory location. Programs name these locations with letters and numbers.</span>
+    </figcaption>
+  </figure>
+
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar">الذاكرة مقسّمة لـ <b>bytes</b>، وكل بايت له عنوان بيتكتب بالأرقام الثنائية (binary).</p>
+      <p class="en">Memory is divided into bytes; each byte has its own address represented by binary numbers.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>٤ أو ٨ بايت</b> بيكوّنوا memory location لتخزين أعداد صحيحة أو عشرية (زي 10.2345).</p>
+      <p class="en">4 or 8 bytes form a memory location to store integer or floating numbers (e.g. 10.2345).</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>Variable:</b> مساحة ليها اسم لتخزين قيمة.</p>
+      <p class="en">Variable: a named space for storing a value.</p>
+    </div></li>
+  </ul>
+
+  <h4>قواعد تسمية المتغيرات · Naming rules</h4>
+  <table class="tbl">
+    <thead><tr><th>القاعدة</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>يبدأ بحرف أو <span class="term">_</span></td><td class="ltr">Must start with a letter or '_'</td></tr>
+      <tr><td>بعد كده أي خلط من حروف وأرقام و <span class="term">_</span></td><td class="ltr">Can contain any combination of letters, digits, or '_'</td></tr>
+      <tr><td>أسماء معبّرة، وابعد عن الـ reserved words</td><td class="ltr">Use meaningful variable names (avoid reserved words)</td></tr>
+      <tr><td>حساس لحالة الحروف: area و Area مختلفين</td><td class="ltr">Case sensitive: area and Area are different</td></tr>
+    </tbody>
+  </table>
+  <p class="bi">
+    <span class="ar">تمرين الشريحة 21: <span class="term">Xyz</span> ✔ · <span class="term">3xyz</span> ✘ (بيبدأ برقم) · <span class="term">x-y</span> ✘ (الشرطة مش مسموحة) · <span class="term">ab2cd</span> ✔ · <span class="term">a12345</span> ✔ · <span class="term">myvar</span> ✔ · <span class="term">AbCdE1234</span> ✔</span>
+    <span class="en">Slide 21 exercise: Xyz ✔ · 3xyz ✘ (starts with a digit) · x-y ✘ (the hyphen is not allowed) · ab2cd ✔ · a12345 ✔ · myvar ✔ · AbCdE1234 ✔</span>
+  </p>
+
+  <h4>الأنواع · Types</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slides 22–24</span></div>
+    <pre><code class="py">x = 4          # int
+y = x * 2      # y = 8, int
+type(x)        # &lt;class 'int'&gt;
+
+x = 4.0        # float
+y = x * 2      # y = 8.0, float
+type(y)        # &lt;class 'float'&gt;
+
+x = 'A'        # str
+x * 2          # 'AA'
+x + '3'        # 'A3'
+x + 3          # TypeError</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 25 · conversions</span></div>
+    <pre><code class="py">int('4')            # 4
+int(4.5)            # 4
+float('4.2')        # 4.2
+float('4')          # 4.0
+str(4.2)            # '4.2'
+'Area=' + str(4.2)  # 'Area=4.2'</code></pre>
+  </div>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصايد هنا</div>
+    <div class="bi">
+      <p class="ar"><span class="term">'4'</span> نص مش رقم. <span class="term">4.0 * 2</span> بيطلع <b>8.0</b> (float مش int). و<span class="term">int(4.5)</span> بيطلع <b>4</b> — بيقطع مش بيقرّب. و<span class="term">type(x*2)</span> لازم تعوّض بـ x الأول قبل ما تجاوب.</p>
+      <p class="en">'4' is a string, not a number. 4.0 * 2 gives 8.0 (a float, not an int). int(4.5) gives 4 — it truncates, it does not round. And type(x*2) requires substituting x first.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 5 -->
+<article class="sec" id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <div>
+      <h2>الإدخال والإخراج</h2>
+      <p class="h-en">Getting input / displaying output</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 26–29</p>
+
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 26</span></div>
+    <pre><code class="py">h = input('Enter height: ')</code></pre>
+    <div class="code-out">Enter height: 5
+# h now holds the STRING '5' — the default input is string data type</div>
+  </div>
+  <p class="bi">
+    <span class="ar">في السطر ده تلات حاجات: <b>h</b> هو مكان الذاكرة اللي هيتخزن فيه الإدخال، و<b>input</b> هي الكلمة اللي بتوقف تنفيذ البرنامج عشان تاخد إدخال من الكيبورد، و<b>'Enter height: '</b> هي الرسالة اللي بتظهر للمستخدم.</span>
+    <span class="en">The line has three parts: h is the memory location that stores the input, input is the keyword that holds program execution to get input from the keyboard, and 'Enter height: ' is the message to the user.</span>
+  </p>
+
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 27 · with conversion</span></div>
+    <pre><code class="py">h = int(input('Enter height: '))</code></pre>
+    <div class="code-out">Enter height: 5
+# input returns the string '5' → int('5') = 5 → h holds the INT 5</div>
+  </div>
+
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slides 28–29 · print</span></div>
+    <pre><code class="py">print(h)                          # 5
+print(a)                          # 102
+print('Height = ' + str(h))       # Height = 5
+print('Height =', h)              # Height = 5
+print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
+  </div>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar">بالـ <span class="term">+</span> لازم تحوّل بنفسك بـ <span class="term">str()</span>.</p>
+      <p class="en">With the comma: no type conversion needed.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">بالفاصلة (comma): مفيش تحويل مطلوب، والبايثون بتحط مسافة بين العناصر أوتوماتيك.</p>
+      <p class="en">The comma form automatically inserts a space between the elements.</p>
+    </div></li>
+  </ul>
+  <div class="callout note">
+    <div class="ct"><span class="ico">◆</span> تمرين الشريحة 27</div>
+    <div class="bi">
+      <p class="ar">«اكتب جملة Python تاخد نصف قطر دايرة من المستخدم وتخزنه في R» — الإجابة اللي بتعمل نفس اللي في الشريحة: <span class="term">R = int(input('Enter radius: '))</span>.</p>
+      <p class="en">"Write a Python statement to take the circle radius from the user and store it in R" — the statement that does what the slide does: R = int(input('Enter radius: ')).</p>
+    </div>
+  </div>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">لو نسيت <span class="term">int()</span>، الـ h بيبقى نص: <span class="term">h * 2</span> مش هيبقى ضعف الرقم، هيبقى <b>'55'</b>. وكمان <span class="term">print('Height = ' + h)</span> هيديك TypeError لأنك بتجمع نص برقم.</p>
+      <p class="en">Forget int() and h stays a string: h * 2 is not double the number, it is '55'. And print('Height = ' + h) raises a TypeError because you are adding a string and a number.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 6 -->
+<article class="sec" id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <div>
+      <h2>التعابير الحسابية</h2>
+      <p class="h-en">Arithmetic expressions</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slide 30</p>
+
+  <table class="tbl">
+    <thead><tr><th>العملية</th><th>المعنى</th><th>مثال من الشريحة</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">**</td><td>Exponentiation (الأس)</td><td class="ltr">5**2 is 25</td></tr>
+      <tr><td class="ltr">*</td><td>Multiplication</td><td class="ltr">4 * 2 → 8</td></tr>
+      <tr><td class="ltr">/</td><td>Division</td><td class="ltr">5 / 2 → 2.5</td></tr>
+      <tr><td class="ltr">//</td><td>Floor division</td><td class="ltr">5 // 2 → 2</td></tr>
+      <tr><td class="ltr">+</td><td>Addition</td><td class="ltr">4 + 3 → 7</td></tr>
+      <tr><td class="ltr">-</td><td>Subtraction</td><td class="ltr">4 - 3 → 1</td></tr>
+    </tbody>
+  </table>
+
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 30 · worked example</span></div>
+    <pre><code class="py">x = 4; y = 3.5; z = 2
+a = x + y - 5 / (3+z)
+b = a + x / 2</code></pre>
+    <div class="code-out">x = 4      y = 3.5    z = 2
+a = 4 + 3.5 - 5/(3+2) = 4 + 3.5 - 1.0 = 6.5
+b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
+  </div>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar">الفاصلة المنقوطة <span class="term">;</span> ممكن تفصل أكتر من جملة في سطر واحد.</p>
+      <p class="en">A semicolon can be used to separate multiple statements on one line.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">العمليات بتتنفذ واحدة في المرة حسب الـ precedence. الشرائح بتقول صريح إن الـ precedence هيتدرس في محاضرات جاية.</p>
+      <p class="en">Operations are executed one at a time according to their precedence. The deck states plainly that precedence will be studied further in future lectures.</p>
+    </div></li>
+  </ul>
+  <div class="callout deck">
+    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="bi">
+      <p class="ar">المحاضرة مابتديش جدول precedence كامل — بتقول إنه جاي بعدين. الأسئلة هنا مابتسألش عن ترتيب عمليات مش مشروح؛ بتسأل عن التتابع اللي في الشريحة نفسها (الأقواس الأول، وبعدين الضرب/القسمة، وبعدين الجمع/الطرح).</p>
+      <p class="en">The lecture does not give a full precedence table — it says that comes later. The questions here never test precedence the deck has not shown; they follow the slide's own example (parentheses first, then * and /, then + and -).</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 7 -->
+<article class="sec" id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <div>
+      <h2>أول برنامج: مساحة المستطيل والدائرة</h2>
+      <p class="h-en">Building our first program</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 31–35</p>
+
+  <p class="bi">
+    <span class="ar">الشريحة 31 بتعيد الخطوات الأربعة قبل أول برنامج — عشان تشوف الخطوات وهي بتشتغل على مسألة حقيقية.</span>
+    <span class="en">Slide 31 repeats the four steps before the first program, so you see them applied to a real problem.</span>
+  </p>
+
+  <h4>مساحة المستطيل · Area of a rectangle</h4>
+  <table class="tbl">
+    <thead><tr><th>الخوارزمية</th><th>الكود</th></tr></thead>
+    <tbody>
+      <tr><td>Get height as h</td><td class="ltr">h = int(input('Enter height: '))</td></tr>
+      <tr><td>Get width as w</td><td class="ltr">w = int(input('Enter width: '))</td></tr>
+      <tr><td>Calculate area = h*w</td><td class="ltr">area = h * w</td></tr>
+      <tr><td>Print area</td><td class="ltr">print(area)</td></tr>
+    </tbody>
+  </table>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slides 33–34 · program and testing</span></div>
+    <pre><code class="py">h = int(input('Enter height: '))
+w = int(input('Enter width: '))
+area = h * w
+print(area)</code></pre>
+    <div class="code-out">Enter height: 5
+Enter width: 4
+20
+
+# memory after running:  h = 5   w = 4   area = 20</div>
+  </div>
+
+  <h4>مساحة الدائرة · Area of a circle</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 35</span></div>
+    <pre><code class="py">import math
+
+r = int(input('Enter radius:'))
+area = math.pi*r**2
+print(area)</code></pre>
+    <div class="code-out">Enter radius: 5
+78.5398
+
+# memory after running:  radius = 5   area = 78.5398</div>
+  </div>
+  <p class="bi">
+    <span class="ar">الخوارزمية في الشريحة: 1) خد نصف القطر r، 2) احسب area = pi*r**2، 3) اطبع area. الـ <span class="term">math.pi</span> جاية من مكتبة <span class="term">math</span>، عشان كده في <span class="term">import math</span> في الأول.</span>
+    <span class="en">The slide's algorithm: 1) get radius r, 2) calculate area = pi*r**2, 3) print area. math.pi comes from the math library, which is why the program starts with import math.</span>
+  </p>
+
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصايد</div>
+    <div class="bi">
+      <p class="ar">لو سبت <span class="term">input()</span> من غير <span class="term">int()</span>، الـ h هيبقى نص و<span class="term">h * w</span> هتكرر النص مش تحسب المساحة. ولو استخدمت <span class="term">math.pi</span> من غير <span class="term">import math</span>، هيطلع <span class="term">NameError</span>. ولو طبعت <span class="term">area</span> قبل ما تحسبها، نفس الحكاية.</p>
+      <p class="en">Leave out int() and h is a string, so h * w repeats text instead of computing an area. Use math.pi without import math and you get a NameError. Print area before computing it and you get one too.</p>
+    </div>
+    <div class="bi">
+      <p class="ar">الـ <span class="term">r = int(...)</span> معناه إن نص القطر لازم يكون عدد صحيح — الشريحة بتاخده int، فمفيش 5.5.</p>
+      <p class="en">r = int(...) means the radius must be a whole number — the slide takes it as an int, so 5.5 is not accepted.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 8 -->
+<article class="sec" id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <div>
+      <h2>برامج نموذجية: الأتوبيسات والدرزن</h2>
+      <p class="h-en">Sample programs</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 36–39</p>
+
+  <h4>عدد الأتوبيسات · Number of buses</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 36 · algorithm</span></div>
+    <pre><code>1. Get number of students as numS
+2. Get the bus capacity as busC
+3. Calculate num of buses as
+        numB = numS/busC (round up)
+4. Print numB</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 37 · program</span></div>
+    <pre><code class="py">import math
+numS = int(input('Enter number of students:'))
+busC = int(input('Enter bus capacity:'))
+numB = math.ceil(numS/busC)
+print(numB)</code></pre>
+    <div class="code-out">If numS = 60 and busC = 50  →  60/50 = 1.2  ???
+But it should be 2.
+math.ceil(1.2)  = 2   (ceil rounds up to the nearest integer)
+math.floor(1.2) = 1   (floor rounds down to the nearest integer)</div>
+  </div>
+
+  <h4>عدد الدرزن والباقي · Dozens and remainder</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 38 · algorithm</span></div>
+    <pre><code>1. Get a number as N
+2. Calculate dozen = N/12 (no fraction)
+3. Calculate the remainder (r) of dividing N by 12
+4. Print dozen
+5. Print r</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 39 · program</span></div>
+    <pre><code class="py">import math
+N = int(input('Enter a number'))
+dozen = N // 12
+r = N % 12
+print(dozen)
+print(r)</code></pre>
+    <div class="code-out">N // 12 is the same as math.floor(N / 12)
+// is called floor division</div>
+  </div>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><span class="term">//</span> القسمة اللي بترمي الكسر (floor division)، و<span class="term">%</span> الباقي.</p>
+      <p class="en">// is floor division (no fraction), and % is the remainder.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><span class="term">math.ceil</span> بتقرّب لفوق، و<span class="term">math.floor</span> بتقرّب لتحت.</p>
+      <p class="en">math.ceil rounds up to the nearest integer; math.floor rounds down.</p>
+    </div></li>
+  </ul>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصايد</div>
+    <div class="bi">
+      <p class="ar"><span class="term">numS/busC</span> لوحدها بتطلع 1.2، وده مش عدد أتوبيسات — لازم <span class="term">math.ceil</span>. وفي الدرزن، <span class="term">N/12</span> بتطلع كسر، والـ <span class="term">//</span> هي اللي بتشيل الكسر.</p>
+      <p class="en">numS/busC alone gives 1.2, which is not a number of buses — you need math.ceil. In the dozens program, N/12 gives a fraction; // is what removes it.</p>
+    </div>
+  </div>
+</article>
+
+<!-- DECK NOTES -->
+<article class="sec" id="s9">
+  <div class="sec-head">
+    <span class="sec-num">◇</span>
+    <div>
+      <h2>ملاحظات على الشرائح نفسها</h2>
+      <p class="h-en">Notes on the deck itself</p>
+    </div>
+  </div>
+  <p class="sec-slides">أشياء تخص الشرائح، مش شرح زيادة · About the slides, not extra teaching</p>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar">الشرائح بتكتب علامات التنصيص بشكل مطبعي <span class="term">‘ ’</span>. الكود هنا مكتوب بعلامات عادية <span class="term">' '</span> عشان تشتغل لو نسخته — ده الفرق الوحيد بين الكود هنا والكود في الشريحة.</p>
+      <p class="en">The deck uses typographic quotes ‘ ’. The code here uses straight quotes ' ' so it actually runs when you copy it — that is the only difference between this code and the slides.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">قايمة العمليات في الشريحة 30 مافيهاش <span class="term">%</span>، مع إن الشريحة 39 بتستخدمه.</p>
+      <p class="en">Slide 30's operator list has no %, although slide 39 uses it.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">برنامج الدرزن (شريحة 39) فيه <span class="term">import math</span> بس مابيستخدمش أي حاجة منه — الـ <span class="term">//</span> و <span class="term">%</span> مش محتاجين المكتبة.</p>
+      <p class="en">The dozens program (slide 39) has import math but never uses anything from it — // and % do not need the library.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">الشريحة 11 بتكتب «Bagdad»، والشريحة 12 فيها فاصلة زيادة في تعريف الخوارزمية («an ordered set , executable steps»).</p>
+      <p class="en">Slide 11 spells "Bagdad"; slide 12 has a stray comma in the algorithm definition ("an ordered set , executable steps").</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">حاجات المحاضرة دي مابتغطيهاش خالص: if/else، وشرح while/for بالكود، وflowchart مرسوم، وجدول precedence كامل. مش موجودة هنا برضه — مفيش إضافة من برّه الشرائح.</p>
+      <p class="en">What this lecture does not cover at all: if/else, while/for in code, a drawn flowchart, a full precedence table. They are not here either — nothing is added from outside the deck.</p>
+    </div></li>
+  </ul>
+
+  <div class="callout deck">
+    <div class="ct"><span class="ico">◇</span> المصدر</div>
+    <div class="bi">
+      <p class="ar">المحتوى كله من ملف المحاضرة: <span class="term">CSAI101_L01_FirstProgram</span> — 39 شريحة، عنوانها «CSAI 101: Fundamentals of Programming and Computer Science — Lecture 01: First Program». مفيش أي معلومة عن الدكتور أو الامتحان هنا، لأن مفيش حاجة منها في الشرائح.</p>
+      <p class="en">All content comes from the lecture file CSAI101_L01_FirstProgram — 39 slides titled "CSAI 101: Fundamentals of Programming and Computer Science — Lecture 01: First Program". Nothing here claims anything about the instructor or the exam, because the deck says nothing about them.</p>
+    </div>
+  </div>
+</article>
+
+    </div><!-- /content -->
+
+    <aside class="side">
+      <nav class="side-nav" aria-label="أقسام المحاضرة">
+        <h3>أقسام المحاضرة</h3>
+        <ol id="sideNav">
+          <li><a href="#s1">الهاردوير والسوفتوير</a></li>
+          <li><a href="#s2">إزاي تكتب برنامج؟ الخوارزميات</a></li>
+          <li><a href="#s3">التعويض</a></li>
+          <li><a href="#s4">الذاكرة والمتغيرات والأنواع</a></li>
+          <li><a href="#s5">الإدخال والإخراج</a></li>
+          <li><a href="#s6">التعابير الحسابية</a></li>
+          <li><a href="#s7">أول برنامج</a></li>
+          <li><a href="#s8">برامج نموذجية</a></li>
+          <li><a href="#s9">ملاحظات على الشرائح</a></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+</section>
+
+<!-- ==================== QUIZ ==================== -->
+<section class="view" id="view-quiz">
+  <div id="quizHome">
+    <div class="qhead">
+      <h2>التدريب</h2>
+      <span class="pill t-slide" id="bankCount">150 questions</span>
+    </div>
+    <p class="bi">
+      <span class="ar">كل سؤال هنا من الشرائح، وكل إجابة ليها شرح والشريحة اللي جاية منها. الأسئلة بتتصحح، وفي آخر أي جلسة بتشوف درجتك والأسئلة اللي غلطت فيها والصح بتاعها.</span>
+      <span class="en">Every question comes from the deck, and every answer carries an explanation and its slide. Answers are graded: at the end of a session you get your score, the ones you missed, and the correct answer for each.</span>
+    </p>
+
+    <div class="modes">
+      <button class="mode" data-mode="mixed">
+        <span class="mt"><span aria-hidden="true">◎</span> امتحان مختلط</span>
+        <span class="md">أسئلة من كل الأقسام عشوائي، وتصحيح في الآخر.
+          <span class="en">Mixed test: random questions from every section, graded at the end.</span>
+        </span>
+      </button>
+      <button class="mode" data-mode="section">
+        <span class="mt"><span aria-hidden="true">▤</span> تدريب بقسم</span>
+        <span class="md">اختار قسم وركّز عليه.
+          <span class="en">Practice one section at a time.</span>
+        </span>
+      </button>
+      <button class="mode" data-mode="wrong">
+        <span class="mt"><span aria-hidden="true">↻</span> اللي غلطت فيه</span>
+        <span class="md">يعيد عليك الأسئلة اللي غلطت فيها لحد ما تثبت.
+          <span class="en">Drills the questions you got wrong, until they stick.</span>
+        </span>
+      </button>
+      <button class="mode" data-mode="full">
+        <span class="mt"><span aria-hidden="true">✱</span> الـ ١٥٠ كلهم</span>
+        <span class="md">الجلسة الكاملة — زي امتحان.
+          <span class="en">All 150 in one run, like an exam.</span>
+        </span>
+      </button>
+    </div>
+
+    <div id="lenPick" class="card" style="display:none;margin-top:16px">
+      <div class="qhead" style="margin-bottom:8px"><h2 style="font-size:16px">كام سؤال؟</h2></div>
+      <div class="secpick" id="lenBtns"></div>
+    </div>
+
+    <div id="secPick" class="card" style="display:none;margin-top:16px">
+      <div class="qhead" style="margin-bottom:8px"><h2 style="font-size:16px">اختار القسم</h2></div>
+      <div class="secpick" id="secBtns"></div>
+    </div>
+  </div>
+
+  <div id="quizRun" style="display:none">
+    <div class="qhead">
+      <div>
+        <div class="meta-row">
+          <span class="pill num" id="qProg">1 / 25</span>
+          <span class="pill t-type" id="qType">recall</span>
+          <span class="pill t-slide" id="qSlide">slide 4</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="quitBtn">خروج</button>
+    </div>
+    <div class="bar"><i id="qBar" style="width:0%"></i></div>
+
+    <div class="card" id="qCard">
+      <div class="meta-row" style="margin-bottom:8px"><span class="pill" id="qSec">القسم</span></div>
+      <p class="q-text" id="qText"></p>
+      <p class="q-en" id="qEn"></p>
+      <div id="qCodeWrap"></div>
+      <div class="opts" id="qOpts"></div>
+      <div id="qVerdict"></div>
+      <div class="qfoot">
+        <span class="pill num" id="qScore">0 ✓ / 0 ✗</span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary" id="qNext" disabled>التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quizDone" style="display:none">
+    <div class="card">
+      <div class="score-wrap">
+        <div class="donut" id="donut"><div class="val"><b id="scorePct">0%</b><span class="num" id="scoreFrac">0 / 0</span></div></div>
+        <div>
+          <p class="verdict-line" id="verdictLine">—</p>
+          <p class="res-sub" id="verdictSub">—</p>
+        </div>
+      </div>
+      <div class="brk" id="brk"></div>
+    </div>
+    <div class="card">
+      <div class="qhead" style="margin-bottom:6px">
+        <h2 style="font-size:17px">اللي غلطت فيه</h2>
+        <span class="pill num" id="wrongCount">0</span>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+    <div class="qfoot" style="margin-top:4px">
+      <button class="btn btn-primary" id="againBtn">جلسة تانية</button>
+      <button class="btn btn-ghost" id="homeBtn">رجوع</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROGRESS ==================== -->
+<section class="view" id="view-progress">
+  <div class="qhead">
+    <h2>تقدمي</h2>
+    <button class="btn btn-ghost btn-sm" id="resetBtn">امسح التقدم</button>
+  </div>
+  <div class="stat-grid">
+    <div class="stat"><b id="stAnswered">0</b><span>سؤال جاوبته · answered</span></div>
+    <div class="stat"><b id="stAccuracy">—</b><span>نسبة الصح · accuracy</span></div>
+    <div class="stat"><b id="stSessions">0</b><span>جلسة · sessions</span></div>
+    <div class="stat"><b id="stWeak">—</b><span>أضعف قسم · weakest</span></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 10px">الأقسام</h2>
+    <div class="brk" id="brkProgress"></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 6px">آخر الجلسات</h2>
+    <ul class="hist" id="histList"></ul>
+  </div>
+  <div class="card">
+    <h2 style="font-size:16px;margin:0 0 6px">الأسئلة اللي محتاجة شغل</h2>
+    <div id="weakList"></div>
+  </div>
+</section>
+
+<script>
+const SECTIONS = [
+ {
+  "id": "s1",
+  "n": 1,
+  "ar": "الهاردوير والسوفتوير",
+  "en": "Hardware & software",
+  "slides": "3–5"
+ },
+ {
+  "id": "s2",
+  "n": 2,
+  "ar": "الخوارزميات وإزاي تكتب برنامج",
+  "en": "Algorithms: how to write a program",
+  "slides": "6–16"
+ },
+ {
+  "id": "s3",
+  "n": 3,
+  "ar": "التعويض",
+  "en": "Substitution",
+  "slides": "17–19"
+ },
+ {
+  "id": "s4",
+  "n": 4,
+  "ar": "الذاكرة والمتغيرات والأنواع",
+  "en": "Memory, variables, types",
+  "slides": "20–25"
+ },
+ {
+  "id": "s5",
+  "n": 5,
+  "ar": "الإدخال والإخراج",
+  "en": "Input and output",
+  "slides": "26–29"
+ },
+ {
+  "id": "s6",
+  "n": 6,
+  "ar": "التعابير الحسابية",
+  "en": "Arithmetic expressions",
+  "slides": "30"
+ },
+ {
+  "id": "s7",
+  "n": 7,
+  "ar": "أول برنامج",
+  "en": "First program",
+  "slides": "31–35"
+ },
+ {
+  "id": "s8",
+  "n": 8,
+  "ar": "برامج نموذجية",
+  "en": "Sample programs",
+  "slides": "36–39"
+ }
+];
+const QUESTIONS = [
+ {
+  "id": "q1",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "إيه الوحدة اللي بتنسّق عمل كل الوحدات التانية، وتبعت إشارات التحكم، وتحس بحالتها؟",
+  "en": "Which unit coordinates the operation of all the other units, sends control signals to them, and senses their status?",
+  "o": [
+   "Control Unit",
+   "Arithmetic and Logic Unit (ALU)",
+   "Memory Unit",
+   "Input Unit"
+  ],
+  "a": 0,
+  "why": "الشريحة 4 بتسمي الـ Control Unit «nerve center»: بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.|Slide 4 calls the Control Unit the nerve center that sends control signals to all units and senses their status."
+ },
+ {
+  "id": "q2",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "إيه اللي بتعمله الـ Arithmetic and Logic Unit؟",
+  "en": "What does the Arithmetic and Logic Unit do?",
+  "o": [
+   "بتقرأ المعاملات من الذاكرة، وتعمل العملية، وتخزّن الناتج في الذاكرة|It reads the operands from memory, performs the operation, and stores the resultant value in memory.",
+   "بتنسّق عمل الوحدات التانية|It coordinates the other units.",
+   "بتستقبل الإدخال من المستخدم وتترجمه|It accepts input from the user and translates it.",
+   "بتعرض المعلومات للعالم الخارجي|It displays processed information to the outside world."
+  ],
+  "a": 0,
+  "why": "ده نص تعريف الشريحة 4 للـ ALU بالحرف.|This is slide 4's definition of the ALU word for word."
+ },
+ {
+  "id": "q3",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "الكيبورد والـ joystick والـ microphone والـ mouse أمثلة على إيه؟",
+  "en": "A keyboard, a joystick, a microphone and a mouse are examples of what?",
+  "o": [
+   "Input Unit",
+   "Output Unit",
+   "Memory Unit",
+   "Control Unit"
+  ],
+  "a": 0,
+  "why": "الشريحة 4 بتديهم كأمثلة على الـ Input Unit، اللي بيستقبل الإدخال ويترجمه ويبعته للمعالج.|Slide 4 gives them as examples of the Input Unit, which accepts input, translates it, and transmits it to the processor."
+ },
+ {
+  "id": "q4",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "الشاشات والطابعات (2D و3D) والسماعات والبروجكتور أمثلة على إيه؟",
+  "en": "Monitors, printers (2D and 3D), speakers and projectors are examples of what?",
+  "o": [
+   "Output Unit",
+   "Input Unit",
+   "ALU",
+   "Memory Unit"
+  ],
+  "a": 0,
+  "why": "دي أمثلة الشريحة 4 على الـ Output Unit اللي بيعرض المعلومات للعالم برّه.|These are slide 4's examples of the Output Unit, which displays processed information to the outside world."
+ },
+ {
+  "id": "q5",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "وظيفة الـ Memory Unit إيه بالظبط؟",
+  "en": "What exactly is the job of the Memory Unit?",
+  "o": [
+   "بتخزّن البرامج والبيانات|It stores programs and data.",
+   "بتخزّن البيانات بس|It stores data only.",
+   "بتنفّذ العمليات الحسابية|It performs arithmetic operations.",
+   "بتترجم الإدخال للمعالج|It translates input for the processor."
+  ],
+  "a": 0,
+  "why": "الشريحة 4: «Memory Unit: stores programs and data». البرامج نفسها بتتخزن، مش البيانات بس.|Slide 4: \"Memory Unit: stores programs and data.\" The programs themselves are stored, not just data."
+ },
+ {
+  "id": "q6",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "الذاكرة بتتقسم لكام فئة حسب الشريحة 4، وإيه هما؟",
+  "en": "According to slide 4, memory has how many classes, and what are they?",
+  "o": [
+   "فئتين: primary و secondary|Two classes: primary and secondary.",
+   "فئتين: input و output|Two classes: input and output.",
+   "تلاتة: cache و RAM و disk|Three: cache, RAM and disk.",
+   "فئة واحدة بس|One class only."
+  ],
+  "a": 0,
+  "why": "الشريحة بتقول «two classes primary and secondary» — وبس، من غير تفاصيل زيادة.|The slide says \"two classes primary and secondary\" — and nothing more about them."
+ },
+ {
+  "id": "q7",
+  "s": "s1",
+  "t": "recall",
+  "slide": 3,
+  "ar": "في رسم الشريحة 3، إيه اللي جوه الـ Processor؟",
+  "en": "In the slide 3 diagram, what is inside the Processor?",
+  "o": [
+   "Control Unit و Arithmetic Logic Unit|The Control Unit and the Arithmetic Logic Unit.",
+   "Memory Unit و Bus|The Memory Unit and the Bus.",
+   "Input Unit و Output Unit|The Input Unit and the Output Unit.",
+   "Memory Unit بس|The Memory Unit only."
+  ],
+  "a": 0,
+  "why": "الرسم بيحط الـ Control Unit والـ ALU جوه صندوق اسمه Processor.|The diagram places the Control Unit and the ALU inside a box labelled Processor."
+ },
+ {
+  "id": "q8",
+  "s": "s1",
+  "t": "recall",
+  "slide": 3,
+  "ar": "في رسم الشريحة 3، كل الوحدات متوصلة بإيه؟",
+  "en": "In the slide 3 diagram, what are all the units connected to?",
+  "o": [
+   "الـ Bus",
+   "الـ ALU",
+   "الـ Input Unit",
+   "الـ Memory Unit"
+  ],
+  "a": 0,
+  "why": "الرسم بيرسم شريط أفقي اسمه Bus، وكل الوحدات ليها سهم عليه. الشريحة 4 مابتعرّفش الـ Bus في النص، الرسم هو اللي بيوضّحه.|The diagram draws a horizontal bar labelled Bus with an arrow to it from every unit. Slide 4 does not define the Bus in text; the diagram is what shows it."
+ },
+ {
+  "id": "q9",
+  "s": "s1",
+  "t": "recall",
+  "slide": 5,
+  "ar": "إيه تعريف الـ software program في الشريحة 5؟",
+  "en": "How does slide 5 define a software program?",
+  "o": [
+   "سلسلة من التعليمات|A sequence of instructions.",
+   "مجموعة أجهزة متوصلة ببعض|A set of connected devices.",
+   "مكان في الذاكرة بيتخزن فيه رقم|A memory location that holds a number.",
+   "برنامج بلغة Python بس|A program written only in Python."
+  ],
+  "a": 0,
+  "why": "«A software program is a sequence of such instructions» — التعليمات دي هي القدرات اللي الكمبيوتر بينفذها.|\"A software program is a sequence of such instructions\" — those instructions being the capabilities the computer performs."
+ },
+ {
+  "id": "q10",
+  "s": "s1",
+  "t": "recall",
+  "slide": 5,
+  "ar": "الكمبيوتر بينفّذ كام تعليمة في المرة الواحدة؟",
+  "en": "How many instructions does a computer perform at a time?",
+  "o": [
+   "واحدة|One.",
+   "اتنين|Two.",
+   "حسب سرعة المعالج|As many as the processor speed allows.",
+   "كل التعليمات مع بعض|All of them together."
+  ],
+  "a": 0,
+  "why": "الشريحة 5: «A computer can perform a specific set of instructions, one at a time».|Slide 5: \"A computer can perform a specific set of instructions, one at a time.\""
+ },
+ {
+  "id": "q11",
+  "s": "s1",
+  "t": "recall",
+  "slide": 5,
+  "ar": "إيه اللي مش من القدرات الخمسة اللي عدّدتها الشريحة 5؟",
+  "en": "Which of these is NOT one of the five capabilities listed on slide 5?",
+  "o": [
+   "تحميل فيديو من الإنترنت|Downloading a video from the internet.",
+   "Get input",
+   "Display output",
+   "Repeat instructions"
+  ],
+  "a": 0,
+  "why": "القايمة في الشريحة 5: get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions. مفيش تحميل من الإنترنت.|Slide 5's list is: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions. Downloading is not on it."
+ },
+ {
+  "id": "q12",
+  "s": "s1",
+  "t": "recall",
+  "slide": 5,
+  "ar": "أنهي قدرة من الخمسة بتخلي البرنامج يختار مسار بدل ما يمشي في سطر واحد؟",
+  "en": "Which of the five capabilities lets a program choose a path instead of following one straight line?",
+  "o": [
+   "Compute a logical expression and branch|Compute a logical expression and branch.",
+   "Get input|Get input.",
+   "Display output|Display output.",
+   "Compute an arithmetic expression|Compute an arithmetic expression."
+  ],
+  "a": 0,
+  "why": "الـ branch هو التفرّع، وبيتبني على تقييم تعبير منطقي.|Branching is the fork in the path, and it is built on evaluating a logical expression."
+ },
+ {
+  "id": "q13",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "الوحدة اللي بتستقبل الإدخال من المستخدم وتترجمه وتبعته للمعالج هي:",
+  "en": "The unit that accepts input from users, translates it and transmits it to the processor is:",
+  "o": [
+   "Input Unit",
+   "Output Unit",
+   "Control Unit",
+   "Memory Unit"
+  ],
+  "a": 0,
+  "why": "ده نص تعريف الشريحة 4 للـ Input Unit.|That is slide 4's definition of the Input Unit."
+ },
+ {
+  "id": "q14",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "الوحدة اللي بتعرض المعلومات بعد ما اتشغّلت للعالم برّه هي:",
+  "en": "The unit that displays processed information to the outside world is:",
+  "o": [
+   "Output Unit",
+   "Input Unit",
+   "ALU",
+   "Memory Unit"
+  ],
+  "a": 0,
+  "why": "الشريحة 4: «Output Unit: display processed information to the outside world».|Slide 4: \"Output Unit: display processed information to the outside world.\""
+ },
+ {
+  "id": "q15",
+  "s": "s1",
+  "t": "combined",
+  "slide": 5,
+  "ar": "برنامج بياخد ٣ أرقام من المستخدم ويطبع أكبرهم — محتاج أنهي قدرات من قايمة الشريحة 5؟",
+  "en": "A program that reads three numbers from the user and prints the largest needs which capabilities from slide 5's list?",
+  "o": [
+   "Get input، و compute a logical expression and branch، و display output|Get input, compute a logical expression and branch, and display output.",
+   "Compute an arithmetic expression بس|Compute an arithmetic expression only.",
+   "Repeat instructions بس|Repeat instructions only.",
+   "Get input بس|Get input only."
+  ],
+  "a": 0,
+  "why": "لازم تاخد إدخال، وتقارن (تعبير منطقي وتفرّع) عشان تعرف الأكبر، وتطبع الناتج.|You need input, a comparison (logical expression and branch) to find the largest, and output to show it."
+ },
+ {
+  "id": "q16",
+  "s": "s1",
+  "t": "recall",
+  "slide": 4,
+  "ar": "أنهي جملة صح عن الذاكرة؟",
+  "en": "Which statement about memory is correct?",
+  "o": [
+   "بتخزّن البرامج والبيانات مع بعض|It stores programs and data.",
+   "بتخزّن البيانات بس|It stores data only.",
+   "بتخزّن البرامج بس|It stores programs only.",
+   "هي جزء من الـ ALU|It is part of the ALU."
+  ],
+  "a": 0,
+  "why": "الشريحة 4 بتقول «stores programs and data». والذاكرة وحدة مستقلة، مش جزء من الـ ALU.|Slide 4 says \"stores programs and data\". Memory is its own unit, not part of the ALU."
+ },
+ {
+  "id": "q17",
+  "s": "s2",
+  "t": "recall",
+  "slide": 10,
+  "ar": "إيه الترتيب الصح للخطوات الأربعة لكتابة برنامج؟",
+  "en": "What is the correct order of the four steps for writing a program?",
+  "o": [
+   "اقرأ المشكلة وحدد المدخلات والمخرجات ← اكتب الخطوات (algorithm) ← حوّلها كود (program) ← اختبر|Read the problem and identify input/output → write the steps (algorithm) → convert to code (program) → test.",
+   "اكتب الكود ← اختبر ← اقرأ المشكلة ← اكتب الخطوات|Write code → test → read the problem → write the steps.",
+   "اقرأ المشكلة ← اكتب الكود ← اكتب الخطوات ← اختبر|Read the problem → write code → write the steps → test.",
+   "اختبر ← اكتب الكود ← اقرأ المشكلة ← اكتب الخطوات|Test → write code → read the problem → write the steps."
+  ],
+  "a": 0,
+  "why": "الشريحة 10 بترقّمهم: 1) افهم المشكلة، 2) algorithm، 3) program، 4) testing.|Slide 10 numbers them: 1) understand the problem, 2) algorithm, 3) program, 4) testing."
+ },
+ {
+  "id": "q18",
+  "s": "s2",
+  "t": "recall",
+  "slide": 10,
+  "ar": "الخطوة الأولى بتطلب تحدد إيه بالتحديد؟",
+  "en": "What exactly does the first step ask you to identify?",
+  "o": [
+   "الـ input ومداه، والـ output، والعلاقة بينهم|The input and its range, the output, and the relationship between them.",
+   "اسم البرنامج وامتداد الملف|The program name and file extension.",
+   "نوع الكمبيوتر ولغة البرمجة|The computer model and the programming language.",
+   "عدد الأسطر في الكود|The number of lines in the code."
+  ],
+  "a": 0,
+  "why": "الشريحة 10: input و range، و output، والعلاقة (how to compute the output) اللي هي خطوة الفهم.|Slide 10: the input and its range, the output, and the relationship (how to compute the output) — comprehension."
+ },
+ {
+  "id": "q19",
+  "s": "s2",
+  "t": "recall",
+  "slide": 10,
+  "ar": "الخطوة اللي بتطلع منها الـ Algorithm هي أنهي واحدة؟",
+  "en": "Which step produces the Algorithm?",
+  "o": [
+   "التانية: اكتب أفكارك كسلسلة خطوات|Step 2: write your thoughts as a sequence of steps.",
+   "التالتة: حوّل لغة البرمجة|Step 3: convert to code.",
+   "الرابعة: اختبر|Step 4: test.",
+   "الأولى: اقرأ المشكلة|Step 1: read the problem."
+  ],
+  "a": 0,
+  "why": "الشريحة بتحط [Algorithm] جنب الخطوة 2.|The slide puts [Algorithm] next to step 2."
+ },
+ {
+  "id": "q20",
+  "s": "s2",
+  "t": "recall",
+  "slide": 10,
+  "ar": "الخطوة اللي بتطلع منها الـ Program هي:",
+  "en": "The step that produces the Program is:",
+  "o": [
+   "التالتة: حوّل الخطوات لكود|Step 3: convert the steps to code.",
+   "التانية: اكتب الخطوات|Step 2: write the steps.",
+   "الرابعة: اختبر|Step 4: test.",
+   "الأولى: اقرأ المشكلة|Step 1: read the problem."
+  ],
+  "a": 0,
+  "why": "الشريحة بتحط [Program] جنب الخطوة 3.|The slide puts [Program] next to step 3."
+ },
+ {
+  "id": "q21",
+  "s": "s2",
+  "t": "recall",
+  "slide": 10,
+  "ar": "الـ Testing في الخطوة الرابعة معناه إيه بالظبط؟",
+  "en": "What does Testing in step 4 actually mean?",
+  "o": [
+   "تقارن ناتج برنامجك بناتج بشر|Compare your program's result against a human result.",
+   "تتأكد إن الكود بيشتغل من غير أخطاء بس|Only check that the code runs without errors.",
+   "تقرأ الكود تاني|Read the code again.",
+   "تخلي حد تاني يكتبه|Have someone else write it."
+  ],
+  "a": 0,
+  "why": "الشريحة 10: «compare your program result against a human result» — مش مجرد إنه اشتغل.|Slide 10: \"compare your program result against a human result\" — not merely that it ran."
+ },
+ {
+  "id": "q22",
+  "s": "s2",
+  "t": "combined",
+  "slide": 10,
+  "ar": "طالب قفز من المشكلة للكود على طول. إيه اللي ناقص في شغله؟",
+  "en": "A student jumped straight from the problem to the code. What is missing?",
+  "o": [
+   "خطوة الخوارزمية: الخطوات المكتوبة قبل الكود|The algorithm step: the written steps before the code.",
+   "خطوة الاختبار بس|Only the testing step.",
+   "مفيش حاجة ناقصة|Nothing is missing.",
+   "محتاج لغة برمجة تانية|A different programming language."
+  ],
+  "a": 0,
+  "why": "الخطوة 2 هي اللي بتحوّل الفهم لخطوات، والكود بيتبني عليها.|Step 2 turns understanding into steps, and the code is built on it."
+ },
+ {
+  "id": "q23",
+  "s": "s2",
+  "t": "recall",
+  "slide": 11,
+  "ar": "كلمة Algorithm جاية من مين، وفين، وإمتى؟",
+  "en": "Where does the word algorithm come from, where, and when?",
+  "o": [
+   "محمد بن موسى الخوارزمي، بيت الحكمة في بغداد، القرن التاسع|Muḥammad ibn Musa al-Khwarizmi, the House of Wisdom in Baghdad, 9th century.",
+   "إسحاق نيوتن، لندن، القرن السابع عشر|Isaac Newton, London, 17th century.",
+   "ألان تورينج، مانشستر، القرن العشرين|Alan Turing, Manchester, 20th century.",
+   "الخوارزمي، القاهرة، القرن الحداشر|al-Khwarizmi, Cairo, 11th century."
+  ],
+  "a": 0,
+  "why": "الشريحة 11: الخوارزمي، من أول مديري بيت الحكمة، بغداد، القرن التاسع.|Slide 11: al-Khwarizmi, one of the first Directors of the House of Wisdom, Baghdad, 9th century."
+ },
+ {
+  "id": "q24",
+  "s": "s2",
+  "t": "recall",
+  "slide": 11,
+  "ar": "التعريف غير الرسمي للخوارزمية في الشريحة 11 هو:",
+  "en": "The informal definition of an algorithm on slide 11 is:",
+  "o": [
+   "مجموعة خطوات بتوصف إزاي تتعمل مهمة|A set of steps that describes how a task can be performed.",
+   "برنامج مكتوب بلغة Python|A program written in Python.",
+   "رسم بياني للبيانات|A graph of the data.",
+   "قاعدة بيانات فيها النتائج|A database holding the results."
+  ],
+  "a": 0,
+  "why": "ده نص الشريحة: «a set of steps that describes how a task can be performed».|The slide says: \"a set of steps that describes how a task can be performed.\""
+ },
+ {
+  "id": "q25",
+  "s": "s2",
+  "t": "recall",
+  "slide": 11,
+  "ar": "عبارة «لو مفيش خوارزمية لحل مشكلة، يبقى حلها خارج قدرات الأجهزة» معناها إيه؟",
+  "en": "\"If no algorithm exists for solving a problem, then the solution lies beyond the capabilities of machines\" means what?",
+  "o": [
+   "الآلة مش هتحل مشكلة مفيش لها خطوات محددة|A machine cannot solve a problem that has no defined steps.",
+   "كل مشكلة ليها خوارزمية لازم|Every problem has an algorithm.",
+   "الأجهزة أسرع من البشر دايماً|Machines are always faster than people.",
+   "الخوارزمية لازم تكون بلغة برمجة|An algorithm must be in a programming language."
+  ],
+  "a": 0,
+  "why": "الشريحة بتقول إن الخوارزمية شرط: من غيرها مفيش حل على الآلة. الجملة من كتاب Brookshear اللي الشرائح بتستشهد بيه.|The slide makes the algorithm a precondition: without one there is no machine solution. The line comes from Brookshear, which the slide cites."
+ },
+ {
+  "id": "q26",
+  "s": "s2",
+  "t": "recall",
+  "slide": 12,
+  "ar": "التعريف الرسمي للخوارزمية بيقوم على تلات صفات. إيه هما؟",
+  "en": "The formal definition rests on three properties. What are they?",
+  "o": [
+   "Ordered و Executable و Terminating|Ordered, Executable, Terminating.",
+   "Fast و Short و Pretty|Fast, Short, Pretty.",
+   "Input و Output و Memory|Input, Output, Memory.",
+   "Readable و Short و Simple|Readable, Short, Simple."
+  ],
+  "a": 0,
+  "why": "الشريحة 12: «an ordered set of executable steps that defines a terminating process».|Slide 12: \"an ordered set of executable steps that defines a terminating process.\""
+ },
+ {
+  "id": "q27",
+  "s": "s2",
+  "t": "recall",
+  "slide": 12,
+  "ar": "يعني إيه «Ordered» في تعريف الخوارزمية؟",
+  "en": "What does \"ordered\" mean in the definition of an algorithm?",
+  "o": [
+   "الخطوات بتتنفذ في تسلسل|The steps are executed in a sequence.",
+   "الخطوات مرتبة أبجدياً|The steps are sorted alphabetically.",
+   "الخطوات مكتوبة بالترتيب التنازلي|The steps are written in descending order.",
+   "الخطوات اختيارية|The steps are optional."
+  ],
+  "a": 0,
+  "why": "الشريحة 12: «Steps are executed in a sequence» — وبتذكر إن الخوارزميات المتوازية ليها أكتر من مسار تنفيذ.|Slide 12: \"Steps are executed in a sequence\" — noting that parallel algorithms may have more than one execution path."
+ },
+ {
+  "id": "q28",
+  "s": "s2",
+  "t": "recall",
+  "slide": 12,
+  "ar": "أنهي مثال من الشريحة 12 بيوضّح خطوة مش Executable؟",
+  "en": "Which example from slide 12 shows a step that is not executable?",
+  "o": [
+   "اعمل ليستة بكل الأعداد الصحيحة الموجبة|Make a list of all the positive integers.",
+   "اقرأ نصف القطر من المستخدم|Get the radius from the user.",
+   "احسب المساحة = Pi * R * R|Calculate Area = Pi * Radius * Radius.",
+   "اطبع المساحة|Print Area."
+  ],
+  "a": 0,
+  "why": "الشريحة 12 بتحط السؤال ده تحت «Executable» — الليستة دي مالهاش نهاية، فمش خطوة تتعمل.|Slide 12 puts this question under \"Executable\" — that list never ends, so it is not a step that can be done."
+ },
+ {
+  "id": "q29",
+  "s": "s2",
+  "t": "recall",
+  "slide": 12,
+  "ar": "الشرائح بتذكر استثناء لإيه في صفة «Terminating»؟",
+  "en": "What exception does the deck give for \"terminating\"?",
+  "o": [
+   "عمليات مفيدة مالهاش نهاية زي متابعة العلامات الحيوية لمريض|Meaningful non-terminating processes such as monitoring a patient's vital signs.",
+   "البرامج اللي بتاخد إدخال من المستخدم|Programs that read user input.",
+   "البرامج اللي فيها while loop|Programs with a while loop.",
+   "البرامج اللي بتطبع كتير|Programs that print a lot."
+  ],
+  "a": 0,
+  "why": "الشريحة 12: «some meaningful non-terminating processes such as monitoring the vital signs of a patient».|Slide 12: \"some meaningful non-terminating processes such as monitoring the vital signs of a patient.\""
+ },
+ {
+  "id": "q30",
+  "s": "s2",
+  "t": "recall",
+  "slide": 12,
+  "ar": "الخوارزميات المتوازية (parallel) إيه اللي بيختلف فيها عن صفة «Ordered»؟",
+  "en": "What is different about parallel algorithms with respect to \"ordered\"?",
+  "o": [
+   "ممكن يكون ليها أكتر من مسار تنفيذ|They may have more than one execution path.",
+   "مالهاش خطوات|They have no steps.",
+   "بتنفّذ خطوة واحدة بس|They execute only one step.",
+   "مبتنتهيش أبداً|They never terminate."
+  ],
+  "a": 0,
+  "why": "الشريحة 12 بين قوسين: «In parallel algorithms, we may have more than one execution path».|Slide 12 in parentheses: \"In parallel algorithms, we may have more than one execution path.\""
+ },
+ {
+  "id": "q31",
+  "s": "s2",
+  "t": "recall",
+  "slide": 12,
+  "ar": "الخوارزميات الـ nondeterministic بالنسبة لصفة «Ordered»:",
+  "en": "Nondeterministic algorithms, with respect to \"ordered\":",
+  "o": [
+   "مش بتلتزم بالقيد ده|Do not conform to that restriction.",
+   "بتلتزم أكتر من غيرها|Conform more strictly than others.",
+   "هي نفس المتوازية بالظبط|Are exactly the same as parallel ones.",
+   "مبتنفعش تبقى خوارزمية|Cannot be algorithms at all."
+  ],
+  "a": 0,
+  "why": "الشريحة 12: «Some algorithms (nondeterministic algorithms) do not conform to this restriction».|Slide 12: \"Some algorithms (nondeterministic algorithms) do not conform to this restriction.\""
+ },
+ {
+  "id": "q32",
+  "s": "s2",
+  "t": "recall",
+  "slide": 13,
+  "ar": "إيه وصف الـ Pseudocode في الشريحة 13؟",
+  "en": "How does slide 13 describe pseudocode?",
+  "o": [
+   "نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، وأقل رسمية من لغة البرمجة|An intuitive notational system where ideas are expressed informally; less formal than the target language.",
+   "تمثيل رسومي بالأسهم والأشكال|A graphical representation with arrows and shapes.",
+   "كود Python جاهز للتشغيل|Ready-to-run Python code.",
+   "لغة برمجة رسمية معتمدة|A formal, standardized programming language."
+  ],
+  "a": 0,
+  "why": "الشريحة 13: intuitive، informal، less formal من اللغة الهدف، وأسهل وأوضح.|Slide 13: intuitive, informal, less formal than the target language, flexible and easy to understand."
+ },
+ {
+  "id": "q33",
+  "s": "s2",
+  "t": "recall",
+  "slide": 13,
+  "ar": "الـ Flowchart في الشريحة 13 هو:",
+  "en": "A flowchart, per slide 13, is:",
+  "o": [
+   "تمثيل رسومي للخوارزمية بيوضّح الانتقالات ومسارات التنفيذ|A graphical representation of an algorithm that shows transitions and execution paths.",
+   "طريقة كتابة أفكار بشكل نصي غير رسمي|A way of writing ideas informally as text.",
+   "نوع من أنواع الذاكرة|A kind of memory.",
+   "اختصار لـ for loop|Short for a for loop."
+  ],
+  "a": 0,
+  "why": "الشريحة 13: graphical representation، وبتدي طريقة بسيطة لتصوّر الانتقالات وتحليل مسارات التنفيذ.|Slide 13: a graphical representation that provides a simple way to visualize transitions and analyze execution paths."
+ },
+ {
+  "id": "q34",
+  "s": "s2",
+  "t": "recall",
+  "slide": 14,
+  "ar": "في pseudocode مساحة الدايرة، أنهي خطوة بتحدد Pi = 3.14؟",
+  "en": "In the circle-area pseudocode, which step sets Pi = 3.14?",
+  "o": [
+   "الخطوة 2|Step 2.",
+   "الخطوة 1|Step 1.",
+   "الخطوة 3|Step 3.",
+   "الخطوة 4|Step 4."
+  ],
+  "a": 0,
+  "why": "الخطوة 2: «Set Pi = 3.14» — ودي قيمة ثابتة، مش إدخال من المستخدم.|Step 2: \"Set Pi = 3.14\" — a constant, not user input."
+ },
+ {
+  "id": "q35",
+  "s": "s2",
+  "t": "recall",
+  "slide": 14,
+  "ar": "في نفس المثال، الخطوة 1 بتعمل إيه؟",
+  "en": "In the same example, what does step 1 do?",
+  "o": [
+   "تاخد نصف القطر من المستخدم|Get the radius from the user.",
+   "تحسب المساحة|Calculate the area.",
+   "تطبع المساحة|Print the area.",
+   "تحدد قيمة Pi|Set the value of Pi."
+  ],
+  "a": 0,
+  "why": "«Step 1: Get Radius from user» — ده الـ input في المسألة.|\"Step 1: Get Radius from user\" — that is the problem's input."
+ },
+ {
+  "id": "q36",
+  "s": "s2",
+  "t": "recall",
+  "slide": 15,
+  "ar": "العلاقة الصحيحة لتحويل Fahrenheit لـ Celsius هي:",
+  "en": "The correct relationship for converting Fahrenheit to Celsius is:",
+  "o": [
+   "C = 5/9 * (F - 32)",
+   "C = (F - 32) * 9/5",
+   "C = 9/5 * F + 32",
+   "C = F * 5/9"
+  ],
+  "a": 0,
+  "why": "الشريحة 15: T(°C) = (T(°F) - 32) × 5/9، والخطوة 2 بتكتبها C = 5/9 * (F-32).|Slide 15: T(°C) = (T(°F) - 32) × 5/9, and step 2 writes it as C = 5/9 * (F-32)."
+ },
+ {
+  "id": "q37",
+  "s": "s2",
+  "t": "trace",
+  "slide": 15,
+  "ar": "لو F = 212، يبقى C = ؟",
+  "en": "If F = 212, then C = ?",
+  "o": [
+   "100",
+   "212",
+   "32",
+   "180"
+  ],
+  "a": 0,
+  "why": "(212 − 32) × 5/9 = 180 × 5/9 = 100.|(212 − 32) × 5/9 = 180 × 5/9 = 100."
+ },
+ {
+  "id": "q38",
+  "s": "s2",
+  "t": "trace",
+  "slide": 15,
+  "ar": "لو F = 32، يبقى C = ؟",
+  "en": "If F = 32, then C = ?",
+  "o": [
+   "0",
+   "32",
+   "5/9",
+   "100"
+  ],
+  "a": 0,
+  "why": "(32 − 32) × 5/9 = 0 — وده نقطة تجميد الماء.|(32 − 32) × 5/9 = 0 — the freezing point of water."
+ },
+ {
+  "id": "q39",
+  "s": "s2",
+  "t": "recall",
+  "slide": 15,
+  "ar": "في مسألة تحويل درجة الحرارة، إيه الـ input وإيه الـ output؟",
+  "en": "In the temperature problem, what is the input and what is the output?",
+  "o": [
+   "الـ input درجة الحرارة بالفهرنهايت، والـ output بالمئوية|Input: the temperature in Fahrenheit. Output: the temperature in Celsius.",
+   "الـ input بالمئوية، والـ output بالفهرنهايت|Input in Celsius, output in Fahrenheit.",
+   "الاتنين إدخال|Both are inputs.",
+   "الاتنين مخرجات|Both are outputs."
+  ],
+  "a": 0,
+  "why": "الخطوة 1 بتاخد F من المستخدم، والخطوة 3 بتطبع C.|Step 1 gets F from the user; step 3 prints C."
+ },
+ {
+  "id": "q40",
+  "s": "s2",
+  "t": "recall",
+  "slide": 16,
+  "ar": "في مثال X² و X³، إزاي بيتحسب XCube؟",
+  "en": "In the X²/X³ example, how is XCube computed?",
+  "o": [
+   "XCube = XSquare * X",
+   "XCube = X * X",
+   "XCube = XSquare * XSquare",
+   "XCube = XSquare / X"
+  ],
+  "a": 0,
+  "why": "الشريحة 16: «Step 3: Set XCube = XSquare * X» — بيستخدم ناتج الخطوة اللي قبلها.|Slide 16: \"Step 3: Set XCube = XSquare * X\" — it uses the result of the previous step."
+ },
+ {
+  "id": "q41",
+  "s": "s2",
+  "t": "error",
+  "slide": 16,
+  "ar": "لو عكسنا الخطوة 2 والخطوة 3 في مثال X² و X³، إيه المشكلة؟",
+  "en": "If we swap step 2 and step 3 in the X²/X³ example, what goes wrong?",
+  "o": [
+   "الخطوة بقت بتستخدم XSquare قبل ما يتحسب|A step uses XSquare before it has been computed.",
+   "مفيش مشكلة خالص|No problem at all.",
+   "البرنامج هيطبع مرتين|The program would print twice.",
+   "X هيبقى نص|X would become a string."
+  ],
+  "a": 0,
+  "why": "XCube = XSquare * X محتاج XSquare موجود. الاعتماديات هي اللي بتحدد الترتيب (شريحة 7).|XCube = XSquare * X needs XSquare to exist. Dependencies determine the order (slide 7)."
+ },
+ {
+  "id": "q42",
+  "s": "s2",
+  "t": "recall",
+  "slide": 8,
+  "ar": "في وصفة الأومليت بـ while، إيه الشرط اللي لازم يفضل صح عشان التكرار يكمل؟",
+  "en": "In the while-loop omelette recipe, which condition must stay true for the loop to keep repeating?",
+  "o": [
+   "«not well mixed» — لسه مش مختلط كويس|\"not well mixed\".",
+   "«hot pan» — الطاسة سخنة|\"hot pan\".",
+   "«2 eggs» — بيضتين|\"2 eggs\".",
+   "«grains of salt» — شوية ملح|\"grains of salt\"."
+  ],
+  "a": 0,
+  "why": "الشريحة 8: «While not well mixed: mix together in the bowl» — والشرط هو اللي بيخلي الـ while تكرر.|Slide 8: \"While not well mixed: mix together in the bowl\" — the condition is what keeps the while iterating."
+ },
+ {
+  "id": "q43",
+  "s": "s2",
+  "t": "recall",
+  "slide": 9,
+  "ar": "لو عايز تعمل ٥ أطباق أومليت، الشرائح بتستخدم أنهي نوع تكرار؟",
+  "en": "To make five omelette plates, which kind of loop does the deck use?",
+  "o": [
+   "for loop بعدد مرات معروف|A for loop, repeating a known number of times.",
+   "while loop بشرط|A while loop with a condition.",
+   "مفيش تكرار|No loop at all.",
+   "دالة جاهزة|A built-in function."
+  ],
+  "a": 0,
+  "why": "الشريحة 9: «Repeat 5 times» — وده الـ for loop اللي بيتكرر عدد معروف من المرات.|Slide 9: \"Repeat 5 times\" — the for loop, which repeats a known number of times."
+ },
+ {
+  "id": "q44",
+  "s": "s2",
+  "t": "recall",
+  "slide": 7,
+  "ar": "حسب الشريحة 7، تغيير ترتيب خطوات الوصفة:",
+  "en": "According to slide 7, changing the order of a recipe's steps:",
+  "o": [
+   "ممكن يخرّبها — مش لازم دايماً|May ruin it — not always.",
+   "بايظها دايماً|Always ruins it.",
+   "مابيأثرش خالص|Never matters.",
+   "بيخليها أسرع|Makes it faster."
+  ],
+  "a": 0,
+  "why": "الشريحة بتكتب «changing order MAY ruin it» وبتسأل عن أمثلة من غير ما تجزم.|The slide writes \"changing order MAY ruin it\" and asks about examples without asserting an outcome."
+ },
+ {
+  "id": "q45",
+  "s": "s2",
+  "t": "recall",
+  "slide": 7,
+  "ar": "إيه اللي بيحدد الترتيب الصح للخطوات؟",
+  "en": "What determines the correct order of the steps?",
+  "o": [
+   "الاعتماديات: كل خطوة بتبني على اللي قبلها|Dependencies: each step builds on the previous ones.",
+   "طول الخطوة|The length of each step.",
+   "ترتيب الحروف|Alphabetical order.",
+   "عدد الخطوات|The number of steps."
+  ],
+  "a": 0,
+  "why": "الشريحة 7: «Dependencies (building on previous steps) is the key to determine the order».|Slide 7: \"Dependencies (building on previous steps) is the key to determine the order.\""
+ },
+ {
+  "id": "q46",
+  "s": "s2",
+  "t": "combined",
+  "slide": 7,
+  "ar": "ليه الشريحة بتشبّه الوصفة بالخوارزمية؟",
+  "en": "Why does the deck compare a recipe to an algorithm?",
+  "o": [
+   "لأن الاتنين سلسلة خطوات ليها ترتيب|Because both are a sequence of steps that has an order.",
+   "لأن الاتنين بيتكتبوا بـ Python|Because both are written in Python.",
+   "لأن الاتنين بيتنفذوا على الكمبيوتر|Because both run on a computer.",
+   "لأن الاتنين مالهمش نهاية|Because neither terminates."
+  ],
+  "a": 0,
+  "why": "الشريحة 7 بتقول المشترك: sequence of steps، وليه ترتيب، والترتيب بيتحدد بالاعتماديات.|Slide 7 states the common ground: a sequence of steps, with an order, and dependencies determine that order."
+ },
+ {
+  "id": "q47",
+  "s": "s3",
+  "t": "recall",
+  "slide": 17,
+  "ar": "ليه الشرائح بتقول إن السوفتوير بيتبع نفس مفاهيم تقييم التعابير الرياضية؟",
+  "en": "Why does the deck say software follows the same concepts as evaluating mathematical expressions?",
+  "o": [
+   "لأن السوفتوير اتطوّر الأول عشان يحل مسائل رياضية|Because software evolved first to serve solving mathematical problems.",
+   "لأن الرياضيات أسهل من البرمجة|Because mathematics is easier than programming.",
+   "لأن الكمبيوتر بيفهم الرياضيات بس|Because computers understand only mathematics.",
+   "لأن كل البرامج بتتكتب بمعادلات|Because all programs are written as equations."
+  ],
+  "a": 0,
+  "why": "الشريحة 17: «Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions».|Slide 17: \"Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions.\""
+ },
+ {
+  "id": "q48",
+  "s": "s3",
+  "t": "recall",
+  "slide": 17,
+  "ar": "يعني إيه Substitution؟",
+  "en": "What is substitution?",
+  "o": [
+   "إنك تحط قيمة الاسم مكانه وتكمّل خطوة خطوة|Replacing a name with its value and continuing step by step.",
+   "إنك تغيّر اسم المتغير|Renaming a variable.",
+   "إنك تحذف سطر من الكود|Deleting a line of code.",
+   "إنك تطبع القيمة|Printing the value."
+  ],
+  "a": 0,
+  "why": "الشريحة 17: «Substitution in mathematical expressions works the same way in code» — الاسم بيتشال وقيمته بتتحط مكانه.|Slide 17: \"Substitution in mathematical expressions works the same way in code\" — the name is replaced by its value."
+ },
+ {
+  "id": "q49",
+  "s": "s3",
+  "t": "recall",
+  "slide": 19,
+  "ar": "في <span class=\"term\">math.exp(math.sqrt(x))</span>، إيه أول حاجة بتتحسب؟",
+  "en": "In math.exp(math.sqrt(x)), what is computed first?",
+  "o": [
+   "math.sqrt(x)",
+   "math.exp",
+   "الاتنين مع بعض|Both at the same time",
+   "اللي على الشمال|The leftmost one"
+  ],
+  "a": 0,
+  "why": "الشريحة 19 بتمشي من جوّه لبرّه: أول حاجة math.sqrt(4) بترجع 2، وبعدها math.exp(2).|Slide 19 works inside-out: first math.sqrt(4) returns 2, then math.exp(2)."
+ },
+ {
+  "id": "q50",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "<span class=\"term\">math.sqrt(4)</span> بترجع إيه؟",
+  "en": "What does math.sqrt(4) return?",
+  "o": [
+   "2",
+   "4",
+   "16",
+   "2.0 فقط كنص|2.0 as a string"
+  ],
+  "a": 0,
+  "why": "الشريحة 19: «Function math.sqrt(4) ... returns back 2».|Slide 19: \"Function math.sqrt(4) ... returns back 2.\""
+ },
+ {
+  "id": "q51",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "<span class=\"term\">math.exp(2)</span> بترجع إيه (زي ما الشريحة بتحسبها)؟",
+  "en": "What does math.exp(2) return, as the slide computes it?",
+  "o": [
+   "7.38",
+   "2.7182",
+   "2",
+   "4"
+  ],
+  "a": 0,
+  "why": "الشريحة 19: «Function math.exp(2) ... returns back 7.38 which gets assigned to y». و2.7182 هي قيمة e نفسها، مش الناتج.|Slide 19: \"Function math.exp(2) ... returns back 7.38 which gets assigned to y.\" 2.7182 is the value of e itself, not the result."
+ },
+ {
+  "id": "q52",
+  "s": "s3",
+  "t": "trace",
+  "slide": 18,
+  "ar": "x = 4 و y = e^√x — الناتج النهائي لـ y؟",
+  "en": "With x = 4 and y = e^√x, the final value of y is?",
+  "o": [
+   "7.38",
+   "2.7182",
+   "4",
+   "2"
+  ],
+  "a": 0,
+  "why": "√4 = 2، و e² = 7.38. الشريحة بتمشي: e^√4 ← e^2 ← 2.7182² ← 7.38.|√4 = 2, and e² = 7.38. The slide goes: e^√4 → e^2 → 2.7182² → 7.38."
+ },
+ {
+  "id": "q53",
+  "s": "s3",
+  "t": "recall",
+  "slide": 19,
+  "ar": "<span class=\"term\">import math</span> بتعمل إيه؟",
+  "en": "What does import math do?",
+  "o": [
+   "بتستورد المكتبة اللي فيها الدوال الرياضية|It imports the library that contains the mathematical functions.",
+   "بتحسب الجذر التربيعي|It computes a square root.",
+   "بتطبع قيمة pi|It prints the value of pi.",
+   "بتعرّف متغير اسمه math|It defines a variable named math."
+  ],
+  "a": 0,
+  "why": "الشريحة 19: «import the library called math which contains mathematical functions».|Slide 19: \"import the library called math which contains mathematical functions.\""
+ },
+ {
+  "id": "q54",
+  "s": "s3",
+  "t": "error",
+  "slide": 19,
+  "ar": "لو ناديت <span class=\"term\">math.sqrt(4)</span> من غير <span class=\"term\">import math</span>، إيه اللي يحصل؟",
+  "en": "If you call math.sqrt(4) without import math, what happens?",
+  "o": [
+   "البرنامج بيفشل لأن math مش معرّفة|The program fails because math is not defined.",
+   "بيطبع 2 عادي|It prints 2 anyway.",
+   "بيطبع 0|It prints 0.",
+   "بيشتغل بس ببطء|It runs, only slower."
+  ],
+  "a": 0,
+  "why": "الشريحة 19: «Refer to the library before calling any function from inside it» — من غير الاستيراد الاسم math مش موجود.|Slide 19: \"Refer to the library before calling any function from inside it\" — without the import the name math does not exist."
+ },
+ {
+  "id": "q55",
+  "s": "s3",
+  "t": "recall",
+  "slide": 19,
+  "ar": "<span class=\"term\">math.exp(x)</span> معناها إيه رياضيًا؟",
+  "en": "What does math.exp(x) mean mathematically?",
+  "o": [
+   "e مرفوعة لأس x|e raised to the power x.",
+   "x مرفوعة لأس 2|x squared.",
+   "الجذر التربيعي لـ x|The square root of x.",
+   "الأس الطبيعي لـ 10|The natural log of 10."
+  ],
+  "a": 0,
+  "why": "الشريحة 19 بتعوّض math.exp(2) بـ e² وتساويها 7.38.|Slide 19 substitutes math.exp(2) with e² and evaluates it as 7.38."
+ },
+ {
+  "id": "q56",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "لو x = 9، قيمة <span class=\"term\">math.exp(math.sqrt(x))</span> تكون حوالي كام؟",
+  "en": "If x = 9, math.exp(math.sqrt(x)) is approximately?",
+  "o": [
+   "20.09",
+   "3",
+   "90.02",
+   "7.39"
+  ],
+  "a": 0,
+  "why": "√9 = 3، و e³ ≈ 20.09. (لو حسبتها بالعكس: √(e⁹) ≈ 90.02 — وده اللي يوضّح إن الترتيب مهم.)|√9 = 3, and e³ ≈ 20.09. (Reversed: √(e⁹) ≈ 90.02 — which shows the order matters.)"
+ },
+ {
+  "id": "q57",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "لو x = 16، قيمة <span class=\"term\">math.exp(math.sqrt(x))</span> تكون حوالي كام؟",
+  "en": "If x = 16, math.exp(math.sqrt(x)) is approximately?",
+  "o": [
+   "54.60",
+   "4",
+   "2",
+   "16"
+  ],
+  "a": 0,
+  "why": "√16 = 4، و e⁴ ≈ 54.60.|√16 = 4, and e⁴ ≈ 54.60."
+ },
+ {
+  "id": "q58",
+  "s": "s3",
+  "t": "combined",
+  "slide": 19,
+  "ar": "<span class=\"term\">math.exp(math.sqrt(9))</span> و <span class=\"term\">math.sqrt(math.exp(9))</span> — إيه الصح؟",
+  "en": "math.exp(math.sqrt(9)) versus math.sqrt(math.exp(9)) — which is true?",
+  "o": [
+   "النتايج مختلفة لأن ترتيب التقييم مختلف|The results differ because the evaluation order differs.",
+   "النتايج متساوية دايماً|They are always equal.",
+   "الاتنين بيدّوا خطأ|Both raise an error.",
+   "التانية أسرع بس بنفس الناتج|The second is faster with the same result."
+  ],
+  "a": 0,
+  "why": "الأولى = e³ ≈ 20.09، والتانية = √(e⁹) ≈ 90.02. التعويض بيمشي من جوّه لبرّه، فالترتيب بيغيّر الناتج.|The first is e³ ≈ 20.09; the second is √(e⁹) ≈ 90.02. Substitution runs inside-out, so order changes the result."
+ },
+ {
+  "id": "q59",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "تمرين الشريحة: x = 4 و y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). قيمة y؟",
+  "en": "The slide's exercise: x = 4 and y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). What is y?",
+  "o": [
+   "-1.0",
+   "1.0",
+   "0.0",
+   "3.14"
+  ],
+  "a": 0,
+  "why": "x/2-2 = 0، exp(0) = 1، 1*π = π، cos(π) = -1، sin(π/2) = 1، فـ y = -1/1 = -1.0.|x/2-2 = 0, exp(0) = 1, 1*π = π, cos(π) = -1, sin(π/2) = 1, so y = -1/1 = -1.0."
+ },
+ {
+  "id": "q60",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "في نفس التمرين، قيمة <span class=\"term\">math.exp(x/2-2)</span> لما x = 4؟",
+  "en": "In the same exercise, what is math.exp(x/2-2) when x = 4?",
+  "o": [
+   "1",
+   "0",
+   "7.38",
+   "2"
+  ],
+  "a": 0,
+  "why": "4/2-2 = 0، و e⁰ = 1.|4/2-2 = 0, and e⁰ = 1."
+ },
+ {
+  "id": "q61",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "قيمة <span class=\"term\">math.cos(math.pi)</span>؟",
+  "en": "What is math.cos(math.pi)?",
+  "o": [
+   "-1",
+   "1",
+   "0",
+   "3.14"
+  ],
+  "a": 0,
+  "why": "جيب تمام π = -1، وده اللي بيخلي ناتج التمرين سالب.|The cosine of π is -1, which is why the exercise comes out negative."
+ },
+ {
+  "id": "q62",
+  "s": "s3",
+  "t": "trace",
+  "slide": 19,
+  "ar": "قيمة <span class=\"term\">math.sin(math.pi/2)</span>؟",
+  "en": "What is math.sin(math.pi/2)?",
+  "o": [
+   "1",
+   "0",
+   "-1",
+   "1.57"
+  ],
+  "a": 0,
+  "why": "جيب π/2 = 1، فالقسمة على 1 مابتغيّرش الناتج.|The sine of π/2 is 1, so dividing by it does not change the result."
+ },
+ {
+  "id": "q63",
+  "s": "s3",
+  "t": "recall",
+  "slide": 19,
+  "ar": "في تتبّع الشريحة 19، الخطوة الأولى إيه؟",
+  "en": "In the slide 19 trace, what is step 1?",
+  "o": [
+   "القيمة 4 بتتخصص للمتغير x|4 is assigned to x.",
+   "math.sqrt بتتحسب|math.sqrt is evaluated.",
+   "y بتتطبع|y is printed.",
+   "math بتتستورد|math is imported."
+  ],
+  "a": 0,
+  "why": "الشريحة: «1. First 4 is assigned to x». التعويض بيبدأ بعد التخصيص.|The slide: \"1. First 4 is assigned to x.\" Substitution starts after assignment."
+ },
+ {
+  "id": "q64",
+  "s": "s3",
+  "t": "recall",
+  "slide": 18,
+  "ar": "في سطور الشريحة 18: y = e^√4، بعدها y = e^2، بعدها y = 2.7182، بعدها y = 7.38. السطر «y = 2.7182» بيعمل إيه؟",
+  "en": "On slide 18: y = e^√4, then y = e^2, then y = 2.7182, then y = 7.38. What does the line \"y = 2.7182\" do?",
+  "o": [
+   "بيعوّض عن e بقيمتها قبل الحساب|It replaces e with its value before computing.",
+   "ده الناتج النهائي|It is the final answer.",
+   "بيعرّف متغير جديد اسمه y|It defines a new variable named y.",
+   "ده خطأ في الشريحة|It is an error in the slide."
+  ],
+  "a": 0,
+  "why": "الشريحة بتستبدل e بـ 2.7182 وبعدها بتحسب 2.7182² = 7.38. الناتج النهائي هو 7.38.|The slide replaces e with 2.7182 and then computes 2.7182² = 7.38. The final answer is 7.38."
+ },
+ {
+  "id": "q65",
+  "s": "s4",
+  "t": "recall",
+  "slide": 20,
+  "ar": "الذاكرة بتتقسم لإيه؟",
+  "en": "Memory is divided into what?",
+  "o": [
+   "bytes",
+   "variables",
+   "files",
+   "functions"
+  ],
+  "a": 0,
+  "why": "الشريحة 20: «Memory is divided into bytes».|Slide 20: \"Memory is divided into bytes.\""
+ },
+ {
+  "id": "q66",
+  "s": "s4",
+  "t": "recall",
+  "slide": 20,
+  "ar": "عنوان كل بايت بيتكتب بأي نظام؟",
+  "en": "Each byte's address is represented in which system?",
+  "o": [
+   "الأرقام الثنائية (binary)|Binary numbers.",
+   "الأرقام العشرية|Decimal numbers.",
+   "الحروف اللاتينية|Latin letters.",
+   "النظام الست عشري فقط|Hexadecimal only."
+  ],
+  "a": 0,
+  "why": "الشريحة 20: «Each byte has its own address represented by binary numbers».|Slide 20: \"Each byte has its own address represented by binary numbers.\""
+ },
+ {
+  "id": "q67",
+  "s": "s4",
+  "t": "recall",
+  "slide": 20,
+  "ar": "كام بايت بيكوّنوا memory location لتخزين عدد صحيح أو عشري؟",
+  "en": "How many bytes form a memory location for an integer or a floating number?",
+  "o": [
+   "4 أو 8|4 or 8.",
+   "1 أو 2|1 or 2.",
+   "16 بس|16 only.",
+   "2 أو 4|2 or 4."
+  ],
+  "a": 0,
+  "why": "الشريحة 20: «4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers».|Slide 20: \"4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers.\""
+ },
+ {
+  "id": "q68",
+  "s": "s4",
+  "t": "recall",
+  "slide": 21,
+  "ar": "إيه تعريف الـ Variable؟",
+  "en": "What is a variable?",
+  "o": [
+   "مساحة ليها اسم لتخزين قيمة|A named space for storing a value.",
+   "نوع من أنواع الذاكرة الخارجية|A kind of secondary memory.",
+   "دالة جاهزة في Python|A built-in Python function.",
+   "عنوان بيتكتب بالثنائي|An address written in binary."
+  ],
+  "a": 0,
+  "why": "الشريحة 21: «Variable: a named space for storing a value».|Slide 21: \"Variable: a named space for storing a value.\""
+ },
+ {
+  "id": "q69",
+  "s": "s4",
+  "t": "recall",
+  "slide": 21,
+  "ar": "اسم المتغير لازم يبدأ بـ:",
+  "en": "A variable name must start with:",
+  "o": [
+   "حرف أو _|A letter or _",
+   "رقم|A digit",
+   "علامة ناقص|A minus sign",
+   "أي رمز|Any symbol"
+  ],
+  "a": 0,
+  "why": "الشريحة 21: «Must start with a letter or _».|Slide 21: \"Must start with a letter or _.\""
+ },
+ {
+  "id": "q70",
+  "s": "s4",
+  "t": "recall",
+  "slide": 21,
+  "ar": "أنهي اسم من دول غير صالح؟",
+  "en": "Which of these names is not valid?",
+  "o": [
+   "3xyz",
+   "ab2cd",
+   "a12345",
+   "AbCdE1234"
+  ],
+  "a": 0,
+  "why": "3xyz بيبدأ برقم. التلاتة التانيين كلهم بيبدأوا بحرف وفي منهم أرقام في النص، وده مسموح.|3xyz starts with a digit. The other three start with a letter and contain digits later, which is allowed."
+ },
+ {
+  "id": "q71",
+  "s": "s4",
+  "t": "recall",
+  "slide": 21,
+  "ar": "في Python، المتغيرين area و Area:",
+  "en": "In Python, the variables area and Area are:",
+  "o": [
+   "مختلفين، لأن اللغة case sensitive|Different, because the language is case sensitive.",
+   "نفس المتغير|The same variable.",
+   "غلط استخدام واحد منهم|Both invalid.",
+   "بيتعاملوا كأرقام|Treated as numbers."
+  ],
+  "a": 0,
+  "why": "الشريحة 21: «Python (as well as most others) is case sensitive (area and Area are different)».|Slide 21: \"Python (as well as most others) is case sensitive (area and Area are different).\""
+ },
+ {
+  "id": "q72",
+  "s": "s4",
+  "t": "recall",
+  "slide": 21,
+  "ar": "ليه x-y مش اسم متغير صالح؟",
+  "en": "Why is x-y not a valid variable name?",
+  "o": [
+   "الشرطة مش من الحروف ولا الأرقام ولا _|The hyphen is not a letter, a digit, or _",
+   "بيبدأ بحرف|It starts with a letter",
+   "طويل جداً|It is too long",
+   "فيه حرف كبير|It has an uppercase letter"
+  ],
+  "a": 0,
+  "why": "الشريحة 21 بتسمح بحروف وأرقام و _ بس. x-y شكله طرح، مش اسم واحد.|Slide 21 allows letters, digits and _ only. x-y reads as a subtraction, not a single name."
+ },
+ {
+  "id": "q73",
+  "s": "s4",
+  "t": "recall",
+  "slide": 21,
+  "ar": "الشريحة 21 بتقول استخدم أسماء معبّرة وابعد عن إيه؟",
+  "en": "Slide 21 says use meaningful names and avoid what?",
+  "o": [
+   "الـ reserved words|Reserved words.",
+   "الحروف الكبيرة|Uppercase letters.",
+   "الأرقام|Digits.",
+   "الـ _|The _ character."
+  ],
+  "a": 0,
+  "why": "«Use meaningful variable names (avoid reserved words)» — الكلمات المحجوزة للغة نفسها.|\"Use meaningful variable names (avoid reserved words)\" — words the language reserves for itself."
+ },
+ {
+  "id": "q74",
+  "s": "s4",
+  "t": "trace",
+  "slide": 22,
+  "ar": "x = 4 و y = x * 2. قيمة y بالتعويض؟",
+  "en": "x = 4 and y = x * 2. By substitution, y is?",
+  "o": [
+   "8",
+   "42",
+   "x2",
+   "4"
+  ],
+  "a": 0,
+  "why": "بتعوّض عن x بقيمتها: y = 4 * 2 = 8.|Substitute x with its value: y = 4 * 2 = 8."
+ },
+ {
+  "id": "q75",
+  "s": "s4",
+  "t": "trace",
+  "slide": 22,
+  "ar": "x = 4. ناتج <span class=\"term\">type(x)</span>؟",
+  "en": "x = 4. What does type(x) return?",
+  "o": [
+   "int",
+   "float",
+   "str",
+   "bool"
+  ],
+  "a": 0,
+  "why": "4 عدد صحيح من غير علامة عشرية، فنوعه int.|4 is a whole number with no decimal point, so its type is int."
+ },
+ {
+  "id": "q76",
+  "s": "s4",
+  "t": "trace",
+  "slide": 23,
+  "ar": "x = 4.0. ناتج <span class=\"term\">type(x)</span>؟",
+  "en": "x = 4.0. What does type(x) return?",
+  "o": [
+   "float",
+   "int",
+   "str",
+   "double"
+  ],
+  "a": 0,
+  "why": "النقطة العشرية بتخلي القيمة float حتى لو الكسر صفر.|The decimal point makes the value a float even when the fraction is zero."
+ },
+ {
+  "id": "q77",
+  "s": "s4",
+  "t": "trace",
+  "slide": 23,
+  "ar": "x = 4.0 و y = x * 2. قيمة y ونوعها؟",
+  "en": "x = 4.0 and y = x * 2. What is y and its type?",
+  "o": [
+   "8.0 ونوعه float|8.0, and its type is float.",
+   "8 ونوعه int|8, and its type is int.",
+   "8.0 ونوعه int|8.0, and its type is int.",
+   "42 ونوعه str|42, and its type is str."
+  ],
+  "a": 0,
+  "why": "الشريحة 23: x = 4.0 و y = x * 2 بتطلع 8.0 — الـ float بيفضل float.|Slide 23: x = 4.0 and y = x * 2 gives 8.0 — the float stays a float."
+ },
+ {
+  "id": "q78",
+  "s": "s4",
+  "t": "trace",
+  "slide": 22,
+  "ar": "x = 4. ناتج <span class=\"term\">type(x * 2)</span>؟",
+  "en": "x = 4. What does type(x * 2) return?",
+  "o": [
+   "int",
+   "float",
+   "str",
+   "None"
+  ],
+  "a": 0,
+  "why": "بتعوّض الأول: x*2 = 8، ونوع 8 هو int.|Substitute first: x*2 = 8, and the type of 8 is int."
+ },
+ {
+  "id": "q79",
+  "s": "s4",
+  "t": "trace",
+  "slide": 24,
+  "ar": "x = 'A'. ناتج <span class=\"term\">x * 2</span>؟",
+  "en": "x = 'A'. What is x * 2?",
+  "o": [
+   "'AA'",
+   "'A2'",
+   "2",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "ضرب النص في عدد بيكرره. الشريحة 24 بتعرض x*2 كنص مكرر.|Multiplying a string by a number repeats it. Slide 24 shows x*2 as the repeated string."
+ },
+ {
+  "id": "q80",
+  "s": "s4",
+  "t": "trace",
+  "slide": 24,
+  "ar": "x = '4'. ناتج <span class=\"term\">x * 2</span>؟",
+  "en": "x = '4'. What is x * 2?",
+  "o": [
+   "'44'",
+   "8",
+   "'8'",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "'4' نص، مش رقم — فالتكرار بيدّي '44' مش 8.|'4' is a string, not a number — repetition gives '44', not 8."
+ },
+ {
+  "id": "q81",
+  "s": "s4",
+  "t": "trace",
+  "slide": 24,
+  "ar": "x = 'A'. ناتج <span class=\"term\">x + '3'</span>؟",
+  "en": "x = 'A'. What is x + '3'?",
+  "o": [
+   "'A3'",
+   "'A 3'",
+   "خطأ لأن الأنواع مختلفة|An error, because the types differ",
+   "3"
+  ],
+  "a": 0,
+  "why": "نص + نص = دمج (concatenation) من غير مسافة: 'A3'.|String + string is concatenation with no space: 'A3'."
+ },
+ {
+  "id": "q82",
+  "s": "s4",
+  "t": "error",
+  "slide": 24,
+  "ar": "x = 'A'. إيه اللي بيحصل في <span class=\"term\">x + 3</span>؟",
+  "en": "x = 'A'. What happens with x + 3?",
+  "o": [
+   "خطأ، لأنك بتجمع نص برقم|An error, because you are adding a string and a number.",
+   "بيطبع A3|It prints A3.",
+   "بيطبع A|It prints A.",
+   "بيطبع 3|It prints 3."
+  ],
+  "a": 0,
+  "why": "الشريحة 24 بتحط x + 3 كسؤال: جمع نص ورقم من غير تحويل مش بيشتغل — لازم str(3) الأول.|Slide 24 poses x + 3 as a question: adding a string and a number without conversion does not work — you need str(3) first."
+ },
+ {
+  "id": "q83",
+  "s": "s4",
+  "t": "trace",
+  "slide": 25,
+  "ar": "ناتج <span class=\"term\">int('4')</span>؟",
+  "en": "What is int('4')?",
+  "o": [
+   "4",
+   "'4'",
+   "4.0",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "الشريحة 25: int('4') بتحوّل النص لعدد صحيح 4.|Slide 25: int('4') converts the string to the integer 4."
+ },
+ {
+  "id": "q84",
+  "s": "s4",
+  "t": "trace",
+  "slide": 25,
+  "ar": "ناتج <span class=\"term\">int(4.5)</span>؟",
+  "en": "What is int(4.5)?",
+  "o": [
+   "4",
+   "5",
+   "4.5",
+   "'4.5'"
+  ],
+  "a": 0,
+  "why": "الشريحة 25: int(4.5) = 4 — بيقطع الكسر، مش بيقرّب.|Slide 25: int(4.5) = 4 — it truncates, it does not round."
+ },
+ {
+  "id": "q85",
+  "s": "s4",
+  "t": "trace",
+  "slide": 25,
+  "ar": "ناتج <span class=\"term\">float('4.2')</span>؟",
+  "en": "What is float('4.2')?",
+  "o": [
+   "4.2",
+   "'4.2'",
+   "4",
+   "42"
+  ],
+  "a": 0,
+  "why": "الشريحة 25: float('4.2') = 4.2 كعدد عشري.|Slide 25: float('4.2') = 4.2 as a floating number."
+ },
+ {
+  "id": "q86",
+  "s": "s4",
+  "t": "trace",
+  "slide": 25,
+  "ar": "ناتج <span class=\"term\">float('4')</span>؟",
+  "en": "What is float('4')?",
+  "o": [
+   "4.0",
+   "4",
+   "'4'",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "الشريحة 25: float('4') = 4.0 — بيحوّل لعدد عشري، فبيضيف النقطة.|Slide 25: float('4') = 4.0 — it converts to a floating number, so the decimal point appears."
+ },
+ {
+  "id": "q87",
+  "s": "s4",
+  "t": "trace",
+  "slide": 25,
+  "ar": "ناتج <span class=\"term\">str(4.2)</span>؟",
+  "en": "What is str(4.2)?",
+  "o": [
+   "'4.2'",
+   "4.2",
+   "4",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "الشريحة 25: str(4.2) بتحوّل الرقم لنص '4.2'.|Slide 25: str(4.2) turns the number into the string '4.2'."
+ },
+ {
+  "id": "q88",
+  "s": "s4",
+  "t": "trace",
+  "slide": 25,
+  "ar": "ناتج <span class=\"term\">'Area=' + str(4.2)</span>؟",
+  "en": "What is 'Area=' + str(4.2)?",
+  "o": [
+   "'Area=4.2'",
+   "'Area= 4.2'",
+   "خطأ|An error",
+   "'Area=4'"
+  ],
+  "a": 0,
+  "why": "الشريحة 25: الناتج 'Area=4.2' — والـ str هي اللي خلت الجمع ممكن.|Slide 25: the result is 'Area=4.2' — str is what made the addition possible."
+ },
+ {
+  "id": "q89",
+  "s": "s4",
+  "t": "recall",
+  "slide": 24,
+  "ar": "أنهي قيمة من دول نص (string)؟",
+  "en": "Which of these values is a string?",
+  "o": [
+   "'4'",
+   "4",
+   "4.0",
+   "int(4)"
+  ],
+  "a": 0,
+  "why": "العلامات حوالين الرقم بتخليه نص. 4 لوحدها int و4.0 float.|The quotes around the digit make it a string. Plain 4 is an int and 4.0 is a float."
+ },
+ {
+  "id": "q90",
+  "s": "s4",
+  "t": "combined",
+  "slide": 20,
+  "ar": "في رسم الذاكرة (شريحة 20)، إيه علاقة الاسم زي x بالـ memory location؟",
+  "en": "In the memory diagram (slide 20), what is the relation between a name like x and the memory location?",
+  "o": [
+   "الاسم بيدل على المكان اللي فيه القيمة|The name refers to the location that holds the value.",
+   "الاسم هو القيمة نفسها|The name is the value itself.",
+   "الاسم هو عنوان البايت بالثنائي|The name is the byte address in binary.",
+   "الاسم بيتخزن في الـ ALU|The name is stored in the ALU."
+  ],
+  "a": 0,
+  "why": "الشريحة 20: «Software programs use letters and numbers to name the memory location» — الاسم عنوان مقروء، والقيمة جوه المكان.|Slide 20: \"Software programs use letters and numbers to name the memory location\" — the name is a readable address; the value sits inside the location."
+ },
+ {
+  "id": "q91",
+  "s": "s5",
+  "t": "recall",
+  "slide": 26,
+  "ar": "لو المستخدم كتب 5 في <span class=\"term\">input()</span>، إيه نوع القيمة اللي بترجع؟",
+  "en": "If the user types 5 into input(), what type does it return?",
+  "o": [
+   "نص (string)|A string.",
+   "عدد صحيح (int)|An integer.",
+   "عدد عشري (float)|A float.",
+   "حسب اللي كتبه|Whatever they typed."
+  ],
+  "a": 0,
+  "why": "الشريحة 26: «Note: the default input is string data type».|Slide 26: \"Note: the default input is string data type.\""
+ },
+ {
+  "id": "q92",
+  "s": "s5",
+  "t": "recall",
+  "slide": 26,
+  "ar": "إيه دور <span class=\"term\">'Enter height: '</span> جوه <span class=\"term\">input()</span>؟",
+  "en": "What is the role of 'Enter height: ' inside input()?",
+  "o": [
+   "الرسالة اللي بتظهر للمستخدم|The message shown to the user.",
+   "اسم مكان الذاكرة|The name of the memory location.",
+   "الكلمة اللي بتوقف البرنامج|The keyword that pauses the program.",
+   "القيمة الافتراضية للإدخال|The default value of the input."
+  ],
+  "a": 0,
+  "why": "الشريحة 26 بتسميها «Message to the user».|Slide 26 labels it \"Message to the user\"."
+ },
+ {
+  "id": "q93",
+  "s": "s5",
+  "t": "recall",
+  "slide": 26,
+  "ar": "كلمة <span class=\"term\">input</span> بتعمل إيه في تنفيذ البرنامج؟",
+  "en": "What does the keyword input do to program execution?",
+  "o": [
+   "بتوقف التنفيذ لحد ما تاخد إدخال من الكيبورد|It holds execution to get input from the keyboard.",
+   "بتطبع الناتج على الشاشة|It prints output to the screen.",
+   "بتحوّل النص لرقم|It converts the text to a number.",
+   "بتستورد مكتبة|It imports a library."
+  ],
+  "a": 0,
+  "why": "الشريحة 26: «Keyword to hold the program execution to get input from the keyboard».|Slide 26: \"Keyword to hold the program execution to get input from the keyboard.\""
+ },
+ {
+  "id": "q94",
+  "s": "s5",
+  "t": "recall",
+  "slide": 27,
+  "ar": "<span class=\"term\">int(input('Enter height: '))</span> بتعمل إيه زيادة عن <span class=\"term\">input()</span>؟",
+  "en": "What does int(input('Enter height: ')) do that input() alone does not?",
+  "o": [
+   "بتحوّل النص اللي رجع لعدد صحيح|It converts the returned string to an integer.",
+   "بتطبع الرسالة مرتين|It prints the message twice.",
+   "بتخزن النص في int|It stores the string inside int.",
+   "بتمنع المستخدم يكتب نص|It stops the user typing text."
+  ],
+  "a": 0,
+  "why": "الشريحة 27: int('5') = 5 — الـ int بتحوّل النص اللي رجع من الـ input.|Slide 27: int('5') = 5 — int converts the string that input returned."
+ },
+ {
+  "id": "q95",
+  "s": "s5",
+  "t": "trace",
+  "slide": 27,
+  "ar": "h = int(input('Enter height: ')) والمستخدم كتب 5. نوع h؟",
+  "en": "h = int(input('Enter height: ')) and the user types 5. What is the type of h?",
+  "o": [
+   "int",
+   "str",
+   "float",
+   "'5'"
+  ],
+  "a": 0,
+  "why": "الـ int حوّلت النص، فـ h بقت عدد صحيح 5.|int converted the string, so h now holds the integer 5."
+ },
+ {
+  "id": "q96",
+  "s": "s5",
+  "t": "recall",
+  "slide": 27,
+  "ar": "تمرين الشريحة 27: جملة تاخد نصف القطر من المستخدم وتخزنه في R؟",
+  "en": "Slide 27 exercise: a statement that takes the radius from the user and stores it in R?",
+  "o": [
+   "R = int(input('Enter radius: '))",
+   "R = input('Enter radius: ')",
+   "input('Enter radius: ')",
+   "R = print('Enter radius: ')"
+  ],
+  "a": 0,
+  "why": "زي نمط الشريحة 27 بالظبط: تخزين في مكان اسمه R وتحويل بـ int. الاختيار التاني بيخزن نص.|Exactly the slide 27 pattern: store in R and convert with int. The second choice stores a string."
+ },
+ {
+  "id": "q97",
+  "s": "s5",
+  "t": "trace",
+  "slide": 28,
+  "ar": "h = 5. ناتج <span class=\"term\">print(h)</span>؟",
+  "en": "h = 5. What does print(h) output?",
+  "o": [
+   "5",
+   "h",
+   "'5'",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "الشريحة 28: print(h) بتطبع قيمة h اللي في الذاكرة، يعني 5.|Slide 28: print(h) prints the value of h in memory, which is 5."
+ },
+ {
+  "id": "q98",
+  "s": "s5",
+  "t": "trace",
+  "slide": 29,
+  "ar": "h = 5. ناتج <span class=\"term\">print('Height = ' + str(h))</span>؟",
+  "en": "h = 5. What does print('Height = ' + str(h)) output?",
+  "o": [
+   "Height = 5",
+   "Height =5",
+   "Height = '5'",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "الشريحة 29: الناتج «Height = 5» — المسافة جاية من النص نفسه.|Slide 29: the output is \"Height = 5\" — the space comes from the string itself."
+ },
+ {
+  "id": "q99",
+  "s": "s5",
+  "t": "recall",
+  "slide": 29,
+  "ar": "ليه محتاجين <span class=\"term\">str(h)</span> في الصيغة اللي بالـ +؟",
+  "en": "Why is str(h) needed in the + form?",
+  "o": [
+   "لأن الـ + بيدمج نصوص بس، مش نص مع رقم|Because + joins strings only, not a string with a number.",
+   "لأن h نص أصلاً|Because h is already a string.",
+   "عشان يطبع h في سطر جديد|To print h on a new line.",
+   "عشان يقرّب الرقم|To round the number."
+  ],
+  "a": 0,
+  "why": "الـ + بين نص ورقم بيدي خطأ، فبنحوّل الرقم لنص الأول.|+ between a string and a number raises an error, so the number is converted to a string first."
+ },
+ {
+  "id": "q100",
+  "s": "s5",
+  "t": "recall",
+  "slide": 29,
+  "ar": "في <span class=\"term\">print('Height =', h)</span>، إيه اللي مش محتاجينه؟",
+  "en": "In print('Height =', h), what is not needed?",
+  "o": [
+   "تحويل النوع بـ str|A type conversion with str.",
+   "الفاصلة|The comma.",
+   "الرسالة النصية|The text message.",
+   "اسم المتغير|The variable name."
+  ],
+  "a": 0,
+  "why": "الشريحة 29: «No type conversion needed» مع الفاصلة.|Slide 29: \"No type conversion needed\" with the comma."
+ },
+ {
+  "id": "q101",
+  "s": "s5",
+  "t": "recall",
+  "slide": 29,
+  "ar": "الفاصلة في <span class=\"term\">print</span> بتضيف إيه أوتوماتيك بين العناصر؟",
+  "en": "The comma inside print automatically adds what between the elements?",
+  "o": [
+   "مسافة|A space.",
+   "سطر جديد|A new line.",
+   "فاصلة|A comma.",
+   "لا حاجة|Nothing."
+  ],
+  "a": 0,
+  "why": "الشريحة 29: «Automatically inserts space between the elements».|Slide 29: \"Automatically inserts space between the elements.\""
+ },
+ {
+  "id": "q102",
+  "s": "s5",
+  "t": "trace",
+  "slide": 29,
+  "ar": "h = 5 و a = 102. ناتج <span class=\"term\">print('Height =', h, 'and area =', a)</span>؟",
+  "en": "h = 5 and a = 102. What does print('Height =', h, 'and area =', a) output?",
+  "o": [
+   "Height = 5 and area = 102",
+   "Height =5 and area =102",
+   "Height = 5 and area = 102 مع فاصلات|Height = 5 and area = 102 with commas between them",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "ده ناتج الشريحة 29 بالحرف.|That is slide 29's output exactly."
+ },
+ {
+  "id": "q103",
+  "s": "s5",
+  "t": "error",
+  "slide": 29,
+  "ar": "h = 5. إيه اللي بيحصل في <span class=\"term\">print('Height = ' + h)</span>؟",
+  "en": "h = 5. What happens with print('Height = ' + h)?",
+  "o": [
+   "خطأ، لأن الـ + بين نص ورقم مش مسموح|An error, because + between a string and a number is not allowed.",
+   "بيطبع Height = 5|It prints Height = 5.",
+   "بيطبع Height =|It prints Height =.",
+   "بيطبع 5|It prints 5."
+  ],
+  "a": 0,
+  "why": "نفس سبب الحاجة لـ str في الشريحة 29: الجمع بين نص ورقم مش بيشتغل.|Same reason slide 29 needs str: adding a string and a number does not work."
+ },
+ {
+  "id": "q104",
+  "s": "s5",
+  "t": "trace",
+  "slide": 26,
+  "ar": "h = input('Enter height: ') والمستخدم كتب 5. ناتج <span class=\"term\">h * 2</span>؟",
+  "en": "h = input('Enter height: ') and the user types 5. What is h * 2?",
+  "o": [
+   "'55'",
+   "10",
+   "7",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "h نص، وضرب النص في عدد بيكرره: '5' * 2 = '55' — مش 10.|h is a string, and multiplying a string by a number repeats it: '5' * 2 = '55', not 10."
+ },
+ {
+  "id": "q105",
+  "s": "s5",
+  "t": "trace",
+  "slide": 24,
+  "ar": "ناتج <span class=\"term\">print('5' * 2)</span>؟",
+  "en": "What does print('5' * 2) output?",
+  "o": [
+   "55",
+   "10",
+   "'5' * 2",
+   "خطأ|An error"
+  ],
+  "a": 0,
+  "why": "نفس قاعدة الشريحة 24: نص × عدد = تكرار النص.|Same rule as slide 24: string × number repeats the string."
+ },
+ {
+  "id": "q106",
+  "s": "s5",
+  "t": "recall",
+  "slide": 26,
+  "ar": "h = input('Enter height: ') والمستخدم كتب 5. القيمة اللي في h؟",
+  "en": "h = input('Enter height: ') and the user types 5. What does h hold?",
+  "o": [
+   "النص '5'|The string '5'",
+   "العدد 5|The number 5",
+   "العدد 5.0|The number 5.0",
+   "لا شيء|Nothing"
+  ],
+  "a": 0,
+  "why": "الشريحة 26 بتوضّح إن h بياخد '5' كنص.|Slide 26 shows h taking '5' as a string."
+ },
+ {
+  "id": "q107",
+  "s": "s5",
+  "t": "combined",
+  "slide": 27,
+  "ar": "لو عايز تقرأ نصف القطر كعدد عشري (زي 2.5) بدل صحيح، تكتب إيه؟",
+  "en": "To read the radius as a decimal number (like 2.5) instead of a whole number, you write:",
+  "o": [
+   "r = float(input('Enter radius: '))",
+   "r = int(input('Enter radius: '))",
+   "r = input('Enter radius: ')",
+   "r = str(input('Enter radius: '))"
+  ],
+  "a": 0,
+  "why": "نفس نمط الشريحة 27 بس بـ float بدل int، عشان تقبل الكسر العشري.|The slide 27 pattern with float instead of int, so a decimal fraction is accepted."
+ },
+ {
+  "id": "q108",
+  "s": "s5",
+  "t": "combined",
+  "slide": 29,
+  "ar": "<span class=\"term\">print('Height = ' + str(h))</span> و <span class=\"term\">print('Height =', h)</span> — إيه الصح؟",
+  "en": "print('Height = ' + str(h)) versus print('Height =', h) — which is true?",
+  "o": [
+   "الاتنين بيطبعوا نفس الشكل «Height = 5»|Both print the same thing: \"Height = 5\".",
+   "الأولى بس اللي شغالة|Only the first works.",
+   "التانية بس اللي شغالة|Only the second works.",
+   "الاتنين بيطبعوا من غير مسافة|Both print with no space."
+  ],
+  "a": 0,
+  "why": "الشريحة 29 بتعرض الاتنين بنفس الناتج: المسافة مرة جاية من النص، ومرة من الفاصلة.|Slide 29 shows both with the same output: the space comes from the string in one case and from the comma in the other."
+ },
+ {
+  "id": "q109",
+  "s": "s6",
+  "t": "recall",
+  "slide": 30,
+  "ar": "<span class=\"term\">**</span> في Python معناها إيه؟",
+  "en": "What does ** mean in Python?",
+  "o": [
+   "الأس (exponentiation)|Exponentiation.",
+   "الضرب|Multiplication.",
+   "القسمة|Division.",
+   "الباقي|Remainder."
+  ],
+  "a": 0,
+  "why": "الشريحة 30: «** Exponentiation (5**2 is 25)».|Slide 30: \"** Exponentiation (5**2 is 25).\""
+ },
+ {
+  "id": "q110",
+  "s": "s6",
+  "t": "recall",
+  "slide": 30,
+  "ar": "<span class=\"term\">//</span> معناها إيه؟",
+  "en": "What does // mean?",
+  "o": [
+   "القسمة اللي بترمي الكسر (floor division)|Floor division.",
+   "القسمة العادية|Ordinary division.",
+   "الأس|Exponentiation.",
+   "الباقي|Remainder."
+  ],
+  "a": 0,
+  "why": "الشريحة 30: «*, /, // Multiplication, division, and floor division» — والتالتة floor division.|Slide 30: \"*, /, // Multiplication, division, and floor division\" — the third is floor division."
+ },
+ {
+  "id": "q111",
+  "s": "s6",
+  "t": "trace",
+  "slide": 30,
+  "ar": "ناتج <span class=\"term\">5 / 2</span>؟",
+  "en": "What is 5 / 2?",
+  "o": [
+   "2.5",
+   "2",
+   "3",
+   "25"
+  ],
+  "a": 0,
+  "why": "الـ / قسمة عادية بترجع الناتج بالكسر، يعني float.|/ is ordinary division and keeps the fraction, so the result is a float."
+ },
+ {
+  "id": "q112",
+  "s": "s6",
+  "t": "trace",
+  "slide": 30,
+  "ar": "x = 4; y = 3.5; z = 2. ناتج <span class=\"term\">a = x + y - 5 / (3+z)</span>؟",
+  "en": "x = 4; y = 3.5; z = 2. What is a = x + y - 5 / (3+z)?",
+  "o": [
+   "6.5",
+   "7.5",
+   "4.5",
+   "8.5"
+  ],
+  "a": 0,
+  "why": "(3+z) = 5، و5/5 = 1، يبقى 4 + 3.5 - 1 = 6.5 — وده اللي في ذاكرة الشريحة.|(3+z) = 5, and 5/5 = 1, so 4 + 3.5 - 1 = 6.5 — the value the slide's memory shows."
+ },
+ {
+  "id": "q113",
+  "s": "s6",
+  "t": "trace",
+  "slide": 30,
+  "ar": "وبعدين <span class=\"term\">b = a + x / 2</span> لما a = 6.5 و x = 4؟",
+  "en": "Then b = a + x / 2 with a = 6.5 and x = 4?",
+  "o": [
+   "8.5",
+   "10.5",
+   "6.5",
+   "4.5"
+  ],
+  "a": 0,
+  "why": "x/2 = 2، يبقى 6.5 + 2 = 8.5 — زي ذاكرة الشريحة.|x/2 = 2, so 6.5 + 2 = 8.5 — matching the slide's memory."
+ },
+ {
+  "id": "q114",
+  "s": "s6",
+  "t": "recall",
+  "slide": 30,
+  "ar": "في <span class=\"term\">x + y - 5 / (3+z)</span>، إيه أول حاجة بتتحسب؟",
+  "en": "In x + y - 5 / (3+z), what is computed first?",
+  "o": [
+   "(3+z)",
+   "5 / (3+z)",
+   "x + y",
+   "y - 5"
+  ],
+  "a": 0,
+  "why": "الأقواس الأول، وبعدها القسمة، وبعدها الجمع والطرح.|Parentheses first, then the division, then addition and subtraction."
+ },
+ {
+  "id": "q115",
+  "s": "s6",
+  "t": "recall",
+  "slide": 30,
+  "ar": "الفاصلة المنقوطة <span class=\"term\">;</span> بتعمل إيه؟",
+  "en": "What does the semicolon ; do?",
+  "o": [
+   "بتفصل أكتر من جملة في سطر واحد|It separates multiple statements on one line.",
+   "بتنهي البرنامج|It ends the program.",
+   "بتطبع الناتج|It prints the result.",
+   "بتعرّف متغير|It declares a variable."
+  ],
+  "a": 0,
+  "why": "الشريحة 30: «(semicolon can be used to separate multiple lines)» — زي x=4; y=3.5; z=2.|Slide 30: \"(semicolon can be used to separate multiple lines)\" — as in x=4; y=3.5; z=2."
+ },
+ {
+  "id": "q116",
+  "s": "s6",
+  "t": "recall",
+  "slide": 30,
+  "ar": "حسب الشريحة 30، العمليات بتتنفذ إزاي؟",
+  "en": "According to slide 30, how are operations executed?",
+  "o": [
+   "واحدة في المرة حسب الـ precedence|One at a time, according to precedence.",
+   "كلها مع بعض|All at once.",
+   "من اليمين للشمال دايماً|Always right to left.",
+   "بترتيب كتابتها بس|In the order written only."
+  ],
+  "a": 0,
+  "why": "الشريحة: «Operations are executed only one at a time according to their precedence (priority)» — وبترجع للـ precedence في محاضرة جاية.|The slide: \"Operations are executed only one at a time according to their precedence (priority)\" — and defers precedence to a future lecture."
+ },
+ {
+  "id": "q117",
+  "s": "s6",
+  "t": "arith",
+  "slide": 30,
+  "ar": "ناتج <span class=\"term\">17 // 5</span>؟",
+  "en": "What is 17 // 5?",
+  "o": [
+   "3",
+   "3.4",
+   "4",
+   "2"
+  ],
+  "a": 0,
+  "why": "الـ // بترمي الكسر: 17/5 = 3.4، والقسمة الصحيحة 3.|// drops the fraction: 17/5 = 3.4, and the whole part is 3."
+ },
+ {
+  "id": "q118",
+  "s": "s6",
+  "t": "arith",
+  "slide": 30,
+  "ar": "ناتج <span class=\"term\">2 + 3 * 4</span>؟",
+  "en": "What is 2 + 3 * 4?",
+  "o": [
+   "14",
+   "20",
+   "24",
+   "9"
+  ],
+  "a": 0,
+  "why": "الضرب بيتحسب قبل الجمع: 3*4 = 12، يبقى 2 + 12 = 14.|Multiplication is computed before addition: 3*4 = 12, so 2 + 12 = 14."
+ },
+ {
+  "id": "q119",
+  "s": "s6",
+  "t": "trace",
+  "slide": 30,
+  "ar": "x = 4. ناتج <span class=\"term\">x ** 2</span>؟",
+  "en": "x = 4. What is x ** 2?",
+  "o": [
+   "16",
+   "8",
+   "2",
+   "4"
+  ],
+  "a": 0,
+  "why": "الأس: 4² = 16. الشريحة بتدي 5**2 = 25 كتأكيد.|Exponentiation: 4² = 16. The slide gives 5**2 = 25 as its example."
+ },
+ {
+  "id": "q120",
+  "s": "s6",
+  "t": "recall",
+  "slide": 30,
+  "ar": "في مثال الشريحة 30، أنهي قيمة float؟",
+  "en": "In slide 30's example, which value is a float?",
+  "o": [
+   "y = 3.5",
+   "x = 4",
+   "z = 2",
+   "a = 6.5 بس مش b|a = 6.5 but not b"
+  ],
+  "a": 0,
+  "why": "y = 3.5 هي الوحيدة اللي فيها نقطة عشرية في التخصيص. (a و b بيطلعوا float نتيجة الحساب.)|y = 3.5 is the only one with a decimal point in its assignment. (a and b come out as floats from the arithmetic.)"
+ },
+ {
+  "id": "q121",
+  "s": "s6",
+  "t": "trace",
+  "slide": 30,
+  "ar": "في المثال، نوع <span class=\"term\">a</span> إيه؟",
+  "en": "In the example, what is the type of a?",
+  "o": [
+   "float",
+   "int",
+   "str",
+   "bool"
+  ],
+  "a": 0,
+  "why": "a فيها 3.5 (float)، فالناتج 6.5 وهو float كمان.|a involves 3.5 (a float), so the result 6.5 is a float too."
+ },
+ {
+  "id": "q122",
+  "s": "s6",
+  "t": "arith",
+  "slide": 30,
+  "ar": "لما z = 2، قيمة <span class=\"term\">5 / (3+z)</span>؟",
+  "en": "With z = 2, what is 5 / (3+z)?",
+  "o": [
+   "1.0",
+   "5",
+   "5/5 كنص|5/5 as text",
+   "0"
+  ],
+  "a": 0,
+  "why": "3+2 = 5، و5/5 = 1.0 (والـ / بترجع float).|3+2 = 5, and 5/5 = 1.0 (and / returns a float)."
+ },
+ {
+  "id": "q123",
+  "s": "s7",
+  "t": "recall",
+  "slide": 32,
+  "ar": "في خوارزمية مساحة المستطيل، إيه ترتيب الخطوات؟",
+  "en": "In the rectangle-area algorithm, what is the order of the steps?",
+  "o": [
+   "خد الطول، خد العرض، احسب area = h*w، اطبع area|Get height, get width, calculate area = h*w, print area.",
+   "خد الطول، احسب area، خد العرض، اطبع|Get height, calculate area, get width, print.",
+   "احسب area، اطبع، خد الطول، خد العرض|Calculate area, print, get height, get width.",
+   "اطبع، خد الطول، خد العرض، احسب|Print, get height, get width, calculate."
+  ],
+  "a": 0,
+  "why": "الشريحة 32: Get height as h ← Get width as w ← Calculate area = h*w ← Print area.|Slide 32: Get height as h → Get width as w → Calculate area = h*w → Print area."
+ },
+ {
+  "id": "q124",
+  "s": "s7",
+  "t": "recall",
+  "slide": 33,
+  "ar": "أنهي سطر في البرنامج بيحسب المساحة؟",
+  "en": "Which line of the program computes the area?",
+  "o": [
+   "area = h * w",
+   "h = int(input('Enter height: '))",
+   "print(area)",
+   "w = int(input('Enter width: '))"
+  ],
+  "a": 0,
+  "why": "السطر اللي بيحسب العلاقة بين المدخلات والمخرجات. الـ print بتعرض بس.|The line that computes the relationship between input and output. print only displays."
+ },
+ {
+  "id": "q125",
+  "s": "s7",
+  "t": "trace",
+  "slide": 34,
+  "ar": "لو المستخدم دخل height = 5 و width = 4، البرنامج بيطبع إيه؟",
+  "en": "If the user enters height = 5 and width = 4, what does the program print?",
+  "o": [
+   "20",
+   "9",
+   "54",
+   "5 4"
+  ],
+  "a": 0,
+  "why": "5 * 4 = 20 — وده اللي في ذاكرة الشريحة 34 (area = 20).|5 * 4 = 20 — the value in slide 34's memory picture (area = 20)."
+ },
+ {
+  "id": "q126",
+  "s": "s7",
+  "t": "trace",
+  "slide": 34,
+  "ar": "نفس البرنامج بـ height = 7 و width = 6، الناتج؟",
+  "en": "The same program with height = 7 and width = 6 outputs?",
+  "o": [
+   "42",
+   "13",
+   "76",
+   "1"
+  ],
+  "a": 0,
+  "why": "7 * 6 = 42، ونفس خطوات الشريحة 34 بالظبط.|7 * 6 = 42, following slide 34's steps exactly."
+ },
+ {
+  "id": "q127",
+  "s": "s7",
+  "t": "recall",
+  "slide": 34,
+  "ar": "بعد تشغيل البرنامج بـ 5 و4، ذاكرة الشريحة 34 فيها إيه؟",
+  "en": "After running with 5 and 4, what does slide 34's memory hold?",
+  "o": [
+   "h = 5 و w = 4 و area = 20|h = 5, w = 4, area = 20.",
+   "h = 20 و w = 4|h = 20 and w = 4.",
+   "area = 5 بس|area = 5 only.",
+   "المتغيرات بتتمسح بعد الطباعة|The variables are erased after printing."
+  ],
+  "a": 0,
+  "why": "الشريحة بترسم h و w و area والقيم 5 و4 و20.|The slide draws h, w and area holding 5, 4 and 20."
+ },
+ {
+  "id": "q128",
+  "s": "s7",
+  "t": "error",
+  "slide": 33,
+  "ar": "لو كتبنا h = input(...) و w = input(...) من غير int، إيه اللي يحصل في <span class=\"term\">area = h * w</span>؟",
+  "en": "If we write h = input(...) and w = input(...) without int, what happens at area = h * w?",
+  "o": [
+   "النصين بيتكرروا بدل ما يتضربوا|The two strings get repeated instead of multiplied.",
+   "بيطلع خطأ فورًا|It raises an error immediately.",
+   "بيطبع 20 زي العادي|It prints 20 as usual.",
+   "بيطبع 0|It prints 0."
+  ],
+  "a": 0,
+  "why": "بالنص، * معناها تكرار: '5'*'' مش حساب. عشان كده الشريحة بتستخدم int().|With strings, * means repetition, not arithmetic. That is why the slide uses int()."
+ },
+ {
+  "id": "q129",
+  "s": "s7",
+  "t": "recall",
+  "slide": 35,
+  "ar": "ليه برنامج مساحة الدايرة بيبدأ بـ <span class=\"term\">import math</span>؟",
+  "en": "Why does the circle-area program start with import math?",
+  "o": [
+   "عشان يستخدم math.pi|To use math.pi.",
+   "عشان يطبع الأرقام|To print numbers.",
+   "عشان ياخد إدخال|To read input.",
+   "عشان يحوّل الأنواع|To convert types."
+  ],
+  "a": 0,
+  "why": "الشريحة 35: area = math.pi*r**2 — الـ pi جاية من المكتبة.|Slide 35: area = math.pi*r**2 — pi comes from the library."
+ },
+ {
+  "id": "q130",
+  "s": "s7",
+  "t": "trace",
+  "slide": 35,
+  "ar": "برنامج الدايرة بـ radius = 5 بيطبع إيه؟",
+  "en": "The circle program with radius = 5 prints what?",
+  "o": [
+   "78.5398",
+   "31.4",
+   "25",
+   "15.7"
+  ],
+  "a": 0,
+  "why": "π × 5² = π × 25 ≈ 78.5398 — ناتج الشريحة 35.|π × 5² = π × 25 ≈ 78.5398 — slide 35's output."
+ },
+ {
+  "id": "q131",
+  "s": "s7",
+  "t": "trace",
+  "slide": 35,
+  "ar": "نفس البرنامج بـ radius = 10، الناتج حوالي كام؟",
+  "en": "The same program with radius = 10 gives approximately?",
+  "o": [
+   "314.16",
+   "31.42",
+   "100",
+   "62.83"
+  ],
+  "a": 0,
+  "why": "π × 100 ≈ 314.1593 — بنفس علاقة الشريحة area = math.pi*r**2.|π × 100 ≈ 314.1593 — the same relationship as the slide, area = math.pi*r**2."
+ },
+ {
+  "id": "q132",
+  "s": "s7",
+  "t": "trace",
+  "slide": 35,
+  "ar": "في برنامج الدايرة، نوع <span class=\"term\">area</span> إيه؟",
+  "en": "In the circle program, what is the type of area?",
+  "o": [
+   "float",
+   "int",
+   "str",
+   "حسب الإدخال|It depends on the input"
+  ],
+  "a": 0,
+  "why": "math.pi عدد عشري، فضربها في r**2 بيطلع float دايمًا — حتى لو r عدد صحيح.|math.pi is a float, so multiplying it by r**2 always gives a float — even when r is an integer."
+ },
+ {
+  "id": "q133",
+  "s": "s7",
+  "t": "recall",
+  "slide": 35,
+  "ar": "الخطوة 2 في خوارزمية الدايرة بتقول إيه؟",
+  "en": "What does step 2 of the circle algorithm say?",
+  "o": [
+   "احسب area = pi*r**2|Calculate area = pi*r**2.",
+   "خد نصف القطر r|Get radius r.",
+   "اطبع area|Print area.",
+   "استورد math|Import math."
+  ],
+  "a": 0,
+  "why": "الشريحة 35: 1) Get radius r، 2) Calculate area = pi*r**2، 3) Print area.|Slide 35: 1) Get radius r, 2) Calculate area = pi*r**2, 3) Print area."
+ },
+ {
+  "id": "q134",
+  "s": "s7",
+  "t": "recall",
+  "slide": 35,
+  "ar": "في <span class=\"term\">r = int(input('Enter radius:'))</span>، معنى int إيه هنا؟",
+  "en": "In r = int(input('Enter radius:')), what does int mean here?",
+  "o": [
+   "نصف القطر لازم يكون عدد صحيح|The radius must be a whole number.",
+   "نصف القطر هيتطبع كعدد صحيح|The radius will be printed as a whole number.",
+   "البرنامج بيشتغل عدد صحيح من المرات|The program runs a whole number of times.",
+   "المساحة هتتقرب لعدد صحيح|The area will be rounded to a whole number."
+  ],
+  "a": 0,
+  "why": "الـ int بتحوّل الإدخال لعدد صحيح، فالكسر العشري مش مقبول. ده قيد في الشريحة نفسها.|int converts the input to a whole number, so a decimal is not accepted. That is a limit of the slide's own program."
+ },
+ {
+  "id": "q135",
+  "s": "s7",
+  "t": "error",
+  "slide": 34,
+  "ar": "لو حطينا <span class=\"term\">print(area)</span> قبل سطر <span class=\"term\">area = h * w</span>، إيه اللي يحصل؟",
+  "en": "If print(area) comes before area = h * w, what happens?",
+  "o": [
+   "خطأ، لأن area لسه مش معرّفة|An error, because area is not defined yet.",
+   "بيطبع 0|It prints 0.",
+   "بيطبع 20|It prints 20.",
+   "بيطبع None|It prints None."
+  ],
+  "a": 0,
+  "why": "الترتيب في الشريحة 34 مقصود: الحساب قبل الطباعة. لو عكست، الاسم لسه مش موجود.|The order in slide 34 is deliberate: compute, then print. Reversed, the name does not exist yet."
+ },
+ {
+  "id": "q136",
+  "s": "s7",
+  "t": "recall",
+  "slide": 33,
+  "ar": "ليه بنلف الـ input بـ int في برنامج المستطيل؟",
+  "en": "Why wrap input in int in the rectangle program?",
+  "o": [
+   "عشان h و w يبقوا أرقام ويتضربوا حسابيًا|So h and w are numbers and multiply arithmetically.",
+   "عشان الرسالة تظهر بالعربي|So the message shows in Arabic.",
+   "عشان البرنامج يشتغل أسرع|So the program runs faster.",
+   "عشان نطبع عدد صحيح|So the output is a whole number."
+  ],
+  "a": 0,
+  "why": "من غير التحويل القيم بتفضل نصوص، والضرب هيبقى تكرار نص.|Without the conversion the values stay strings, and * would repeat text."
+ },
+ {
+  "id": "q137",
+  "s": "s7",
+  "t": "recall",
+  "slide": 34,
+  "ar": "الـ Testing في مثال المستطيل كان إيه؟",
+  "en": "What was the Testing in the rectangle example?",
+  "o": [
+   "ندخل 5 و4 ونتأكد إن الناتج 20|Enter 5 and 4 and check the output is 20.",
+   "نتأكد إن الكود مافيهوش أخطاء إملائية|Check the code has no typos.",
+   "نشغّل البرنامج مرتين|Run the program twice.",
+   "نطبع الكود|Print the code."
+  ],
+  "a": 0,
+  "why": "الشريحة 34 بتعرض المدخلات 5 و4 والناتج 20 — مقارنة بنتيجة بشر متوقعة.|Slide 34 shows inputs 5 and 4 and output 20 — compared against the expected human result."
+ },
+ {
+  "id": "q138",
+  "s": "s7",
+  "t": "trace",
+  "slide": 35,
+  "ar": "برنامج الدايرة بـ radius = 1 بيطبع إيه؟",
+  "en": "The circle program with radius = 1 prints what?",
+  "o": [
+   "3.14159...",
+   "1.0",
+   "6.28318...",
+   "0"
+  ],
+  "a": 0,
+  "why": "π × 1² = π ≈ 3.14159 — نفس العلاقة area = math.pi*r**2.|π × 1² = π ≈ 3.14159 — the same relationship, area = math.pi*r**2."
+ },
+ {
+  "id": "q139",
+  "s": "s8",
+  "t": "recall",
+  "slide": 36,
+  "ar": "خوارزمية عدد الأتوبيسات بتبدأ إزاي؟",
+  "en": "How does the buses algorithm start?",
+  "o": [
+   "خد عدد الطلبة numS|Get number of students as numS.",
+   "خد سعة الأتوبيس busC|Get the bus capacity as busC.",
+   "احسب numB|Calculate numB.",
+   "اطبع numB|Print numB."
+  ],
+  "a": 0,
+  "why": "الشريحة 36: 1) Get number of students as numS، 2) Get bus capacity as busC، 3) احسب numB، 4) اطبع.|Slide 36: 1) Get number of students as numS, 2) Get the bus capacity as busC, 3) calculate numB, 4) print."
+ },
+ {
+  "id": "q140",
+  "s": "s8",
+  "t": "trace",
+  "slide": 37,
+  "ar": "numS = 60 و busC = 50. قيمة <span class=\"term\">numS/busC</span> قبل أي تقريب؟",
+  "en": "numS = 60 and busC = 50. What is numS/busC before any rounding?",
+  "o": [
+   "1.2",
+   "2",
+   "1",
+   "0.83"
+  ],
+  "a": 0,
+  "why": "60/50 = 1.2 — وده اللي الشريحة بتقول عليه «??? But it should be 2».|60/50 = 1.2 — the value the slide flags with \"??? But it should be 2\"."
+ },
+ {
+  "id": "q141",
+  "s": "s8",
+  "t": "trace",
+  "slide": 37,
+  "ar": "<span class=\"term\">math.ceil(1.2)</span> = ؟",
+  "en": "math.ceil(1.2) = ?",
+  "o": [
+   "2",
+   "1",
+   "1.2",
+   "0"
+  ],
+  "a": 0,
+  "why": "الشريحة 37: «math.ceil(1.2) = 2 — ceil rounds up to nearest integer».|Slide 37: \"math.ceil(1.2) = 2 — ceil rounds up to nearest integer.\""
+ },
+ {
+  "id": "q142",
+  "s": "s8",
+  "t": "trace",
+  "slide": 37,
+  "ar": "<span class=\"term\">math.floor(1.2)</span> = ؟",
+  "en": "math.floor(1.2) = ?",
+  "o": [
+   "1",
+   "2",
+   "1.2",
+   "0"
+  ],
+  "a": 0,
+  "why": "الشريحة 37: «math.floor(1.2) = 1 — floor rounds down to nearest integer».|Slide 37: \"math.floor(1.2) = 1 — floor rounds down to nearest integer.\""
+ },
+ {
+  "id": "q143",
+  "s": "s8",
+  "t": "trace",
+  "slide": 37,
+  "ar": "numS = 101 و busC = 50. البرنامج بيطبع كام أتوبيس؟",
+  "en": "numS = 101 and busC = 50. How many buses does the program print?",
+  "o": [
+   "3",
+   "2",
+   "2.02",
+   "101"
+  ],
+  "a": 0,
+  "why": "101/50 = 2.02، والـ ceil بتطلع 3 — لأن 2 مش كفاية لـ 101.|101/50 = 2.02, and ceil gives 3 — because 2 buses are not enough for 101 students."
+ },
+ {
+  "id": "q144",
+  "s": "s8",
+  "t": "trace",
+  "slide": 37,
+  "ar": "numS = 100 و busC = 50. الناتج؟",
+  "en": "numS = 100 and busC = 50. The output?",
+  "o": [
+   "2",
+   "3",
+   "2.0",
+   "50"
+  ],
+  "a": 0,
+  "why": "100/50 = 2.0 بالظبط، والـ ceil مبتغيّرش العدد الصحيح: 2.|100/50 = 2.0 exactly, and ceil leaves a whole number unchanged: 2."
+ },
+ {
+  "id": "q145",
+  "s": "s8",
+  "t": "trace",
+  "slide": 37,
+  "ar": "numS = 30 و busC = 50. الناتج؟",
+  "en": "numS = 30 and busC = 50. The output?",
+  "o": [
+   "1",
+   "0",
+   "0.6",
+   "2"
+  ],
+  "a": 0,
+  "why": "30/50 = 0.6، والـ ceil بتطلع 1 — لازم أتوبيس واحد على الأقل.|30/50 = 0.6, and ceil gives 1 — you still need at least one bus."
+ },
+ {
+  "id": "q146",
+  "s": "s8",
+  "t": "trace",
+  "slide": 39,
+  "ar": "N = 100 في برنامج الدرزن. القيمتين اللي بيطبعهم؟",
+  "en": "N = 100 in the dozens program. What two values does it print?",
+  "o": [
+   "dozen = 8 و r = 4|dozen = 8 and r = 4",
+   "dozen = 8.33 و r = 4|dozen = 8.33 and r = 4",
+   "dozen = 4 و r = 8|dozen = 4 and r = 8",
+   "dozen = 12 و r = 4|dozen = 12 and r = 4"
+  ],
+  "a": 0,
+  "why": "100 // 12 = 8 (٨ درازن كاملة)، و100 % 12 = 4 (الباقي).|100 // 12 = 8 (eight whole dozens), and 100 % 12 = 4 (the remainder)."
+ },
+ {
+  "id": "q147",
+  "s": "s8",
+  "t": "trace",
+  "slide": 39,
+  "ar": "N = 25. القيمتين؟",
+  "en": "N = 25. The two values?",
+  "o": [
+   "dozen = 2 و r = 1|dozen = 2 and r = 1",
+   "dozen = 2.08 و r = 1|dozen = 2.08 and r = 1",
+   "dozen = 1 و r = 2|dozen = 1 and r = 2",
+   "dozen = 2 و r = 0|dozen = 2 and r = 0"
+  ],
+  "a": 0,
+  "why": "25 // 12 = 2، و25 % 12 = 1.|25 // 12 = 2, and 25 % 12 = 1."
+ },
+ {
+  "id": "q148",
+  "s": "s8",
+  "t": "recall",
+  "slide": 39,
+  "ar": "حسب الشريحة 39، <span class=\"term\">N // 12</span> بتساوي إيه؟",
+  "en": "According to slide 39, N // 12 is the same as:",
+  "o": [
+   "math.floor(N / 12)",
+   "math.ceil(N / 12)",
+   "N / 12",
+   "N % 12"
+  ],
+  "a": 0,
+  "why": "الشريحة 39: «N // 12 is the same as math.floor(N / 12)».|Slide 39: \"N // 12 is the same as math.floor(N / 12).\""
+ },
+ {
+  "id": "q149",
+  "s": "s8",
+  "t": "recall",
+  "slide": 39,
+  "ar": "<span class=\"term\">%</span> بترجع إيه؟",
+  "en": "What does % return?",
+  "o": [
+   "باقي القسمة|The remainder of the division.",
+   "نسبة مئوية|A percentage.",
+   "القسمة الصحيحة|The whole-number division.",
+   "الأس|The exponent."
+  ],
+  "a": 0,
+  "why": "الشريحة 38 بتطلب «the remainder (r) of dividing N by 12»، والشريحة 39 بتحلها بـ N % 12.|Slide 38 asks for \"the remainder (r) of dividing N by 12\", and slide 39 solves it with N % 12."
+ },
+ {
+  "id": "q150",
+  "s": "s8",
+  "t": "error",
+  "slide": 39,
+  "ar": "لو كتبنا <span class=\"term\">dozen = N / 12</span> بـ / واحدة بس، إيه الغلط؟",
+  "en": "If we write dozen = N / 12 with a single /, what is wrong?",
+  "o": [
+   "الناتج هيطلع كسر، والخطوة طالبة من غير كسر|The result comes out as a fraction, and the step asks for no fraction.",
+   "هيطبع عدد صحيح عادي|It prints a whole number anyway.",
+   "هيحصل خطأ فورًا|It raises an error immediately.",
+   "هيطلع باقي القسمة|It gives the remainder instead."
+  ],
+  "a": 0,
+  "why": "الشريحة 38 بتقول «(no fraction)»، والشريحة 39 بتحلها بـ // اللي هي floor division.|Slide 38 says \"(no fraction)\", and slide 39 solves it with //, which is floor division."
+ }
+];
+</script>
+
+<script>
+/* ============ data join ============ */
+const QBY = {}; QUESTIONS.forEach(q=>QBY[q.id]=q);
+const SECBY = {}; SECTIONS.forEach(s=>SECBY[s.id]=s);
+const TYPE_LABEL = {recall:'recall', trace:'trace', error:'spot the error', arith:'arithmetic', combined:'combined'};
+const TYPE_AR = {recall:'استرجاع', trace:'تتبّع', error:'اكتشف الغلط', arith:'حساب', combined:'مركّب'};
+
+/* ============ tiny helpers ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const splitBi = s => { const i = String(s).indexOf('|'); return i<0 ? [String(s),''] : [String(s).slice(0,i), String(s).slice(i+1)]; };
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* ============ storage ============ */
+const KEY='csai101.v1';
+const DEF={answers:{},sessions:[],theme:'auto'};
+function load(){ try{ const r=JSON.parse(localStorage.getItem(KEY)||'{}'); return Object.assign({},DEF,r,{answers:r.answers||{},sessions:r.sessions||[]}); }catch(e){ return Object.assign({},DEF); } }
+function save(st){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+let STORE = load();
+
+/* ============ theme ============ */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  STORE.theme=t; save(STORE);
+  const b=$('#themeBtn'); if(b) b.textContent = t==='dark' ? '☀' : (t==='light' ? '◑' : '◐');
+}
+$('#themeBtn').addEventListener('click',()=>{
+  const order=['auto','light','dark'];
+  applyTheme(order[(order.indexOf(STORE.theme||'auto')+1)%3]);
+});
+
+/* ============ views ============ */
+function show(view, push){
+  $$('.view').forEach(v=>v.classList.toggle('on', v.id==='view-'+view));
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected', String(t.dataset.view===view)));
+  if(push && location.hash!=='#'+view) history.replaceState(null,'','#'+view);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{ show(t.dataset.view,true); if(t.dataset.view==='progress') renderProgress(); }));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto,true)));
+$('#printBtn').addEventListener('click',()=>window.print());
+
+/* ============ code highlight ============ */
+const KW = /\b(import|from|while|for|in|if|elif|else|True|False|None|not|and|or|def|return|break|continue)\b/;
+function highlight(el){
+  const raw = el.textContent;
+  let out = esc(raw);
+  out = out.replace(/(#[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")|\b(\d+(?:\.\d+)?)\b|\b(import|from|while|for|in|if|elif|else|True|False|None|not|and|or|def|return)\b|\b(print|input|int|float|str|type)\b|(\bmath\.\w+)/g,
+    (m,com,str,num,kw,fn,mathf)=>{
+      if(com) return '<span class="c">'+com+'</span>';
+      if(str) return '<span class="s">'+str+'</span>';
+      if(num) return '<span class="n">'+num+'</span>';
+      if(kw) return '<span class="k">'+kw+'</span>';
+      if(fn) return '<span class="f">'+fn+'</span>';
+      if(mathf) return '<span class="f">'+mathf+'</span>';
+      return m;
+    });
+  el.innerHTML = out;
+}
+
+/* ============ side nav active ============ */
+function navInit(){
+  const links = $$('#sideNav a');
+  const map = {};
+  links.forEach(a=>{ const el=document.querySelector(a.getAttribute('href')); if(el) map[el.id]=a; });
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); const a=map[e.target.id]; if(a) a.classList.add('active'); } });
+  },{rootMargin:'-120px 0px -70% 0px'});
+  Object.keys(map).forEach(id=>io.observe(document.getElementById(id)));
+}
+
+/* ============ quiz engine ============ */
+let S = null; // session
+
+function poolFor(mode, sec, len){
+  if(mode==='section'){ return QUESTIONS.filter(q=>q.s===sec); }
+  if(mode==='wrong'){ return QUESTIONS.filter(q=>{ const a=STORE.answers[q.id]; return a && a.last==='w'; }); }
+  if(mode==='full'){ return QUESTIONS.slice(); }
+  return QUESTIONS.slice();
+}
+
+function buildSession(mode, sec, len){
+  let pool = poolFor(mode, sec, len);
+  if(mode==='wrong'){ shuffle(pool); pool = pool.slice(0,20); }
+  else if(mode==='full'){ shuffle(pool); }
+  else { shuffle(pool); pool = pool.slice(0, len||25); }
+  S = {
+    mode, sec,
+    items: pool.map(q=>({q, opts: shuffle(q.o.map(t=>{const [ar,en]=splitBi(t); return {ar,en,ok:false};})).map(o=>o)})),
+    i:0, results: [], answered: false, chosen: null
+  };
+  // mark correct option by index in original array BEFORE shuffle:
+  S.items.forEach((it,k)=>{
+    const q = it.q;
+    // rebuild with correctness preserved
+    const raw = q.o.map((t,idx)=>{ const [ar,en]=splitBi(t); return {ar,en,ok: idx===q.a}; });
+    it.opts = shuffle(raw);
+  });
+  $('#quizHome').style.display='none';
+  $('#quizDone').style.display='none';
+  $('#quizRun').style.display='block';
+  renderQ();
+}
+
+function renderQ(){
+  const it = S.items[S.i], q = it.q;
+  $('#qProg').textContent = (S.i+1)+' / '+S.items.length;
+  $('#qType').textContent = TYPE_AR[q.t]||q.t;
+  $('#qSlide').textContent = 'slide '+q.slide;
+  $('#qSec').textContent = (SECBY[q.s]? (SECBY[q.s].n+'. '+SECBY[q.s].ar) : q.s);
+  $('#qBar').style.width = (S.i/S.items.length*100)+'%';
+  $('#qText').innerHTML = q.ar;
+  $('#qEn').textContent = q.en;
+  const cw = $('#qCodeWrap');
+  if(q.code){ cw.innerHTML = '<div class="code"><div class="code-bar"><span class="dot"></span><span class="name">python</span></div><pre><code class="py"></code></pre></div>'; const c=cw.querySelector('code'); c.textContent=q.code; highlight(c); }
+  else cw.innerHTML='';
+  const box = $('#qOpts'); box.innerHTML='';
+  const letters=['A','B','C','D','E'];
+  it.opts.forEach((o,idx)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.type='button';
+    const enLine = (o.en && o.en!==o.ar) ? '<span class="en2">'+esc(o.en)+'</span>' : '';
+    b.innerHTML = '<span class="letter">'+letters[idx]+'</span><span class="txt">'+esc(o.ar)+enLine+'</span>';
+    b.addEventListener('click',()=>answer(idx));
+    box.appendChild(b);
+  });
+  $('#qVerdict').innerHTML='';
+  $('#qNext').disabled = true;
+  $('#qNext').textContent = (S.i===S.items.length-1) ? 'خلاص، صحّح' : 'التالي';
+  const right = S.results.filter(r=>r.ok).length, wrong = S.results.filter(r=>!r.ok).length;
+  $('#qScore').textContent = right+' ✓ / '+wrong+' ✗';
+  S.answered=false;
+}
+
+function answer(idx){
+  if(S.answered) return;
+  S.answered=true;
+  const it=S.items[S.i], q=it.q;
+  const ok = it.opts[idx].ok;
+  S.chosen = idx;
+  const btns = $$('#qOpts .opt');
+  btns.forEach((b,k)=>{
+    b.classList.add('locked');
+    if(it.opts[k].ok) b.classList.add('correct');
+    else if(k===idx) b.classList.add('wrong');
+  });
+  const [whyAr, whyEn] = splitBi(q.why);
+  const v = $('#qVerdict');
+  v.innerHTML = '<div class="verdict '+(ok?'ok':'no')+'">'+
+    '<div class="vt">'+(ok?'صح ✓':'مش صح ✗')+'</div>'+
+    '<div class="bi"><p class="ar">'+whyAr+'</p>'+(whyEn?'<p class="en">'+esc(whyEn)+'</p>':'')+'</div>'+
+    '<div class="meta-row" style="margin-top:8px"><span class="pill t-slide">slide '+q.slide+'</span></div>'+
+    '</div>';
+  S.results.push({id:q.id, ok, chosen:idx, correct:it.opts.findIndex(o=>o.ok)});
+  // persist per-question
+  const a = STORE.answers[q.id] || {n:0,right:0,wrong:0};
+  a.n++; a.last = ok?'r':'w'; if(ok) a.right++; else a.wrong++;
+  a.ts = Date.now();
+  STORE.answers[q.id]=a; save(STORE);
+  const right = S.results.filter(r=>r.ok).length, wrong = S.results.filter(r=>!r.ok).length;
+  $('#qScore').textContent = right+' ✓ / '+wrong+' ✗';
+  $('#qNext').disabled=false;
+}
+
+$('#qNext').addEventListener('click',()=>{
+  if(S.i < S.items.length-1){ S.i++; renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else finish();
+});
+$('#quitBtn').addEventListener('click',()=>{ if(confirm('تخرج من الجلسة؟ الإجابات اللي جاوبتها اتحفظت.')) { S=null; $('#quizRun').style.display='none'; $('#quizHome').style.display='block'; } });
+
+function finish(){
+  const total=S.results.length, right=S.results.filter(r=>r.ok).length;
+  const pct = total? Math.round(right/total*100) : 0;
+  const bySec={};
+  S.results.forEach(r=>{ const q=QBY[r.id]; const s=q.s; bySec[s]=bySec[s]||{n:0,r:0}; bySec[s].n++; if(r.ok) bySec[s].r++; });
+  STORE.sessions.unshift({ts:Date.now(), mode:S.mode, sec:S.sec||null, total, right, bySec});
+  STORE.sessions = STORE.sessions.slice(0,30);
+  save(STORE);
+  renderResults(total,right,pct,bySec);
+}
+
+function renderResults(total,right,pct,bySec){
+  $('#quizRun').style.display='none';
+  $('#quizDone').style.display='block';
+  $('#donut').style.setProperty('--p', pct);
+  $('#scorePct').textContent = pct+'%';
+  $('#scoreFrac').textContent = right+' / '+total;
+  const line = pct>=90?'ممتاز — جاهز':(pct>=75?'كويس، محتاج مراجعة سريعة':(pct>=50?'محتاج تشتغل على الأقسام الضعيفة':'لسه بدري — ابدأ من المحاضرة'));
+  $('#verdictLine').textContent = line;
+  const weakest = Object.keys(bySec).sort((a,b)=>(bySec[a].r/bySec[a].n)-(bySec[b].r/bySec[b].n))[0];
+  $('#verdictSub').textContent = total? ('أضعف قسم في الجلسة: '+(SECBY[weakest]?SECBY[weakest].ar:weakest)) : '';
+  const brk=$('#brk'); brk.innerHTML='';
+  Object.keys(bySec).forEach(s=>{
+    const d=bySec[s], p=Math.round(d.r/d.n*100);
+    const row=document.createElement('div');
+    row.className='brk-row'+(p<60?' weak':'');
+    row.innerHTML='<span class="nm">'+(SECBY[s]?SECBY[s].n+'. '+SECBY[s].ar:s)+'</span><span class="pc">'+d.r+'/'+d.n+' · '+p+'%</span><span class="bar"><i style="width:'+p+'%"></i></span>';
+    brk.appendChild(row);
+  });
+  const wrongs = S.results.filter(r=>!r.ok);
+  $('#wrongCount').textContent = wrongs.length;
+  const list=$('#reviewList'); list.innerHTML='';
+  if(!wrongs.length){ list.innerHTML='<div class="empty">مفيش ولا غلطة. جرّب جلسة أكبر أو قسم تاني.</div>'; }
+  wrongs.forEach(r=>{
+    const q=QBY[r.id];
+    const [whyAr,whyEn]=splitBi(q.why);
+    const chosen = splitBi(q.o[r.chosen!==undefined?r.chosen:0]);
+    const div=document.createElement('div'); div.className='rv';
+    div.innerHTML='<p class="rq">'+q.ar+'<span class="en">'+esc(q.en)+'</span></p>'+
+      '<p class="yours">إجابتك: '+esc(chosen[0])+'</p>'+
+      '<p class="ans"><b>الصح: '+esc(splitBi(q.o[q.a])[0])+'</b></p>'+
+      '<p class="why">'+whyAr+(whyEn?'<span class="en">'+esc(whyEn)+'</span>':'')+'</p>'+
+      '<div class="meta-row" style="margin-top:6px"><span class="pill t-slide">slide '+q.slide+'</span><span class="pill">'+(SECBY[q.s]?SECBY[q.s].ar:q.s)+'</span></div>';
+    list.appendChild(div);
+  });
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ---- mode pickers ---- */
+$('#lenBtns').innerHTML = [25,50,150].map(n=>'<button data-len="'+n+'"><span class="n">'+n+'</span><span class="lbl">سؤال<span class="en">questions</span></span></button>').join('');
+$$('.mode').forEach(b=>b.addEventListener('click',()=>{
+  const mode=b.dataset.mode;
+  if(mode==='section'){ $('#secPick').style.display='block'; $('#lenPick').style.display='none'; $('#secPick').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if(mode==='wrong'){ const n=QUESTIONS.filter(q=>{const a=STORE.answers[q.id];return a&&a.last==='w';}).length; if(!n){ alert('مفيش أسئلة غلطت فيها لسه. ابدأ بجلسة تدريب.'); return; } buildSession('wrong'); return; }
+  if(mode==='full'){ buildSession('full'); return; }
+  $('#lenPick').style.display='block'; $('#secPick').style.display='none'; $('#lenPick').scrollIntoView({behavior:'smooth',block:'center'});
+}));
+$('#lenBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-len]'); if(b) buildSession('mixed', null, +b.dataset.len); });
+$('#secBtns').innerHTML = SECTIONS.map(s=>{
+  const n = QUESTIONS.filter(q=>q.s===s.id).length;
+  return '<button data-sec="'+s.id+'"><span class="n">'+s.n+'</span><span class="lbl">'+s.ar+'<small>'+s.en+'</small></span><span class="cnt">'+n+'</span></button>';
+}).join('');
+$('#secBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-sec]'); if(b) buildSession('section', b.dataset.sec); });
+$('#againBtn').addEventListener('click',()=>{ $('#quizDone').style.display='none'; $('#quizHome').style.display='block'; window.scrollTo({top:0,behavior:'instant'}); });
+$('#homeBtn').addEventListener('click',()=>{ $('#quizDone').style.display='none'; $('#quizHome').style.display='block'; window.scrollTo({top:0,behavior:'instant'}); });
+
+/* ============ progress view ============ */
+function renderProgress(){
+  const ans=STORE.answers, ids=Object.keys(ans);
+  let right=0,wrong=0;
+  ids.forEach(id=>{ right+=ans[id].right||0; wrong+=ans[id].wrong||0; });
+  const answered = ids.length;
+  const acc = (right+wrong)? Math.round(right/(right+wrong)*100) : 0;
+  $('#stAnswered').textContent = answered;
+  $('#stAccuracy').textContent = (right+wrong)? acc+'%' : '—';
+  $('#stSessions').textContent = STORE.sessions.length;
+  // section bars
+  const bySec={};
+  SECTIONS.forEach(s=>bySec[s.id]={n:0,r:0,seen:0,total:QUESTIONS.filter(q=>q.s===s.id).length});
+  ids.forEach(id=>{ const q=QBY[id]; if(!q) return; const a=ans[id]; bySec[q.s].seen++; bySec[q.s].r+=a.right||0; bySec[q.s].n+=(a.right||0)+(a.wrong||0); });
+  const brk=$('#brkProgress'); brk.innerHTML='';
+  let weakest=null, wv=2;
+  SECTIONS.forEach(s=>{
+    const d=bySec[s.id]; const p=d.n? Math.round(d.r/d.n*100):0;
+    if(d.n && (d.r/d.n)<wv){ wv=d.r/d.n; weakest=s; }
+    const row=document.createElement('div');
+    row.className='brk-row'+(d.n&&p<60?' weak':'');
+    row.innerHTML='<span class="nm">'+s.n+'. '+s.ar+'</span><span class="pc">'+(d.n? d.r+'/'+d.n+' · '+p+'%' : 'لسه')+'</span><span class="bar"><i style="width:'+p+'%"></i></span>';
+    brk.appendChild(row);
+  });
+  $('#stWeak').textContent = weakest? weakest.ar : '—';
+  const hist=$('#histList'); hist.innerHTML='';
+  if(!STORE.sessions.length){ hist.innerHTML='<li class="d">مفيش جلسات لسه.</li>'; }
+  STORE.sessions.slice(0,10).forEach(s=>{
+    const d=new Date(s.ts);
+    const li=document.createElement('li');
+    li.innerHTML='<span class="d">'+d.toLocaleDateString('ar-EG')+' · '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+'</span><span class="s">'+s.right+'/'+s.total+'</span>';
+    hist.appendChild(li);
+  });
+  const wl=$('#weakList'); wl.innerHTML='';
+  const weakQ = ids.map(id=>QBY[id]).filter(q=>q && (ans[q.id].wrong||0)>0).sort((a,b)=>ans[b.id].wrong-ans[a.id].wrong).slice(0,8);
+  if(!weakQ.length){ wl.innerHTML='<div class="empty">مفيش أسئلة غلطت فيها لسه.</div>'; }
+  weakQ.forEach(q=>{
+    const div=document.createElement('div'); div.className='rv';
+    div.innerHTML='<p class="rq">'+q.ar+'<span class="en">'+esc(q.en)+'</span></p><div class="meta-row"><span class="pill t-slide">slide '+q.slide+'</span><span class="pill">'+ans[q.id].wrong+' ✗</span></div>';
+    wl.appendChild(div);
+  });
+}
+$('#resetBtn').addEventListener('click',()=>{ if(confirm('هتمسح كل التقدم على الجهاز ده. متأكد؟')){ STORE={answers:{},sessions:[],theme:STORE.theme}; save(STORE); renderProgress(); } });
+
+/* ============ boot ============ */
+applyTheme(STORE.theme||'auto');
+$('#bankCount').textContent = QUESTIONS.length+' questions';
+$$('pre code.py').forEach(highlight);
+navInit();
+const h=(location.hash||'').replace('#','');
+if(['quiz','progress','lecture'].includes(h)) show(h,false);
+else if(h){ show('lecture',false); setTimeout(()=>{ const el=document.getElementById(h); if(el) el.scrollIntoView(); },60); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<main class="wrap">
+
+<!-- ==================== LECTURE ==================== -->
+<section class="view on" id="view-lecture">
+
+  <div class="hero">
+    <h1>المحاضرة 01: أول برنامج</h1>
+    <p class="h-en">CSAI 101 — Fundamentals of Programming and Computer Science · Lecture 01: First Program</p>
+    <div class="chips">
+      <span class="chip acc">٣٩ شريحة</span>
+      <span class="chip">٨ أقسام</span>
+      <span class="chip">١٥٠ سؤال بتصحيح</span>
+      <span class="chip">Zewail University</span>
+      <span class="chip">كل حاجة من الشرائح</span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-goto="quiz">ابدأ التدريب <span aria-hidden="true">←</span></button>
+      <button class="btn btn-ghost" id="printBtn">اطبع الصفحة</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <p class="bi" style="margin-bottom:16px">
+        <span class="ar">الصفحة دي مبنية على شرائح المحاضرة نفسها. كل نقطة هنا ليها شريحة مصدر مكتوبة تحتها، وكل سؤال في التدريب بيرجع لشريحة. الأقسام اللي الشرائح بتغطيها بسرعة مكتوب عليها إنها مختصرة، مش مليانة من برّه.</span>
+        <span class="en">This page is built from the lecture slides themselves. Every point carries its slide source, and every practice question points back to a slide. Where the deck is thin, the page says so instead of filling the gap from outside sources.</span>
+      </p>
+
+<!-- SECTION 1 -->
+<article class="sec" id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <div>
+      <h2>الهاردوير والسوفتوير</h2>
+      <p class="h-en">Computer hardware and software</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 3–5</p>
+
+  <h4>وحدات الكمبيوتر الخمسة · The five hardware units</h4>
+  <figure class="fig">
+    <svg viewBox="0 0 900 430" role="img" aria-label="Computer hardware block diagram: Input Unit, Output Unit, Bus, Memory Unit, Processor with Control Unit and ALU" style="direction:ltr">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+      <!-- outer machine box -->
+      <rect x="60" y="132" width="640" height="262" rx="16" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="76" y="156" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">COMPUTER</text>
+      <!-- input / output -->
+      <rect x="90" y="26" width="170" height="64" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="175" y="64" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Input Unit</text>
+      <rect x="500" y="26" width="170" height="64" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="585" y="64" text-anchor="middle" font-size="16" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Output Unit</text>
+      <!-- bus -->
+      <rect x="96" y="196" width="570" height="14" rx="7" fill="var(--line)"/>
+      <text x="381" y="184" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="ui-monospace,monospace">Bus</text>
+      <!-- arrows in/out -->
+      <line x1="175" y1="90" x2="175" y2="194" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <line x1="585" y1="194" x2="585" y2="92" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <!-- memory -->
+      <rect x="110" y="268" width="170" height="88" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="195" y="306" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Memory</text>
+      <text x="195" y="326" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Unit</text>
+      <line x1="195" y1="268" x2="195" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <!-- processor -->
+      <rect x="330" y="240" width="330" height="140" rx="14" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <text x="344" y="262" font-family="ui-monospace,monospace" font-size="11" fill="var(--muted)">PROCESSOR</text>
+      <rect x="350" y="276" width="140" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="420" y="308" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Control Unit</text>
+      <text x="420" y="328" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="ui-monospace,monospace">coordinates</text>
+      <rect x="502" y="276" width="140" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="572" y="304" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Arithmetic</text>
+      <text x="572" y="322" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="ui-sans-serif,system-ui">Logic Unit</text>
+      <text x="572" y="340" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="ui-monospace,monospace">(ALU)</text>
+      <line x1="420" y1="276" x2="420" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+      <line x1="572" y1="276" x2="572" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
+    </svg>
+    <figcaption>
+      رسم من الشريحة 3 (أعيد رسمه) — المعالج جواه Control Unit و ALU، وكل الوحدات بتتبادل البيانات على الـ Bus.
+      <span class="en">Redrawn from slide 3 — the processor holds the Control Unit and the ALU, and the units exchange data over the Bus.</span>
+    </figcaption>
+  </figure>
+
+  <ul class="points">
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Input Unit</span> بتستقبل الإدخال من المستخدم، وتترجمه، وتبعته للمعالج. أمثلة: keyboard، joystick، microphone، mouse.</p>
+        <p class="en">The Input Unit accepts input from users, translates it, and transmits it to the processor. Examples: keyboard, joystick, microphone, mouse.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Output Unit</span> بتعرض المعلومات اللي اتشغّلت للعالم برّه. أمثلة: monitors، printers (2D و3D)، speakers، projectors.</p>
+        <p class="en">The Output Unit displays processed information to the outside world. Examples: monitors, printers (2D and 3D), speakers, projectors.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Arithmetic and Logic Unit (ALU)</span> بتحسب التعابير الحسابية والمنطقية. بتقرأ المعاملات (operands) من الذاكرة، وتعمل العملية، وتخزّن الناتج في الذاكرة.</p>
+        <p class="en">The Arithmetic and Logic Unit calculates arithmetic and logical expressions. It reads the operands from memory, performs the operation, and stores the resultant value in memory.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Memory Unit</span> بتخزّن البرامج والبيانات. ليها نوعين: <span class="term">primary</span> و <span class="term">secondary</span>.</p>
+        <p class="en">The Memory Unit stores programs and data (two classes: primary and secondary).</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Control Unit</span> بتنسّق عمل كل الوحدات التانية. هي «nerve center» اللي بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.</p>
+        <p class="en">The Control Unit coordinates the operation of all other units. It is the nerve center that sends control signals to all units and senses their status.</p>
+      </div>
+    </li>
+    <li>
+      <div class="bi">
+        <p class="ar"><span class="k">Software program</span> هو سلسلة من التعليمات (sequence of instructions). الكمبيوتر بينفّذ مجموعة محددة من التعليمات، <b>واحدة في المرة</b>.</p>
+        <p class="en">A software program is a sequence of instructions. A computer can perform a specific set of instructions, one at a time.</p>
+      </div>
+    </li>
+  </ul>
+
+  <h4>القدرات الخمسة اللي بيعملها الكمبيوتر · The five things it can do</h4>
+  <table class="tbl">
+    <thead><tr><th>التعليمة</th><th>Instruction</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td>Get input</td><td class="ltr">keyboard → memory</td><td>تاخد إدخال</td></tr>
+      <tr><td>Display output</td><td class="ltr">memory → screen</td><td>تعرض ناتج</td></tr>
+      <tr><td>Compute an arithmetic expression</td><td class="ltr">* , / , + , -</td><td>تحسب تعبير حسابي</td></tr>
+      <tr><td>Compute a logical expression and branch</td><td class="ltr">if / decision</td><td>تقرر وتختار مسار</td></tr>
+      <tr><td>Repeat instructions</td><td class="ltr">loop</td><td>تكرر تعليمات</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">أشهر غلطة: خلط <b>Control Unit</b> بـ <b>ALU</b>. الـ ALU هي اللي «بتحسب»، والـ Control Unit هي اللي «بتنسّق وتبعت إشارات». كمان الذاكرة بتخزّن <b>البرامج</b> مش البيانات بس.</p>
+      <p class="en">The classic mix-up: Control Unit vs ALU. The ALU does the calculating; the Control Unit coordinates and sends control signals. Also, memory stores programs as well as data.</p>
+    </div>
+  </div>
+  <div class="callout deck">
+    <div class="ct"><span class="ico">◇</span> ملاحظة على الشرائح</div>
+    <div class="bi">
+      <p class="ar">الشريحة 5 كاتبة العمليات الحسابية كـ <span class="term">(*, /, +, -)</span> من غير <span class="term">**</span> و <span class="term">//</span>، مع إن الشريحة 30 بتضيفهم. القايمة هنا زي ما هي في الشريحة 5 بالظبط.</p>
+      <p class="en">Slide 5 lists the arithmetic operations as (*, /, +, -) without ** or //, although slide 30 adds them. The list here is reproduced exactly as slide 5 has it.</p>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 2 -->
+<article class="sec" id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <div>
+      <h2>إزاي تكتب برنامج؟ الخوارزميات</h2>
+      <p class="h-en">How to write a program? Algorithms</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 6–16</p>
+
+  <h4>١. المطبخ: الوصفة = خوارزمية · The kitchen analogy</h4>
+  <p class="bi">
+    <span class="ar">الشرائح بتبدأ من وصفة أومليت عشان توضّح إن الخوارزمية سلسلة خطوات ليها ترتيب، والترتيب مش تفصيلة.</span>
+    <span class="en">The deck starts from an omelette recipe to show that an algorithm is an ordered sequence of steps, and the order is not a detail.</span>
+  </p>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 7 · omelette recipe</span></div>
+    <pre><code>1. Break 2 eggs in the bowl
+2. Put grains of salt in the bowl
+3. Mix together in the bowl
+4. Pour in a hot pan</code></pre>
+  </div>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><b>المشترك بين الوصفة والخوارزمية:</b> سلسلة خطوات، ولها ترتيب. تنفيذ الخطوة 3 معناه إن الخطوتين 1 و2 خلصوا.</p>
+      <p class="en">Common between recipes and algorithms: a sequence of steps, and it has an order. Performing step 3 means steps 1 and 2 are complete.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar">تغيير الترتيب <b>ممكن</b> يخرّب الوصفة — الشرائح بتقول <span class="term">MAY</span> مش <span class="term">always</span>. اللي بيحدد الترتيب هو <b>الاعتماديات</b> (dependencies): كل خطوة بتبني على اللي قبلها.</p>
+      <p class="en">Changing the order MAY ruin it — the deck says MAY, not always. What determines the order is dependencies: each step builds on the previous ones.</p>
+    </div></li>
+  </ul>
+
+  <h4>٢. while و for من المطبخ · Loops, from the kitchen</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 8 · while loop</span></div>
+    <pre><code>1. Break 2 eggs in the bowl
+2. Put grains of salt in the bowl
+3. While not well mixed:
+       i. Mix together in the bowl
+4. Pour in a hot pan</code></pre>
+    <div class="code-out">The condition that must remain valid for a while loop to keep iterating</div>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 9 · for loop</span></div>
+    <pre><code>1. Repeat 5 times:
+      i.  Break 2 eggs in the bowl
+      ii. Put grains of salt in the bowl
+      iii.While not well mixed:
+             a. Mix together in the bowl
+      iv. Pour in a hot pan</code></pre>
+    <div class="code-out">Count (number of iterations) — a for loop repeats a known number of times</div>
+  </div>
+  <div class="callout note">
+    <div class="ct"><span class="ico">◆</span> الفرق في سطر</div>
+    <div class="bi">
+      <p class="ar"><span class="term">while</span> بتكرر طول ما شرط صح، و<span class="term">for</span> بتكرر عدد معروف من المرات. الشريحة بتوضّح الفكرتين بالمطبخ، ومابتكتبش كود Python ليهم في المحاضرة دي.</p>
+      <p class="en">while repeats as long as a condition is valid; for repeats a known number of times. The deck shows both ideas through cooking and does not write Python code for them in this lecture.</p>
+    </div>
+  </div>
+
+  <h4>٣. الخطوات الأربعة لكتابة برنامج · The four steps</h4>
+  <ol class="points" style="list-style:none;counter-reset:st">
+    <li><div class="bi">
+      <p class="ar"><b>1) اقرأ المشكلة وحدد:</b> الـ input ومداه (range)، والـ output، والعلاقة بينهم (إزاي تحسب الـ output) — دي خطوة الفهم.</p>
+      <p class="en">1) Read the problem statement and identify: the input and its range, the output, and the relationship between input and output (how to compute the output) — comprehension.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>2) اكتب أفكارك كسلسلة خطوات</b> — دي الـ <span class="term">Algorithm</span>.</p>
+      <p class="en">2) Write your thoughts as a sequence of steps — the Algorithm.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>3) حوّل الخطوات لكود</b> — ده الـ <span class="term">Program</span>.</p>
+      <p class="en">3) Convert these steps to code — the Program.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>4) اختبر الكود</b> وقارن نتيجته بنتيجة بشر — الـ <span class="term">Testing</span>.</p>
+      <p class="en">4) Test your code and compare your program's result against a human result — Testing.</p>
+    </div></li>
+  </ol>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">أكبر قفزة بيعملها الطلبة: من المشكلة للكود على طول. الخطوة 2 (الخوارزمية) هي اللي بتمنعك تكتب كود بتحاول تصلّحه بعدين. وكمان الاختبار مش «شغّلته واشتغل» — الاختبار مقارنة بنتيجة بشر متوقعة.</p>
+      <p class="en">The usual leap: problem → code directly. Step 2 (the algorithm) is what stops you writing code you then have to debug. And testing is not "it ran" — it is comparing against an expected human result.</p>
+    </div>
+  </div>
+
+  <h4>٤. الخوارزمية: من الرياضيات للكمبيوتر · Definition and history</h4>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><b>تعريف غير رسمي:</b> الخوارزمية مجموعة خطوات بتوصف إزاي تتعمل مهمة.</p>
+      <p class="en">Informal definition: an algorithm is a set of steps that describes how a task can be performed.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>الاسم:</b> جاي من محمد بن موسى <b>الخوارزمي</b>، من أول مديري <b>بيت الحكمة</b> في بغداد، القرن التاسع الميلادي.</p>
+      <p class="en">The word comes from Muḥammad ibn Musa al-Khwarizmi, one of the first Directors of the House of Wisdom in Baghdad (9th century).</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>بدأ كموضوع في الرياضيات:</b> الهدف كان مجموعة directions واحدة توصف إزاي كل مسائل نوع معيّن تتحل.</p>
+      <p class="en">It began as a subject in mathematics: the goal was a single set of directions describing how all problems of a particular type could be solved.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>اقتباس الشرائح (Brookshear):</b> «لو مفيش خوارزمية لحل مشكلة، يبقى حل المشكلة دي خارج قدرات الأجهزة.»</p>
+      <p class="en">Quoted from the deck (Brookshear, <i>Computer Science: an overview</i>): "If no algorithm exists for solving a problem, then the solution of that problem lies beyond the capabilities of machines."</p>
+    </div></li>
+  </ul>
+
+  <h4>٥. التعريف الرسمي — وثلاث كلمات امتحان · The formal definition</h4>
+  <p class="bi">
+    <span class="ar">الخوارزمية هي <b>ordered</b> و<b>executable</b> و<b>terminating</b>: خطوات مرتّبة، قابلة للتنفيذ، وعملية بتنتهي. والشرائح بتضيف استثناءات مهمة لكل صفة.</span>
+    <span class="en">An algorithm is an ordered set of executable steps that defines a terminating process: ordered, executable, terminating. The deck adds an important exception to each.</span>
+  </p>
+  <table class="tbl">
+    <thead><tr><th>الصفة</th><th>المعنى</th><th>الاستثناء اللي في الشرائح</th></tr></thead>
+    <tbody>
+      <tr><td>Ordered</td><td>الخطوات بتتنفذ بالتسلسل</td><td>الخوارزميات المتوازية (parallel) ليها أكتر من مسار تنفيذ، والـ nondeterministic مش بتلتزم</td></tr>
+      <tr><td>Executable</td><td>خطوة ممكن تتعمل فعلاً</td><td>«اعمل ليستة بكل الأعداد الصحيحة الموجبة» — مش executable</td></tr>
+      <tr><td>Terminating</td><td>التنفيذ لازم يوصل لنهاية</td><td>فيه عمليات مالهاش نهاية وليها معنى، زي متابعة العلامات الحيوية لمريض</td></tr>
+    </tbody>
+  </table>
+
+  <h4>٦. إزاي نكتب الخوارزمية: Pseudocode و Flowchart</h4>
+  <ul class="points">
+    <li><div class="bi">
+      <p class="ar"><b>Pseudocode:</b> نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، أقل رسمية من لغة البرمجة الهدف، وأسهل وأوضح.</p>
+      <p class="en">Pseudocode: an intuitive notational system in which ideas can be expressed informally — less formal than the target programming language, flexible, less complex and easy to understand.</p>
+    </div></li>
+    <li><div class="bi">
+      <p class="ar"><b>Flowchart:</b> تمثيل رسومي (graphical) للخوارزمية، بيوضّح الانتقالات ومسارات التنفيذ.</p>
+      <p class="en">Flowchart: a graphical representation of an algorithm; a simple way to visualize transitions and analyze the execution paths.</p>
+    </div></li>
+  </ul>
+  <div class="callout deck">
+    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="bi">
+      <p class="ar">الشريحة 13 بتعرّف الـ Flowchart وبس — مفيش ولا flowchart واحد مرسوم في المحاضرة كلها. الموقع مش هيخترع رموز من برّه؛ اللي عايز flowchart يرسمه من الـ pseudocode اللي في الشرائح.</p>
+      <p class="en">Slide 13 defines a flowchart and stops there — the deck never draws one. This site does not invent symbol conventions from outside; you can draw one from the pseudocode the deck gives.</p>
+    </div>
+  </div>
+
+  <h4>٧. ثلاث أمثلة pseudocode · Three worked examples</h4>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 14 · area of a circle</span></div>
+    <pre><code>Step 1: Get Radius from user
+Step 2: Set Pi = 3.14
+Step 3: Calculate Area = Pi * Radius * Radius
+Step 4: Print Area</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 15 · Fahrenheit to Celsius</span></div>
+    <pre><code>T(°C) = (T(°F) - 32) × 5/9
+
+Step 1: Get Temp in Fahrenheit (F) from user
+Step 2: Calculate C = 5/9 * (F-32)
+Step 3: Print C</code></pre>
+  </div>
+  <div class="code">
+    <div class="code-bar"><span class="dot"></span><span class="name">slide 16 · X² and X³</span></div>
+    <pre><code>Step 1: Get X from user
+Step 2: Set XSquare = X * X
+Step 3: Set XCube = XSquare * X
+Step 4: Print XSquare, XCube</code></pre>
+  </div>
+  <div class="callout trap">
+    <div class="ct"><span class="ico">⚠</span> المصيدة</div>
+    <div class="bi">
+      <p class="ar">في مثال X² و X³، الخطوة 3 بتستخدم <span class="term">XSquare</span> اللي اتعمل في الخطوة 2 — لو عكستهم، الخطوة هتستخدم حاجة لسه مش موجودة. ده بالظبط معنى dependencies اللي في شريحة 7.</p>
+      <p class="en">In the X²/X³ example, step 3 uses XSquare from step 2 — swap them and a step uses something that does not exist yet. This is exactly the dependency idea from slide 7.</p>
+    </div>
+  </div>
+</article>
