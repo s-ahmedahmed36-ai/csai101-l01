@@ -117,7 +117,9 @@
       wrap.className = 'vx-beat';
       if(b.head){
         const h = document.createElement('div');
-        h.className = 'vx-h'; h.textContent = b.head.textContent.trim();
+        h.className = 'vx-h';
+        const raw = b.head.textContent.trim(), bits = raw.split(/\s*·\s*/);
+        h.innerHTML = '<span class="h-ar">' + bits[0] + '</span>' + (bits[1] ? '<span class="h-en">' + bits.slice(1).join(' · ') + '</span>' : '');
         wrap.appendChild(h);
       }
       const items = ii < 0 ? b.items : [b.items[ii]];
