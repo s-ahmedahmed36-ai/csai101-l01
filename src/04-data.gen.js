@@ -79,7 +79,7 @@ const QUESTIONS = [
    "Input Unit"
   ],
   "a": 0,
-  "why": "الشريحة 4 بتسمي الـ Control Unit «nerve center»: بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.|Slide 4 calls the Control Unit the nerve center that sends control signals to all units and senses their status."
+  "why": "بتسمي الـ Control Unit «nerve center»: بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.|calls the Control Unit the nerve center that sends control signals to all units and senses their status."
  },
  {
   "id": "q2",
@@ -95,7 +95,7 @@ const QUESTIONS = [
    "بتعرض المعلومات للعالم الخارجي|It displays processed information to the outside world."
   ],
   "a": 0,
-  "why": "ده نص تعريف الشريحة 4 للـ ALU بالحرف.|This is slide 4's definition of the ALU word for word."
+  "why": "ده نص تعريف للـ ALU بالحرف.|This is 's definition of the ALU word for word."
  },
  {
   "id": "q3",
@@ -111,7 +111,7 @@ const QUESTIONS = [
    "Control Unit"
   ],
   "a": 0,
-  "why": "الشريحة 4 بتديهم كأمثلة على الـ Input Unit، اللي بيستقبل الإدخال ويترجمه ويبعته للمعالج.|Slide 4 gives them as examples of the Input Unit, which accepts input, translates it, and transmits it to the processor."
+  "why": "بتديهم كأمثلة على الـ Input Unit، اللي بيستقبل الإدخال ويترجمه ويبعته للمعالج.|gives them as examples of the Input Unit, which accepts input, translates it, and transmits it to the processor."
  },
  {
   "id": "q4",
@@ -127,7 +127,7 @@ const QUESTIONS = [
    "Memory Unit"
   ],
   "a": 0,
-  "why": "دي أمثلة الشريحة 4 على الـ Output Unit اللي بيعرض المعلومات للعالم برّه.|These are slide 4's examples of the Output Unit, which displays processed information to the outside world."
+  "why": "دي أمثلة على الـ Output Unit اللي بيعرض المعلومات للعالم برّه.|These are 's examples of the Output Unit, which displays processed information to the outside world."
  },
  {
   "id": "q5",
@@ -143,15 +143,15 @@ const QUESTIONS = [
    "بتترجم الإدخال للمعالج|It translates input for the processor."
   ],
   "a": 0,
-  "why": "الشريحة 4: «Memory Unit: stores programs and data». البرامج نفسها بتتخزن، مش البيانات بس.|Slide 4: \"Memory Unit: stores programs and data.\" The programs themselves are stored, not just data."
+  "why": "«Memory Unit: stores programs and data». البرامج نفسها بتتخزن، مش البيانات بس.|\"Memory Unit: stores programs and data.\" The programs themselves are stored, not just data."
  },
  {
   "id": "q6",
   "s": "s1",
   "t": "recall",
   "slide": 4,
-  "ar": "الذاكرة بتتقسم لكام فئة حسب الشريحة 4، وإيه هما؟",
-  "en": "According to slide 4, memory has how many classes, and what are they?",
+  "ar": "الذاكرة بتتقسم لكام فئة حسب ، وإيه هما؟",
+  "en": "According to , memory has how many classes, and what are they?",
   "o": [
    "فئتين: primary و secondary|Two classes: primary and secondary.",
    "فئتين: input و output|Two classes: input and output.",
@@ -159,15 +159,15 @@ const QUESTIONS = [
    "فئة واحدة بس|One class only."
   ],
   "a": 0,
-  "why": "الشريحة بتقول «two classes primary and secondary» — وبس، من غير تفاصيل زيادة.|The slide says \"two classes primary and secondary\" — and nothing more about them."
+  "why": "بتقول «two classes primary and secondary» — وبس، من غير تفاصيل زيادة.|The slide says \"two classes primary and secondary\" — and nothing more about them."
  },
  {
   "id": "q7",
   "s": "s1",
   "t": "recall",
   "slide": 3,
-  "ar": "في رسم الشريحة 3، إيه اللي جوه الـ Processor؟",
-  "en": "In the slide 3 diagram, what is inside the Processor?",
+  "ar": "في رسم ، إيه اللي جوه الـ Processor؟",
+  "en": "In , what is inside the Processor?",
   "o": [
    "Control Unit و Arithmetic Logic Unit|The Control Unit and the Arithmetic Logic Unit.",
    "Memory Unit و Bus|The Memory Unit and the Bus.",
@@ -182,8 +182,8 @@ const QUESTIONS = [
   "s": "s1",
   "t": "recall",
   "slide": 3,
-  "ar": "في رسم الشريحة 3، كل الوحدات متوصلة بإيه؟",
-  "en": "In the slide 3 diagram, what are all the units connected to?",
+  "ar": "في رسم ، كل الوحدات متوصلة بإيه؟",
+  "en": "In , what are all the units connected to?",
   "o": [
    "الـ Bus",
    "الـ ALU",
@@ -191,15 +191,15 @@ const QUESTIONS = [
    "الـ Memory Unit"
   ],
   "a": 0,
-  "why": "الرسم بيرسم شريط أفقي اسمه Bus، وكل الوحدات ليها سهم عليه. الشريحة 4 مابتعرّفش الـ Bus في النص، الرسم هو اللي بيوضّحه.|The diagram draws a horizontal bar labelled Bus with an arrow to it from every unit. Slide 4 does not define the Bus in text; the diagram is what shows it."
+  "why": "الرسم بيرسم شريط أفقي اسمه Bus، وكل الوحدات ليها سهم عليه. مابتعرّفش الـ Bus في النص، الرسم هو اللي بيوضّحه.|The diagram draws a horizontal bar labelled Bus with an arrow to it from every unit. does not define the Bus in text; the diagram is what shows it."
  },
  {
   "id": "q9",
   "s": "s1",
   "t": "recall",
   "slide": 5,
-  "ar": "إيه تعريف الـ software program في الشريحة 5؟",
-  "en": "How does slide 5 define a software program?",
+  "ar": "إيه تعريف الـ software program ؟",
+  "en": "How does define a software program?",
   "o": [
    "سلسلة من التعليمات|A sequence of instructions.",
    "مجموعة أجهزة متوصلة ببعض|A set of connected devices.",
@@ -223,15 +223,15 @@ const QUESTIONS = [
    "كل التعليمات مع بعض|All of them together."
   ],
   "a": 0,
-  "why": "الشريحة 5: «A computer can perform a specific set of instructions, one at a time».|Slide 5: \"A computer can perform a specific set of instructions, one at a time.\""
+  "why": "«A computer can perform a specific set of instructions, one at a time».|\"A computer can perform a specific set of instructions, one at a time.\""
  },
  {
   "id": "q11",
   "s": "s1",
   "t": "recall",
   "slide": 5,
-  "ar": "إيه اللي مش من القدرات الخمسة اللي عدّدتها الشريحة 5؟",
-  "en": "Which of these is NOT one of the five capabilities listed on slide 5?",
+  "ar": "إيه اللي مش من القدرات الخمسة اللي عدّدتها ؟",
+  "en": "Which of these is NOT one of the five capabilities listed ?",
   "o": [
    "تحميل فيديو من الإنترنت|Downloading a video from the internet.",
    "Get input",
@@ -239,7 +239,7 @@ const QUESTIONS = [
    "Repeat instructions"
   ],
   "a": 0,
-  "why": "القايمة في الشريحة 5: get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions. مفيش تحميل من الإنترنت.|Slide 5's list is: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions. Downloading is not on it."
+  "why": "القايمة : get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions. مفيش تحميل من الإنترنت.|'s list is: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions. Downloading is not on it."
  },
  {
   "id": "q12",
@@ -271,7 +271,7 @@ const QUESTIONS = [
    "Memory Unit"
   ],
   "a": 0,
-  "why": "ده نص تعريف الشريحة 4 للـ Input Unit.|That is slide 4's definition of the Input Unit."
+  "why": "ده نص تعريف للـ Input Unit.|That is 's definition of the Input Unit."
  },
  {
   "id": "q14",
@@ -287,15 +287,15 @@ const QUESTIONS = [
    "Memory Unit"
   ],
   "a": 0,
-  "why": "الشريحة 4: «Output Unit: display processed information to the outside world».|Slide 4: \"Output Unit: display processed information to the outside world.\""
+  "why": "«Output Unit: display processed information to the outside world».|\"Output Unit: display processed information to the outside world.\""
  },
  {
   "id": "q15",
   "s": "s1",
   "t": "combined",
   "slide": 5,
-  "ar": "برنامج بياخد ٣ أرقام من المستخدم ويطبع أكبرهم — محتاج أنهي قدرات من قايمة الشريحة 5؟",
-  "en": "A program that reads three numbers from the user and prints the largest needs which capabilities from slide 5's list?",
+  "ar": "برنامج بياخد ٣ أرقام من المستخدم ويطبع أكبرهم — محتاج أنهي قدرات من قايمة ؟",
+  "en": "A program that reads three numbers from the user and prints the largest needs which capabilities 's list?",
   "o": [
    "Get input، و compute a logical expression and branch، و display output|Get input, compute a logical expression and branch, and display output.",
    "Compute an arithmetic expression بس|Compute an arithmetic expression only.",
@@ -319,7 +319,7 @@ const QUESTIONS = [
    "هي جزء من الـ ALU|It is part of the ALU."
   ],
   "a": 0,
-  "why": "الشريحة 4 بتقول «stores programs and data». والذاكرة وحدة مستقلة، مش جزء من الـ ALU.|Slide 4 says \"stores programs and data\". Memory is its own unit, not part of the ALU."
+  "why": "بتقول «stores programs and data». والذاكرة وحدة مستقلة، مش جزء من الـ ALU.|says \"stores programs and data\". Memory is its own unit, not part of the ALU."
  },
  {
   "id": "q17",
@@ -335,7 +335,7 @@ const QUESTIONS = [
    "اختبر ← اكتب الكود ← اقرأ المشكلة ← اكتب الخطوات|Test → write code → read the problem → write the steps."
   ],
   "a": 0,
-  "why": "الشريحة 10 بترقّمهم: 1) افهم المشكلة، 2) algorithm، 3) program، 4) testing.|Slide 10 numbers them: 1) understand the problem, 2) algorithm, 3) program, 4) testing."
+  "why": "بترقّمهم: 1) افهم المشكلة، 2) algorithm، 3) program، 4) testing.|numbers them: 1) understand the problem, 2) algorithm, 3) program, 4) testing."
  },
  {
   "id": "q18",
@@ -351,7 +351,7 @@ const QUESTIONS = [
    "عدد الأسطر في الكود|The number of lines in the code."
   ],
   "a": 0,
-  "why": "الشريحة 10: input و range، و output، والعلاقة (how to compute the output) اللي هي خطوة الفهم.|Slide 10: the input and its range, the output, and the relationship (how to compute the output) — comprehension."
+  "why": "input و range، و output، والعلاقة (how to compute the output) اللي هي خطوة الفهم.|the input and its range, the output, and the relationship (how to compute the output) — comprehension."
  },
  {
   "id": "q19",
@@ -367,7 +367,7 @@ const QUESTIONS = [
    "الأولى: اقرأ المشكلة|Step 1: read the problem."
   ],
   "a": 0,
-  "why": "الشريحة بتحط [Algorithm] جنب الخطوة 2.|The slide puts [Algorithm] next to step 2."
+  "why": "بتحط [Algorithm] جنب الخطوة 2.|The slide puts [Algorithm] next to step 2."
  },
  {
   "id": "q20",
@@ -383,7 +383,7 @@ const QUESTIONS = [
    "الأولى: اقرأ المشكلة|Step 1: read the problem."
   ],
   "a": 0,
-  "why": "الشريحة بتحط [Program] جنب الخطوة 3.|The slide puts [Program] next to step 3."
+  "why": "بتحط [Program] جنب الخطوة 3.|The slide puts [Program] next to step 3."
  },
  {
   "id": "q21",
@@ -399,7 +399,7 @@ const QUESTIONS = [
    "تخلي حد تاني يكتبه|Have someone else write it."
   ],
   "a": 0,
-  "why": "الشريحة 10: «compare your program result against a human result» — مش مجرد إنه اشتغل.|Slide 10: \"compare your program result against a human result\" — not merely that it ran."
+  "why": "«compare your program result against a human result» — مش مجرد إنه اشتغل.|\"compare your program result against a human result\" — not merely that it ran."
  },
  {
   "id": "q22",
@@ -431,15 +431,15 @@ const QUESTIONS = [
    "الخوارزمي، القاهرة، القرن الحداشر|al-Khwarizmi, Cairo, 11th century."
   ],
   "a": 0,
-  "why": "الشريحة 11: الخوارزمي، من أول مديري بيت الحكمة، بغداد، القرن التاسع.|Slide 11: al-Khwarizmi, one of the first Directors of the House of Wisdom, Baghdad, 9th century."
+  "why": "الخوارزمي، من أول مديري بيت الحكمة، بغداد، القرن التاسع.|al-Khwarizmi, one of the first Directors of the House of Wisdom, Baghdad, 9th century."
  },
  {
   "id": "q24",
   "s": "s2",
   "t": "recall",
   "slide": 11,
-  "ar": "التعريف غير الرسمي للخوارزمية في الشريحة 11 هو:",
-  "en": "The informal definition of an algorithm on slide 11 is:",
+  "ar": "التعريف غير الرسمي للخوارزمية هو:",
+  "en": "The informal definition of an algorithm is:",
   "o": [
    "مجموعة خطوات بتوصف إزاي تتعمل مهمة|A set of steps that describes how a task can be performed.",
    "برنامج مكتوب بلغة Python|A program written in Python.",
@@ -447,7 +447,7 @@ const QUESTIONS = [
    "قاعدة بيانات فيها النتائج|A database holding the results."
   ],
   "a": 0,
-  "why": "ده نص الشريحة: «a set of steps that describes how a task can be performed».|The slide says: \"a set of steps that describes how a task can be performed.\""
+  "why": "ده نص : «a set of steps that describes how a task can be performed».|The slide says: \"a set of steps that describes how a task can be performed.\""
  },
  {
   "id": "q25",
@@ -463,7 +463,7 @@ const QUESTIONS = [
    "الخوارزمية لازم تكون بلغة برمجة|An algorithm must be in a programming language."
   ],
   "a": 0,
-  "why": "الشريحة بتقول إن الخوارزمية شرط: من غيرها مفيش حل على الآلة. الجملة من كتاب Brookshear اللي الشرائح بتستشهد بيه.|The slide makes the algorithm a precondition: without one there is no machine solution. The line comes from Brookshear, which the slide cites."
+  "why": "بتقول إن الخوارزمية شرط: من غيرها مفيش حل على الآلة. الجملة من كتاب Brookshear اللي بتستشهد بيه.|The slide makes the algorithm a precondition: without one there is no machine solution. The line comes from Brookshear, which the slide cites."
  },
  {
   "id": "q26",
@@ -479,7 +479,7 @@ const QUESTIONS = [
    "Readable و Short و Simple|Readable, Short, Simple."
   ],
   "a": 0,
-  "why": "الشريحة 12: «an ordered set of executable steps that defines a terminating process».|Slide 12: \"an ordered set of executable steps that defines a terminating process.\""
+  "why": "«an ordered set of executable steps that defines a terminating process».|\"an ordered set of executable steps that defines a terminating process.\""
  },
  {
   "id": "q27",
@@ -495,15 +495,15 @@ const QUESTIONS = [
    "الخطوات اختيارية|The steps are optional."
   ],
   "a": 0,
-  "why": "الشريحة 12: «Steps are executed in a sequence» — وبتذكر إن الخوارزميات المتوازية ليها أكتر من مسار تنفيذ.|Slide 12: \"Steps are executed in a sequence\" — noting that parallel algorithms may have more than one execution path."
+  "why": "«Steps are executed in a sequence» — وبتذكر إن الخوارزميات المتوازية ليها أكتر من مسار تنفيذ.|\"Steps are executed in a sequence\" — noting that parallel algorithms may have more than one execution path."
  },
  {
   "id": "q28",
   "s": "s2",
   "t": "recall",
   "slide": 12,
-  "ar": "أنهي مثال من الشريحة 12 بيوضّح خطوة مش Executable؟",
-  "en": "Which example from slide 12 shows a step that is not executable?",
+  "ar": "أنهي مثال بيوضّح خطوة مش Executable؟",
+  "en": "Which example shows a step that is not executable?",
   "o": [
    "اعمل ليستة بكل الأعداد الصحيحة الموجبة|Make a list of all the positive integers.",
    "اقرأ نصف القطر من المستخدم|Get the radius from the user.",
@@ -511,14 +511,14 @@ const QUESTIONS = [
    "اطبع المساحة|Print Area."
   ],
   "a": 0,
-  "why": "الشريحة 12 بتحط السؤال ده تحت «Executable» — الليستة دي مالهاش نهاية، فمش خطوة تتعمل.|Slide 12 puts this question under \"Executable\" — that list never ends, so it is not a step that can be done."
+  "why": "بتحط السؤال ده تحت «Executable» — الليستة دي مالهاش نهاية، فمش خطوة تتعمل.|puts this question under \"Executable\" — that list never ends, so it is not a step that can be done."
  },
  {
   "id": "q29",
   "s": "s2",
   "t": "recall",
   "slide": 12,
-  "ar": "الشرائح بتذكر استثناء لإيه في صفة «Terminating»؟",
+  "ar": "بتذكر استثناء لإيه في صفة «Terminating»؟",
   "en": "What exception does the deck give for \"terminating\"?",
   "o": [
    "عمليات مفيدة مالهاش نهاية زي متابعة العلامات الحيوية لمريض|Meaningful non-terminating processes such as monitoring a patient's vital signs.",
@@ -527,7 +527,7 @@ const QUESTIONS = [
    "البرامج اللي بتطبع كتير|Programs that print a lot."
   ],
   "a": 0,
-  "why": "الشريحة 12: «some meaningful non-terminating processes such as monitoring the vital signs of a patient».|Slide 12: \"some meaningful non-terminating processes such as monitoring the vital signs of a patient.\""
+  "why": "«some meaningful non-terminating processes such as monitoring the vital signs of a patient».|\"some meaningful non-terminating processes such as monitoring the vital signs of a patient.\""
  },
  {
   "id": "q30",
@@ -543,7 +543,7 @@ const QUESTIONS = [
    "مبتنتهيش أبداً|They never terminate."
   ],
   "a": 0,
-  "why": "الشريحة 12 بين قوسين: «In parallel algorithms, we may have more than one execution path».|Slide 12 in parentheses: \"In parallel algorithms, we may have more than one execution path.\""
+  "why": "بين قوسين: «In parallel algorithms, we may have more than one execution path».|in parentheses: \"In parallel algorithms, we may have more than one execution path.\""
  },
  {
   "id": "q31",
@@ -559,15 +559,15 @@ const QUESTIONS = [
    "مبتنفعش تبقى خوارزمية|Cannot be algorithms at all."
   ],
   "a": 0,
-  "why": "الشريحة 12: «Some algorithms (nondeterministic algorithms) do not conform to this restriction».|Slide 12: \"Some algorithms (nondeterministic algorithms) do not conform to this restriction.\""
+  "why": "«Some algorithms (nondeterministic algorithms) do not conform to this restriction».|\"Some algorithms (nondeterministic algorithms) do not conform to this restriction.\""
  },
  {
   "id": "q32",
   "s": "s2",
   "t": "recall",
   "slide": 13,
-  "ar": "إيه وصف الـ Pseudocode في الشريحة 13؟",
-  "en": "How does slide 13 describe pseudocode?",
+  "ar": "إيه وصف الـ Pseudocode ؟",
+  "en": "How does describe pseudocode?",
   "o": [
    "نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، وأقل رسمية من لغة البرمجة|An intuitive notational system where ideas are expressed informally; less formal than the target language.",
    "تمثيل رسومي بالأسهم والأشكال|A graphical representation with arrows and shapes.",
@@ -575,15 +575,15 @@ const QUESTIONS = [
    "لغة برمجة رسمية معتمدة|A formal, standardized programming language."
   ],
   "a": 0,
-  "why": "الشريحة 13: intuitive، informal، less formal من اللغة الهدف، وأسهل وأوضح.|Slide 13: intuitive, informal, less formal than the target language, flexible and easy to understand."
+  "why": "intuitive، informal، less formal من اللغة الهدف، وأسهل وأوضح.|intuitive, informal, less formal than the target language, flexible and easy to understand."
  },
  {
   "id": "q33",
   "s": "s2",
   "t": "recall",
   "slide": 13,
-  "ar": "الـ Flowchart في الشريحة 13 هو:",
-  "en": "A flowchart, per slide 13, is:",
+  "ar": "الـ Flowchart هو:",
+  "en": "A flowchart, per , is:",
   "o": [
    "تمثيل رسومي للخوارزمية بيوضّح الانتقالات ومسارات التنفيذ|A graphical representation of an algorithm that shows transitions and execution paths.",
    "طريقة كتابة أفكار بشكل نصي غير رسمي|A way of writing ideas informally as text.",
@@ -591,7 +591,7 @@ const QUESTIONS = [
    "اختصار لـ for loop|Short for a for loop."
   ],
   "a": 0,
-  "why": "الشريحة 13: graphical representation، وبتدي طريقة بسيطة لتصوّر الانتقالات وتحليل مسارات التنفيذ.|Slide 13: a graphical representation that provides a simple way to visualize transitions and analyze execution paths."
+  "why": "graphical representation، وبتدي طريقة بسيطة لتصوّر الانتقالات وتحليل مسارات التنفيذ.|a graphical representation that provides a simple way to visualize transitions and analyze execution paths."
  },
  {
   "id": "q34",
@@ -639,7 +639,7 @@ const QUESTIONS = [
    "C = F * 5/9"
   ],
   "a": 0,
-  "why": "الشريحة 15: T(°C) = (T(°F) - 32) × 5/9، والخطوة 2 بتكتبها C = 5/9 * (F-32).|Slide 15: T(°C) = (T(°F) - 32) × 5/9, and step 2 writes it as C = 5/9 * (F-32)."
+  "why": "T(°C) = (T(°F) - 32) × 5/9، والخطوة 2 بتكتبها C = 5/9 * (F-32).|T(°C) = (T(°F) - 32) × 5/9, and step 2 writes it as C = 5/9 * (F-32)."
  },
  {
   "id": "q37",
@@ -703,7 +703,7 @@ const QUESTIONS = [
    "XCube = XSquare / X"
   ],
   "a": 0,
-  "why": "الشريحة 16: «Step 3: Set XCube = XSquare * X» — بيستخدم ناتج الخطوة اللي قبلها.|Slide 16: \"Step 3: Set XCube = XSquare * X\" — it uses the result of the previous step."
+  "why": "«Step 3: Set XCube = XSquare * X» — بيستخدم ناتج الخطوة اللي قبلها.|\"Step 3: Set XCube = XSquare * X\" — it uses the result of the previous step."
  },
  {
   "id": "q41",
@@ -719,7 +719,7 @@ const QUESTIONS = [
    "X هيبقى نص|X would become a string."
   ],
   "a": 0,
-  "why": "XCube = XSquare * X محتاج XSquare موجود. الاعتماديات هي اللي بتحدد الترتيب (شريحة 7).|XCube = XSquare * X needs XSquare to exist. Dependencies determine the order (slide 7)."
+  "why": "XCube = XSquare * X محتاج XSquare موجود. الاعتماديات هي اللي بتحدد الترتيب (شريحة 7).|XCube = XSquare * X needs XSquare to exist. Dependencies determine the order ()."
  },
  {
   "id": "q42",
@@ -735,14 +735,14 @@ const QUESTIONS = [
    "«grains of salt» — شوية ملح|\"grains of salt\"."
   ],
   "a": 0,
-  "why": "الشريحة 8: «While not well mixed: mix together in the bowl» — والشرط هو اللي بيخلي الـ while تكرر.|Slide 8: \"While not well mixed: mix together in the bowl\" — the condition is what keeps the while iterating."
+  "why": "«While not well mixed: mix together in the bowl» — والشرط هو اللي بيخلي الـ while تكرر.|\"While not well mixed: mix together in the bowl\" — the condition is what keeps the while iterating."
  },
  {
   "id": "q43",
   "s": "s2",
   "t": "recall",
   "slide": 9,
-  "ar": "لو عايز تعمل ٥ أطباق أومليت، الشرائح بتستخدم أنهي نوع تكرار؟",
+  "ar": "لو عايز تعمل ٥ أطباق أومليت، بتستخدم أنهي نوع تكرار؟",
   "en": "To make five omelette plates, which kind of loop does the deck use?",
   "o": [
    "for loop بعدد مرات معروف|A for loop, repeating a known number of times.",
@@ -751,15 +751,15 @@ const QUESTIONS = [
    "دالة جاهزة|A built-in function."
   ],
   "a": 0,
-  "why": "الشريحة 9: «Repeat 5 times» — وده الـ for loop اللي بيتكرر عدد معروف من المرات.|Slide 9: \"Repeat 5 times\" — the for loop, which repeats a known number of times."
+  "why": "«Repeat 5 times» — وده الـ for loop اللي بيتكرر عدد معروف من المرات.|\"Repeat 5 times\" — the for loop, which repeats a known number of times."
  },
  {
   "id": "q44",
   "s": "s2",
   "t": "recall",
   "slide": 7,
-  "ar": "حسب الشريحة 7، تغيير ترتيب خطوات الوصفة:",
-  "en": "According to slide 7, changing the order of a recipe's steps:",
+  "ar": "حسب ، تغيير ترتيب خطوات الوصفة:",
+  "en": "According to , changing the order of a recipe's steps:",
   "o": [
    "ممكن يخرّبها — مش لازم دايماً|May ruin it — not always.",
    "بايظها دايماً|Always ruins it.",
@@ -767,7 +767,7 @@ const QUESTIONS = [
    "بيخليها أسرع|Makes it faster."
   ],
   "a": 0,
-  "why": "الشريحة بتكتب «changing order MAY ruin it» وبتسأل عن أمثلة من غير ما تجزم.|The slide writes \"changing order MAY ruin it\" and asks about examples without asserting an outcome."
+  "why": "بتكتب «changing order MAY ruin it» وبتسأل عن أمثلة من غير ما تجزم.|The slide writes \"changing order MAY ruin it\" and asks about examples without asserting an outcome."
  },
  {
   "id": "q45",
@@ -783,14 +783,14 @@ const QUESTIONS = [
    "عدد الخطوات|The number of steps."
   ],
   "a": 0,
-  "why": "الشريحة 7: «Dependencies (building on previous steps) is the key to determine the order».|Slide 7: \"Dependencies (building on previous steps) is the key to determine the order.\""
+  "why": "«Dependencies (building on previous steps) is the key to determine the order».|\"Dependencies (building on previous steps) is the key to determine the order.\""
  },
  {
   "id": "q46",
   "s": "s2",
   "t": "combined",
   "slide": 7,
-  "ar": "ليه الشريحة بتشبّه الوصفة بالخوارزمية؟",
+  "ar": "ليه بتشبّه الوصفة بالخوارزمية؟",
   "en": "Why does the deck compare a recipe to an algorithm?",
   "o": [
    "لأن الاتنين سلسلة خطوات ليها ترتيب|Because both are a sequence of steps that has an order.",
@@ -799,14 +799,14 @@ const QUESTIONS = [
    "لأن الاتنين مالهمش نهاية|Because neither terminates."
   ],
   "a": 0,
-  "why": "الشريحة 7 بتقول المشترك: sequence of steps، وليه ترتيب، والترتيب بيتحدد بالاعتماديات.|Slide 7 states the common ground: a sequence of steps, with an order, and dependencies determine that order."
+  "why": "بتقول المشترك: sequence of steps، وليه ترتيب، والترتيب بيتحدد بالاعتماديات.|states the common ground: a sequence of steps, with an order, and dependencies determine that order."
  },
  {
   "id": "q47",
   "s": "s3",
   "t": "recall",
   "slide": 17,
-  "ar": "ليه الشرائح بتقول إن السوفتوير بيتبع نفس مفاهيم تقييم التعابير الرياضية؟",
+  "ar": "ليه بتقول إن السوفتوير بيتبع نفس مفاهيم تقييم التعابير الرياضية؟",
   "en": "Why does the deck say software follows the same concepts as evaluating mathematical expressions?",
   "o": [
    "لأن السوفتوير اتطوّر الأول عشان يحل مسائل رياضية|Because software evolved first to serve solving mathematical problems.",
@@ -815,7 +815,7 @@ const QUESTIONS = [
    "لأن كل البرامج بتتكتب بمعادلات|Because all programs are written as equations."
   ],
   "a": 0,
-  "why": "الشريحة 17: «Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions».|Slide 17: \"Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions.\""
+  "why": "«Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions».|\"Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions.\""
  },
  {
   "id": "q48",
@@ -831,7 +831,7 @@ const QUESTIONS = [
    "إنك تطبع القيمة|Printing the value."
   ],
   "a": 0,
-  "why": "الشريحة 17: «Substitution in mathematical expressions works the same way in code» — الاسم بيتشال وقيمته بتتحط مكانه.|Slide 17: \"Substitution in mathematical expressions works the same way in code\" — the name is replaced by its value."
+  "why": "«Substitution in mathematical expressions works the same way in code» — الاسم بيتشال وقيمته بتتحط مكانه.|\"Substitution in mathematical expressions works the same way in code\" — the name is replaced by its value."
  },
  {
   "id": "q49",
@@ -847,7 +847,7 @@ const QUESTIONS = [
    "اللي على الشمال|The leftmost one"
   ],
   "a": 0,
-  "why": "الشريحة 19 بتمشي من جوّه لبرّه: أول حاجة math.sqrt(4) بترجع 2، وبعدها math.exp(2).|Slide 19 works inside-out: first math.sqrt(4) returns 2, then math.exp(2)."
+  "why": "بتمشي من جوّه لبرّه: أول حاجة math.sqrt(4) بترجع 2، وبعدها math.exp(2).|works inside-out: first math.sqrt(4) returns 2, then math.exp(2)."
  },
  {
   "id": "q50",
@@ -863,14 +863,14 @@ const QUESTIONS = [
    "2.0 فقط كنص|2.0 as a string"
   ],
   "a": 0,
-  "why": "الشريحة 19: «Function math.sqrt(4) ... returns back 2».|Slide 19: \"Function math.sqrt(4) ... returns back 2.\""
+  "why": "«Function math.sqrt(4) ... returns back 2».|\"Function math.sqrt(4) ... returns back 2.\""
  },
  {
   "id": "q51",
   "s": "s3",
   "t": "trace",
   "slide": 19,
-  "ar": "<span class=\"term\">math.exp(2)</span> بترجع إيه (زي ما الشريحة بتحسبها)؟",
+  "ar": "<span class=\"term\">math.exp(2)</span> بترجع إيه (زي ما بتحسبها)؟",
   "en": "What does math.exp(2) return, as the slide computes it?",
   "o": [
    "7.38",
@@ -879,7 +879,7 @@ const QUESTIONS = [
    "4"
   ],
   "a": 0,
-  "why": "الشريحة 19: «Function math.exp(2) ... returns back 7.38 which gets assigned to y». و2.7182 هي قيمة e نفسها، مش الناتج.|Slide 19: \"Function math.exp(2) ... returns back 7.38 which gets assigned to y.\" 2.7182 is the value of e itself, not the result."
+  "why": "«Function math.exp(2) ... returns back 7.38 which gets assigned to y». و2.7182 هي قيمة e نفسها، مش الناتج.|\"Function math.exp(2) ... returns back 7.38 which gets assigned to y.\" 2.7182 is the value of e itself, not the result."
  },
  {
   "id": "q52",
@@ -895,7 +895,7 @@ const QUESTIONS = [
    "2"
   ],
   "a": 0,
-  "why": "√4 = 2، و e² = 7.38. الشريحة بتمشي: e^√4 ← e^2 ← 2.7182² ← 7.38.|√4 = 2, and e² = 7.38. The slide goes: e^√4 → e^2 → 2.7182² → 7.38."
+  "why": "√4 = 2، و e² = 7.38. بتمشي: e^√4 ← e^2 ← 2.7182² ← 7.38.|√4 = 2, and e² = 7.38. The slide goes: e^√4 → e^2 → 2.7182² → 7.38."
  },
  {
   "id": "q53",
@@ -911,7 +911,7 @@ const QUESTIONS = [
    "بتعرّف متغير اسمه math|It defines a variable named math."
   ],
   "a": 0,
-  "why": "الشريحة 19: «import the library called math which contains mathematical functions».|Slide 19: \"import the library called math which contains mathematical functions.\""
+  "why": "«import the library called math which contains mathematical functions».|\"import the library called math which contains mathematical functions.\""
  },
  {
   "id": "q54",
@@ -927,7 +927,7 @@ const QUESTIONS = [
    "بيشتغل بس ببطء|It runs, only slower."
   ],
   "a": 0,
-  "why": "الشريحة 19: «Refer to the library before calling any function from inside it» — من غير الاستيراد الاسم math مش موجود.|Slide 19: \"Refer to the library before calling any function from inside it\" — without the import the name math does not exist."
+  "why": "«Refer to the library before calling any function from inside it» — من غير الاستيراد الاسم math مش موجود.|\"Refer to the library before calling any function from inside it\" — without the import the name math does not exist."
  },
  {
   "id": "q55",
@@ -943,7 +943,7 @@ const QUESTIONS = [
    "الأس الطبيعي لـ 10|The natural log of 10."
   ],
   "a": 0,
-  "why": "الشريحة 19 بتعوّض math.exp(2) بـ e² وتساويها 7.38.|Slide 19 substitutes math.exp(2) with e² and evaluates it as 7.38."
+  "why": "بتعوّض math.exp(2) بـ e² وتساويها 7.38.|substitutes math.exp(2) with e² and evaluates it as 7.38."
  },
  {
   "id": "q56",
@@ -998,7 +998,7 @@ const QUESTIONS = [
   "s": "s3",
   "t": "trace",
   "slide": 19,
-  "ar": "تمرين الشريحة: x = 4 و y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). قيمة y؟",
+  "ar": "تمرين : x = 4 و y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). قيمة y؟",
   "en": "The slide's exercise: x = 4 and y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). What is y?",
   "o": [
    "-1.0",
@@ -1062,8 +1062,8 @@ const QUESTIONS = [
   "s": "s3",
   "t": "recall",
   "slide": 19,
-  "ar": "في تتبّع الشريحة 19، الخطوة الأولى إيه؟",
-  "en": "In the slide 19 trace, what is step 1?",
+  "ar": "في تتبّع ، الخطوة الأولى إيه؟",
+  "en": "In trace, what is step 1?",
   "o": [
    "القيمة 4 بتتخصص للمتغير x|4 is assigned to x.",
    "math.sqrt بتتحسب|math.sqrt is evaluated.",
@@ -1071,23 +1071,23 @@ const QUESTIONS = [
    "math بتتستورد|math is imported."
   ],
   "a": 0,
-  "why": "الشريحة: «1. First 4 is assigned to x». التعويض بيبدأ بعد التخصيص.|The slide: \"1. First 4 is assigned to x.\" Substitution starts after assignment."
+  "why": "«1. First 4 is assigned to x». التعويض بيبدأ بعد التخصيص.|The slide: \"1. First 4 is assigned to x.\" Substitution starts after assignment."
  },
  {
   "id": "q64",
   "s": "s3",
   "t": "recall",
   "slide": 18,
-  "ar": "في سطور الشريحة 18: y = e^√4، بعدها y = e^2، بعدها y = 2.7182، بعدها y = 7.38. السطر «y = 2.7182» بيعمل إيه؟",
-  "en": "On slide 18: y = e^√4, then y = e^2, then y = 2.7182, then y = 7.38. What does the line \"y = 2.7182\" do?",
+  "ar": "في سطور : y = e^√4، بعدها y = e^2، بعدها y = 2.7182، بعدها y = 7.38. السطر «y = 2.7182» بيعمل إيه؟",
+  "en": "On : y = e^√4, then y = e^2, then y = 2.7182, then y = 7.38. What does the line \"y = 2.7182\" do?",
   "o": [
    "بيعوّض عن e بقيمتها قبل الحساب|It replaces e with its value before computing.",
    "ده الناتج النهائي|It is the final answer.",
    "بيعرّف متغير جديد اسمه y|It defines a new variable named y.",
-   "ده خطأ في الشريحة|It is an error in the slide."
+   "ده خطأ |It is an error in the slide."
   ],
   "a": 0,
-  "why": "الشريحة بتستبدل e بـ 2.7182 وبعدها بتحسب 2.7182² = 7.38. الناتج النهائي هو 7.38.|The slide replaces e with 2.7182 and then computes 2.7182² = 7.38. The final answer is 7.38."
+  "why": "بتستبدل e بـ 2.7182 وبعدها بتحسب 2.7182² = 7.38. الناتج النهائي هو 7.38.|The slide replaces e with 2.7182 and then computes 2.7182² = 7.38. The final answer is 7.38."
  },
  {
   "id": "q65",
@@ -1103,7 +1103,7 @@ const QUESTIONS = [
    "functions"
   ],
   "a": 0,
-  "why": "الشريحة 20: «Memory is divided into bytes».|Slide 20: \"Memory is divided into bytes.\""
+  "why": "«Memory is divided into bytes».|\"Memory is divided into bytes.\""
  },
  {
   "id": "q66",
@@ -1119,7 +1119,7 @@ const QUESTIONS = [
    "النظام الست عشري فقط|Hexadecimal only."
   ],
   "a": 0,
-  "why": "الشريحة 20: «Each byte has its own address represented by binary numbers».|Slide 20: \"Each byte has its own address represented by binary numbers.\""
+  "why": "«Each byte has its own address represented by binary numbers».|\"Each byte has its own address represented by binary numbers.\""
  },
  {
   "id": "q67",
@@ -1135,7 +1135,7 @@ const QUESTIONS = [
    "2 أو 4|2 or 4."
   ],
   "a": 0,
-  "why": "الشريحة 20: «4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers».|Slide 20: \"4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers.\""
+  "why": "«4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers».|\"4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers.\""
  },
  {
   "id": "q68",
@@ -1151,7 +1151,7 @@ const QUESTIONS = [
    "عنوان بيتكتب بالثنائي|An address written in binary."
   ],
   "a": 0,
-  "why": "الشريحة 21: «Variable: a named space for storing a value».|Slide 21: \"Variable: a named space for storing a value.\""
+  "why": "«Variable: a named space for storing a value».|\"Variable: a named space for storing a value.\""
  },
  {
   "id": "q69",
@@ -1167,7 +1167,7 @@ const QUESTIONS = [
    "أي رمز|Any symbol"
   ],
   "a": 0,
-  "why": "الشريحة 21: «Must start with a letter or _».|Slide 21: \"Must start with a letter or _.\""
+  "why": "«Must start with a letter or _».|\"Must start with a letter or _.\""
  },
  {
   "id": "q70",
@@ -1199,7 +1199,7 @@ const QUESTIONS = [
    "بيتعاملوا كأرقام|Treated as numbers."
   ],
   "a": 0,
-  "why": "الشريحة 21: «Python (as well as most others) is case sensitive (area and Area are different)».|Slide 21: \"Python (as well as most others) is case sensitive (area and Area are different).\""
+  "why": "«Python (as well as most others) is case sensitive (area and Area are different)».|\"Python (as well as most others) is case sensitive (area and Area are different).\""
  },
  {
   "id": "q72",
@@ -1215,15 +1215,15 @@ const QUESTIONS = [
    "فيه حرف كبير|It has an uppercase letter"
   ],
   "a": 0,
-  "why": "الشريحة 21 بتسمح بحروف وأرقام و _ بس. x-y شكله طرح، مش اسم واحد.|Slide 21 allows letters, digits and _ only. x-y reads as a subtraction, not a single name."
+  "why": "بتسمح بحروف وأرقام و _ بس. x-y شكله طرح، مش اسم واحد.|allows letters, digits and _ only. x-y reads as a subtraction, not a single name."
  },
  {
   "id": "q73",
   "s": "s4",
   "t": "recall",
   "slide": 21,
-  "ar": "الشريحة 21 بتقول استخدم أسماء معبّرة وابعد عن إيه؟",
-  "en": "Slide 21 says use meaningful names and avoid what?",
+  "ar": "بتقول استخدم أسماء معبّرة وابعد عن إيه؟",
+  "en": "says use meaningful names and avoid what?",
   "o": [
    "الـ reserved words|Reserved words.",
    "الحروف الكبيرة|Uppercase letters.",
@@ -1295,7 +1295,7 @@ const QUESTIONS = [
    "42 ونوعه str|42, and its type is str."
   ],
   "a": 0,
-  "why": "الشريحة 23: x = 4.0 و y = x * 2 بتطلع 8.0 — الـ float بيفضل float.|Slide 23: x = 4.0 and y = x * 2 gives 8.0 — the float stays a float."
+  "why": "x = 4.0 و y = x * 2 بتطلع 8.0 — الـ float بيفضل float.|x = 4.0 and y = x * 2 gives 8.0 — the float stays a float."
  },
  {
   "id": "q78",
@@ -1327,7 +1327,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "ضرب النص في عدد بيكرره. الشريحة 24 بتعرض x*2 كنص مكرر.|Multiplying a string by a number repeats it. Slide 24 shows x*2 as the repeated string."
+  "why": "ضرب النص في عدد بيكرره. بتعرض x*2 كنص مكرر.|Multiplying a string by a number repeats it. shows x*2 as the repeated string."
  },
  {
   "id": "q80",
@@ -1375,7 +1375,7 @@ const QUESTIONS = [
    "بيطبع 3|It prints 3."
   ],
   "a": 0,
-  "why": "الشريحة 24 بتحط x + 3 كسؤال: جمع نص ورقم من غير تحويل مش بيشتغل — لازم str(3) الأول.|Slide 24 poses x + 3 as a question: adding a string and a number without conversion does not work — you need str(3) first."
+  "why": "بتحط x + 3 كسؤال: جمع نص ورقم من غير تحويل مش بيشتغل — لازم str(3) الأول.|poses x + 3 as a question: adding a string and a number without conversion does not work — you need str(3) first."
  },
  {
   "id": "q83",
@@ -1391,7 +1391,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "الشريحة 25: int('4') بتحوّل النص لعدد صحيح 4.|Slide 25: int('4') converts the string to the integer 4."
+  "why": "int('4') بتحوّل النص لعدد صحيح 4.|int('4') converts the string to the integer 4."
  },
  {
   "id": "q84",
@@ -1407,7 +1407,7 @@ const QUESTIONS = [
    "'4.5'"
   ],
   "a": 0,
-  "why": "الشريحة 25: int(4.5) = 4 — بيقطع الكسر، مش بيقرّب.|Slide 25: int(4.5) = 4 — it truncates, it does not round."
+  "why": "int(4.5) = 4 — بيقطع الكسر، مش بيقرّب.|int(4.5) = 4 — it truncates, it does not round."
  },
  {
   "id": "q85",
@@ -1423,7 +1423,7 @@ const QUESTIONS = [
    "42"
   ],
   "a": 0,
-  "why": "الشريحة 25: float('4.2') = 4.2 كعدد عشري.|Slide 25: float('4.2') = 4.2 as a floating number."
+  "why": "float('4.2') = 4.2 كعدد عشري.|float('4.2') = 4.2 as a floating number."
  },
  {
   "id": "q86",
@@ -1439,7 +1439,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "الشريحة 25: float('4') = 4.0 — بيحوّل لعدد عشري، فبيضيف النقطة.|Slide 25: float('4') = 4.0 — it converts to a floating number, so the decimal point appears."
+  "why": "float('4') = 4.0 — بيحوّل لعدد عشري، فبيضيف النقطة.|float('4') = 4.0 — it converts to a floating number, so the decimal point appears."
  },
  {
   "id": "q87",
@@ -1455,7 +1455,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "الشريحة 25: str(4.2) بتحوّل الرقم لنص '4.2'.|Slide 25: str(4.2) turns the number into the string '4.2'."
+  "why": "str(4.2) بتحوّل الرقم لنص '4.2'.|str(4.2) turns the number into the string '4.2'."
  },
  {
   "id": "q88",
@@ -1471,7 +1471,7 @@ const QUESTIONS = [
    "'Area=4'"
   ],
   "a": 0,
-  "why": "الشريحة 25: الناتج 'Area=4.2' — والـ str هي اللي خلت الجمع ممكن.|Slide 25: the result is 'Area=4.2' — str is what made the addition possible."
+  "why": "الناتج 'Area=4.2' — والـ str هي اللي خلت الجمع ممكن.|the result is 'Area=4.2' — str is what made the addition possible."
  },
  {
   "id": "q89",
@@ -1495,7 +1495,7 @@ const QUESTIONS = [
   "t": "combined",
   "slide": 20,
   "ar": "في رسم الذاكرة (شريحة 20)، إيه علاقة الاسم زي x بالـ memory location؟",
-  "en": "In the memory diagram (slide 20), what is the relation between a name like x and the memory location?",
+  "en": "In the memory diagram (), what is the relation between a name like x and the memory location?",
   "o": [
    "الاسم بيدل على المكان اللي فيه القيمة|The name refers to the location that holds the value.",
    "الاسم هو القيمة نفسها|The name is the value itself.",
@@ -1503,7 +1503,7 @@ const QUESTIONS = [
    "الاسم بيتخزن في الـ ALU|The name is stored in the ALU."
   ],
   "a": 0,
-  "why": "الشريحة 20: «Software programs use letters and numbers to name the memory location» — الاسم عنوان مقروء، والقيمة جوه المكان.|Slide 20: \"Software programs use letters and numbers to name the memory location\" — the name is a readable address; the value sits inside the location."
+  "why": "«Software programs use letters and numbers to name the memory location» — الاسم عنوان مقروء، والقيمة جوه المكان.|\"Software programs use letters and numbers to name the memory location\" — the name is a readable address; the value sits inside the location."
  },
  {
   "id": "q91",
@@ -1519,7 +1519,7 @@ const QUESTIONS = [
    "حسب اللي كتبه|Whatever they typed."
   ],
   "a": 0,
-  "why": "الشريحة 26: «Note: the default input is string data type».|Slide 26: \"Note: the default input is string data type.\""
+  "why": "«Note: the default input is string data type».|\"Note: the default input is string data type.\""
  },
  {
   "id": "q92",
@@ -1535,7 +1535,7 @@ const QUESTIONS = [
    "القيمة الافتراضية للإدخال|The default value of the input."
   ],
   "a": 0,
-  "why": "الشريحة 26 بتسميها «Message to the user».|Slide 26 labels it \"Message to the user\"."
+  "why": "بتسميها «Message to the user».|labels it \"Message to the user\"."
  },
  {
   "id": "q93",
@@ -1551,7 +1551,7 @@ const QUESTIONS = [
    "بتستورد مكتبة|It imports a library."
   ],
   "a": 0,
-  "why": "الشريحة 26: «Keyword to hold the program execution to get input from the keyboard».|Slide 26: \"Keyword to hold the program execution to get input from the keyboard.\""
+  "why": "«Keyword to hold the program execution to get input from the keyboard».|\"Keyword to hold the program execution to get input from the keyboard.\""
  },
  {
   "id": "q94",
@@ -1567,7 +1567,7 @@ const QUESTIONS = [
    "بتمنع المستخدم يكتب نص|It stops the user typing text."
   ],
   "a": 0,
-  "why": "الشريحة 27: int('5') = 5 — الـ int بتحوّل النص اللي رجع من الـ input.|Slide 27: int('5') = 5 — int converts the string that input returned."
+  "why": "int('5') = 5 — الـ int بتحوّل النص اللي رجع من الـ input.|int('5') = 5 — int converts the string that input returned."
  },
  {
   "id": "q95",
@@ -1590,8 +1590,8 @@ const QUESTIONS = [
   "s": "s5",
   "t": "recall",
   "slide": 27,
-  "ar": "تمرين الشريحة 27: جملة تاخد نصف القطر من المستخدم وتخزنه في R؟",
-  "en": "Slide 27 exercise: a statement that takes the radius from the user and stores it in R?",
+  "ar": "تمرين : جملة تاخد نصف القطر من المستخدم وتخزنه في R؟",
+  "en": ": a statement that takes the radius from the user and stores it in R?",
   "o": [
    "R = int(input('Enter radius: '))",
    "R = input('Enter radius: ')",
@@ -1599,7 +1599,7 @@ const QUESTIONS = [
    "R = print('Enter radius: ')"
   ],
   "a": 0,
-  "why": "زي نمط الشريحة 27 بالظبط: تخزين في مكان اسمه R وتحويل بـ int. الاختيار التاني بيخزن نص.|Exactly the slide 27 pattern: store in R and convert with int. The second choice stores a string."
+  "why": "زي بالظبط: تخزين في مكان اسمه R وتحويل بـ int. الاختيار التاني بيخزن نص.|Exactly pattern: store in R and convert with int. The second choice stores a string."
  },
  {
   "id": "q97",
@@ -1615,7 +1615,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "الشريحة 28: print(h) بتطبع قيمة h اللي في الذاكرة، يعني 5.|Slide 28: print(h) prints the value of h in memory, which is 5."
+  "why": "print(h) بتطبع قيمة h اللي في الذاكرة، يعني 5.|print(h) prints the value of h in memory, which is 5."
  },
  {
   "id": "q98",
@@ -1631,7 +1631,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "الشريحة 29: الناتج «Height = 5» — المسافة جاية من النص نفسه.|Slide 29: the output is \"Height = 5\" — the space comes from the string itself."
+  "why": "الناتج «Height = 5» — المسافة جاية من النص نفسه.|the output is \"Height = 5\" — the space comes from the string itself."
  },
  {
   "id": "q99",
@@ -1663,7 +1663,7 @@ const QUESTIONS = [
    "اسم المتغير|The variable name."
   ],
   "a": 0,
-  "why": "الشريحة 29: «No type conversion needed» مع الفاصلة.|Slide 29: \"No type conversion needed\" with the comma."
+  "why": "«No type conversion needed» مع الفاصلة.|\"No type conversion needed\" with the comma."
  },
  {
   "id": "q101",
@@ -1679,7 +1679,7 @@ const QUESTIONS = [
    "لا حاجة|Nothing."
   ],
   "a": 0,
-  "why": "الشريحة 29: «Automatically inserts space between the elements».|Slide 29: \"Automatically inserts space between the elements.\""
+  "why": "«Automatically inserts space between the elements».|\"Automatically inserts space between the elements.\""
  },
  {
   "id": "q102",
@@ -1695,7 +1695,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "ده ناتج الشريحة 29 بالحرف.|That is slide 29's output exactly."
+  "why": "ده ناتج بالحرف.|That is 's output exactly."
  },
  {
   "id": "q103",
@@ -1711,7 +1711,7 @@ const QUESTIONS = [
    "بيطبع 5|It prints 5."
   ],
   "a": 0,
-  "why": "نفس سبب الحاجة لـ str في الشريحة 29: الجمع بين نص ورقم مش بيشتغل.|Same reason slide 29 needs str: adding a string and a number does not work."
+  "why": "نفس سبب الحاجة لـ str : الجمع بين نص ورقم مش بيشتغل.|Same reasneeds str: adding a string and a number does not work."
  },
  {
   "id": "q104",
@@ -1743,7 +1743,7 @@ const QUESTIONS = [
    "خطأ|An error"
   ],
   "a": 0,
-  "why": "نفس قاعدة الشريحة 24: نص × عدد = تكرار النص.|Same rule as slide 24: string × number repeats the string."
+  "why": "نفس قاعدة : نص × عدد = تكرار النص.|Same rule as : string × number repeats the string."
  },
  {
   "id": "q106",
@@ -1759,7 +1759,7 @@ const QUESTIONS = [
    "لا شيء|Nothing"
   ],
   "a": 0,
-  "why": "الشريحة 26 بتوضّح إن h بياخد '5' كنص.|Slide 26 shows h taking '5' as a string."
+  "why": "بتوضّح إن h بياخد '5' كنص.|shows h taking '5' as a string."
  },
  {
   "id": "q107",
@@ -1775,7 +1775,7 @@ const QUESTIONS = [
    "r = str(input('Enter radius: '))"
   ],
   "a": 0,
-  "why": "نفس نمط الشريحة 27 بس بـ float بدل int، عشان تقبل الكسر العشري.|The slide 27 pattern with float instead of int, so a decimal fraction is accepted."
+  "why": "نفس بس بـ float بدل int، عشان تقبل الكسر العشري.|The pattern with float instead of int, so a decimal fraction is accepted."
  },
  {
   "id": "q108",
@@ -1791,7 +1791,7 @@ const QUESTIONS = [
    "الاتنين بيطبعوا من غير مسافة|Both print with no space."
   ],
   "a": 0,
-  "why": "الشريحة 29 بتعرض الاتنين بنفس الناتج: المسافة مرة جاية من النص، ومرة من الفاصلة.|Slide 29 shows both with the same output: the space comes from the string in one case and from the comma in the other."
+  "why": "بتعرض الاتنين بنفس الناتج: المسافة مرة جاية من النص، ومرة من الفاصلة.|shows both with the same output: the space comes from the string in one case and from the comma in the other."
  },
  {
   "id": "q109",
@@ -1807,7 +1807,7 @@ const QUESTIONS = [
    "الباقي|Remainder."
   ],
   "a": 0,
-  "why": "الشريحة 30: «** Exponentiation (5**2 is 25)».|Slide 30: \"** Exponentiation (5**2 is 25).\""
+  "why": "«** Exponentiation (5**2 is 25)».|\"** Exponentiation (5**2 is 25).\""
  },
  {
   "id": "q110",
@@ -1823,7 +1823,7 @@ const QUESTIONS = [
    "الباقي|Remainder."
   ],
   "a": 0,
-  "why": "الشريحة 30: «*, /, // Multiplication, division, and floor division» — والتالتة floor division.|Slide 30: \"*, /, // Multiplication, division, and floor division\" — the third is floor division."
+  "why": "«*, /, // Multiplication, division, and floor division» — والتالتة floor division.|\"*, /, // Multiplication, division, and floor division\" — the third is floor division."
  },
  {
   "id": "q111",
@@ -1855,7 +1855,7 @@ const QUESTIONS = [
    "8.5"
   ],
   "a": 0,
-  "why": "(3+z) = 5، و5/5 = 1، يبقى 4 + 3.5 - 1 = 6.5 — وده اللي في ذاكرة الشريحة.|(3+z) = 5, and 5/5 = 1, so 4 + 3.5 - 1 = 6.5 — the value the slide's memory shows."
+  "why": "(3+z) = 5، و5/5 = 1، يبقى 4 + 3.5 - 1 = 6.5 — وده اللي في ذاكرة .|(3+z) = 5, and 5/5 = 1, so 4 + 3.5 - 1 = 6.5 — the value the slide's memory shows."
  },
  {
   "id": "q113",
@@ -1871,7 +1871,7 @@ const QUESTIONS = [
    "4.5"
   ],
   "a": 0,
-  "why": "x/2 = 2، يبقى 6.5 + 2 = 8.5 — زي ذاكرة الشريحة.|x/2 = 2, so 6.5 + 2 = 8.5 — matching the slide's memory."
+  "why": "x/2 = 2، يبقى 6.5 + 2 = 8.5 — زي ذاكرة .|x/2 = 2, so 6.5 + 2 = 8.5 — matching the slide's memory."
  },
  {
   "id": "q114",
@@ -1903,15 +1903,15 @@ const QUESTIONS = [
    "بتعرّف متغير|It declares a variable."
   ],
   "a": 0,
-  "why": "الشريحة 30: «(semicolon can be used to separate multiple lines)» — زي x=4; y=3.5; z=2.|Slide 30: \"(semicolon can be used to separate multiple lines)\" — as in x=4; y=3.5; z=2."
+  "why": "«(semicolon can be used to separate multiple lines)» — زي x=4; y=3.5; z=2.|\"(semicolon can be used to separate multiple lines)\" — as in x=4; y=3.5; z=2."
  },
  {
   "id": "q116",
   "s": "s6",
   "t": "recall",
   "slide": 30,
-  "ar": "حسب الشريحة 30، العمليات بتتنفذ إزاي؟",
-  "en": "According to slide 30, how are operations executed?",
+  "ar": "حسب ، العمليات بتتنفذ إزاي؟",
+  "en": "According to , how are operations executed?",
   "o": [
    "واحدة في المرة حسب الـ precedence|One at a time, according to precedence.",
    "كلها مع بعض|All at once.",
@@ -1919,7 +1919,7 @@ const QUESTIONS = [
    "بترتيب كتابتها بس|In the order written only."
   ],
   "a": 0,
-  "why": "الشريحة: «Operations are executed only one at a time according to their precedence (priority)» — وبترجع للـ precedence في محاضرة جاية.|The slide: \"Operations are executed only one at a time according to their precedence (priority)\" — and defers precedence to a future lecture."
+  "why": "«Operations are executed only one at a time according to their precedence (priority)» — وبترجع للـ precedence في محاضرة جاية.|The slide: \"Operations are executed only one at a time according to their precedence (priority)\" — and defers precedence to a future lecture."
  },
  {
   "id": "q117",
@@ -1967,15 +1967,15 @@ const QUESTIONS = [
    "4"
   ],
   "a": 0,
-  "why": "الأس: 4² = 16. الشريحة بتدي 5**2 = 25 كتأكيد.|Exponentiation: 4² = 16. The slide gives 5**2 = 25 as its example."
+  "why": "الأس: 4² = 16. بتدي 5**2 = 25 كتأكيد.|Exponentiation: 4² = 16. The slide gives 5**2 = 25 as its example."
  },
  {
   "id": "q120",
   "s": "s6",
   "t": "recall",
   "slide": 30,
-  "ar": "في مثال الشريحة 30، أنهي قيمة float؟",
-  "en": "In slide 30's example, which value is a float?",
+  "ar": "في مثال ، أنهي قيمة float؟",
+  "en": "In 's example, which value is a float?",
   "o": [
    "y = 3.5",
    "x = 4",
@@ -2031,7 +2031,7 @@ const QUESTIONS = [
    "اطبع، خد الطول، خد العرض، احسب|Print, get height, get width, calculate."
   ],
   "a": 0,
-  "why": "الشريحة 32: Get height as h ← Get width as w ← Calculate area = h*w ← Print area.|Slide 32: Get height as h → Get width as w → Calculate area = h*w → Print area."
+  "why": "Get height as h ← Get width as w ← Calculate area = h*w ← Print area.|Get height as h → Get width as w → Calculate area = h*w → Print area."
  },
  {
   "id": "q124",
@@ -2063,7 +2063,7 @@ const QUESTIONS = [
    "5 4"
   ],
   "a": 0,
-  "why": "5 * 4 = 20 — وده اللي في ذاكرة الشريحة 34 (area = 20).|5 * 4 = 20 — the value in slide 34's memory picture (area = 20)."
+  "why": "5 * 4 = 20 — وده اللي في ذاكرة (area = 20).|5 * 4 = 20 — the value 's memory picture (area = 20)."
  },
  {
   "id": "q126",
@@ -2079,15 +2079,15 @@ const QUESTIONS = [
    "1"
   ],
   "a": 0,
-  "why": "7 * 6 = 42، ونفس خطوات الشريحة 34 بالظبط.|7 * 6 = 42, following slide 34's steps exactly."
+  "why": "7 * 6 = 42، ونفس خطوات بالظبط.|7 * 6 = 42, following 's steps exactly."
  },
  {
   "id": "q127",
   "s": "s7",
   "t": "recall",
   "slide": 34,
-  "ar": "بعد تشغيل البرنامج بـ 5 و4، ذاكرة الشريحة 34 فيها إيه؟",
-  "en": "After running with 5 and 4, what does slide 34's memory hold?",
+  "ar": "بعد تشغيل البرنامج بـ 5 و4، ذاكرة فيها إيه؟",
+  "en": "After running with 5 and 4, what does 's memory hold?",
   "o": [
    "h = 5 و w = 4 و area = 20|h = 5, w = 4, area = 20.",
    "h = 20 و w = 4|h = 20 and w = 4.",
@@ -2095,7 +2095,7 @@ const QUESTIONS = [
    "المتغيرات بتتمسح بعد الطباعة|The variables are erased after printing."
   ],
   "a": 0,
-  "why": "الشريحة بترسم h و w و area والقيم 5 و4 و20.|The slide draws h, w and area holding 5, 4 and 20."
+  "why": "بترسم h و w و area والقيم 5 و4 و20.|The slide draws h, w and area holding 5, 4 and 20."
  },
  {
   "id": "q128",
@@ -2111,7 +2111,7 @@ const QUESTIONS = [
    "بيطبع 0|It prints 0."
   ],
   "a": 0,
-  "why": "بالنص، * معناها تكرار: '5'*'' مش حساب. عشان كده الشريحة بتستخدم int().|With strings, * means repetition, not arithmetic. That is why the slide uses int()."
+  "why": "بالنص، * معناها تكرار: '5'*'' مش حساب. عشان كده بتستخدم int().|With strings, * means repetition, not arithmetic. That is why the slide uses int()."
  },
  {
   "id": "q129",
@@ -2127,7 +2127,7 @@ const QUESTIONS = [
    "عشان يحوّل الأنواع|To convert types."
   ],
   "a": 0,
-  "why": "الشريحة 35: area = math.pi*r**2 — الـ pi جاية من المكتبة.|Slide 35: area = math.pi*r**2 — pi comes from the library."
+  "why": "area = math.pi*r**2 — الـ pi جاية من المكتبة.|area = math.pi*r**2 — pi comes from the library."
  },
  {
   "id": "q130",
@@ -2143,7 +2143,7 @@ const QUESTIONS = [
    "15.7"
   ],
   "a": 0,
-  "why": "π × 5² = π × 25 ≈ 78.5398 — ناتج الشريحة 35.|π × 5² = π × 25 ≈ 78.5398 — slide 35's output."
+  "why": "π × 5² = π × 25 ≈ 78.5398 — ناتج .|π × 5² = π × 25 ≈ 78.5398 — 's output."
  },
  {
   "id": "q131",
@@ -2159,7 +2159,7 @@ const QUESTIONS = [
    "62.83"
   ],
   "a": 0,
-  "why": "π × 100 ≈ 314.1593 — بنفس علاقة الشريحة area = math.pi*r**2.|π × 100 ≈ 314.1593 — the same relationship as the slide, area = math.pi*r**2."
+  "why": "π × 100 ≈ 314.1593 — بنفس علاقة area = math.pi*r**2.|π × 100 ≈ 314.1593 — the same relationship as the slide, area = math.pi*r**2."
  },
  {
   "id": "q132",
@@ -2191,7 +2191,7 @@ const QUESTIONS = [
    "استورد math|Import math."
   ],
   "a": 0,
-  "why": "الشريحة 35: 1) Get radius r، 2) Calculate area = pi*r**2، 3) Print area.|Slide 35: 1) Get radius r, 2) Calculate area = pi*r**2, 3) Print area."
+  "why": "1) Get radius r، 2) Calculate area = pi*r**2، 3) Print area.|1) Get radius r, 2) Calculate area = pi*r**2, 3) Print area."
  },
  {
   "id": "q134",
@@ -2207,7 +2207,7 @@ const QUESTIONS = [
    "المساحة هتتقرب لعدد صحيح|The area will be rounded to a whole number."
   ],
   "a": 0,
-  "why": "الـ int بتحوّل الإدخال لعدد صحيح، فالكسر العشري مش مقبول. ده قيد في الشريحة نفسها.|int converts the input to a whole number, so a decimal is not accepted. That is a limit of the slide's own program."
+  "why": "الـ int بتحوّل الإدخال لعدد صحيح، فالكسر العشري مش مقبول. ده قيد نفسها.|int converts the input to a whole number, so a decimal is not accepted. That is a limit of the slide's own program."
  },
  {
   "id": "q135",
@@ -2223,7 +2223,7 @@ const QUESTIONS = [
    "بيطبع None|It prints None."
   ],
   "a": 0,
-  "why": "الترتيب في الشريحة 34 مقصود: الحساب قبل الطباعة. لو عكست، الاسم لسه مش موجود.|The order in slide 34 is deliberate: compute, then print. Reversed, the name does not exist yet."
+  "why": "الترتيب مقصود: الحساب قبل الطباعة. لو عكست، الاسم لسه مش موجود.|The order is deliberate: compute, then print. Reversed, the name does not exist yet."
  },
  {
   "id": "q136",
@@ -2255,7 +2255,7 @@ const QUESTIONS = [
    "نطبع الكود|Print the code."
   ],
   "a": 0,
-  "why": "الشريحة 34 بتعرض المدخلات 5 و4 والناتج 20 — مقارنة بنتيجة بشر متوقعة.|Slide 34 shows inputs 5 and 4 and output 20 — compared against the expected human result."
+  "why": "بتعرض المدخلات 5 و4 والناتج 20 — مقارنة بنتيجة بشر متوقعة.|shows inputs 5 and 4 and output 20 — compared against the expected human result."
  },
  {
   "id": "q138",
@@ -2287,7 +2287,7 @@ const QUESTIONS = [
    "اطبع numB|Print numB."
   ],
   "a": 0,
-  "why": "الشريحة 36: 1) Get number of students as numS، 2) Get bus capacity as busC، 3) احسب numB، 4) اطبع.|Slide 36: 1) Get number of students as numS, 2) Get the bus capacity as busC, 3) calculate numB, 4) print."
+  "why": "1) Get number of students as numS، 2) Get bus capacity as busC، 3) احسب numB، 4) اطبع.|1) Get number of students as numS, 2) Get the bus capacity as busC, 3) calculate numB, 4) print."
  },
  {
   "id": "q140",
@@ -2303,7 +2303,7 @@ const QUESTIONS = [
    "0.83"
   ],
   "a": 0,
-  "why": "60/50 = 1.2 — وده اللي الشريحة بتقول عليه «??? But it should be 2».|60/50 = 1.2 — the value the slide flags with \"??? But it should be 2\"."
+  "why": "60/50 = 1.2 — وده اللي بتقول عليه «??? But it should be 2».|60/50 = 1.2 — the value the slide flags with \"??? But it should be 2\"."
  },
  {
   "id": "q141",
@@ -2319,7 +2319,7 @@ const QUESTIONS = [
    "0"
   ],
   "a": 0,
-  "why": "الشريحة 37: «math.ceil(1.2) = 2 — ceil rounds up to nearest integer».|Slide 37: \"math.ceil(1.2) = 2 — ceil rounds up to nearest integer.\""
+  "why": "«math.ceil(1.2) = 2 — ceil rounds up to nearest integer».|\"math.ceil(1.2) = 2 — ceil rounds up to nearest integer.\""
  },
  {
   "id": "q142",
@@ -2335,7 +2335,7 @@ const QUESTIONS = [
    "0"
   ],
   "a": 0,
-  "why": "الشريحة 37: «math.floor(1.2) = 1 — floor rounds down to nearest integer».|Slide 37: \"math.floor(1.2) = 1 — floor rounds down to nearest integer.\""
+  "why": "«math.floor(1.2) = 1 — floor rounds down to nearest integer».|\"math.floor(1.2) = 1 — floor rounds down to nearest integer.\""
  },
  {
   "id": "q143",
@@ -2422,8 +2422,8 @@ const QUESTIONS = [
   "s": "s8",
   "t": "recall",
   "slide": 39,
-  "ar": "حسب الشريحة 39، <span class=\"term\">N // 12</span> بتساوي إيه؟",
-  "en": "According to slide 39, N // 12 is the same as:",
+  "ar": "حسب ، <span class=\"term\">N // 12</span> بتساوي إيه؟",
+  "en": "According to , N // 12 is the same as:",
   "o": [
    "math.floor(N / 12)",
    "math.ceil(N / 12)",
@@ -2431,7 +2431,7 @@ const QUESTIONS = [
    "N % 12"
   ],
   "a": 0,
-  "why": "الشريحة 39: «N // 12 is the same as math.floor(N / 12)».|Slide 39: \"N // 12 is the same as math.floor(N / 12).\""
+  "why": "«N // 12 is the same as math.floor(N / 12)».|\"N // 12 is the same as math.floor(N / 12).\""
  },
  {
   "id": "q149",
@@ -2447,7 +2447,7 @@ const QUESTIONS = [
    "الأس|The exponent."
   ],
   "a": 0,
-  "why": "الشريحة 38 بتطلب «the remainder (r) of dividing N by 12»، والشريحة 39 بتحلها بـ N % 12.|Slide 38 asks for \"the remainder (r) of dividing N by 12\", and slide 39 solves it with N % 12."
+  "why": "بتطلب «the remainder (r) of dividing N by 12»، وبتحلها بـ N % 12.|asks for \"the remainder (r) of dividing N by 12\", and solves it with N % 12."
  },
  {
   "id": "q150",
@@ -2463,7 +2463,7 @@ const QUESTIONS = [
    "هيطلع باقي القسمة|It gives the remainder instead."
   ],
   "a": 0,
-  "why": "الشريحة 38 بتقول «(no fraction)»، والشريحة 39 بتحلها بـ // اللي هي floor division.|Slide 38 says \"(no fraction)\", and slide 39 solves it with //, which is floor division."
+  "why": "بتقول «(no fraction)»، وبتحلها بـ // اللي هي floor division.|says \"(no fraction)\", and solves it with //, which is floor division."
  }
 ];
 </script>

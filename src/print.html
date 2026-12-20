@@ -56,8 +56,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 /* ---------- shell ---------- */
 .topbar{
   position:sticky; top:0; z-index:50;
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  background:var(--bg);
   border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top);
 }
@@ -192,6 +191,7 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 .sec{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
   padding:20px; margin-bottom:18px; box-shadow:var(--shadow); scroll-margin-top:132px;
+  content-visibility:auto; contain-intrinsic-size:auto 2400px;
 }
 @media(max-width:939px){.sec{scroll-margin-top:126px}}
 .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
@@ -212,10 +212,9 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .bi .ar{display:block;margin:0 0 3px;font-size:15.5px;line-height:1.85}
 .bi .en{
   display:block;margin:0; font-family:var(--font-en); direction:ltr; text-align:left;
-  font-size:13.2px; line-height:1.6; color:var(--muted);
-  border-left:2px solid var(--line); padding-left:10px;
+  font-size:15px; line-height:1.72; color:var(--ink-2);
 }
-.bi.tight .en{font-size:12.6px}
+.bi.tight .en{font-size:13.6px}
 .points{list-style:none;margin:0;padding:0}
 .points>li{
   padding:11px 0;border-bottom:1px dashed var(--line-2);
@@ -448,8 +447,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 
 /* sticky action bar on mobile */
 .actionbar{
-  position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  position:sticky;bottom:0;z-index:40;background:var(--bg);
   border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   display:flex;gap:10px;align-items:center;
 }
@@ -460,7 +458,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 @media print{.topbar,.actionbar,.tabs,.side-nav{display:none!important}}
 
 /* ================= video mode ================= */
-#view-video .lead,#view-script .lead{max-width:74ch}
+#view-video .lead{max-width:74ch}
 .vstart{margin:20px 0 0;padding:20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow)}
 .vstart-main{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn-lg{padding:14px 24px;font-size:17px;border-radius:14px}
@@ -472,7 +470,6 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 .vnote>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .vnote p{margin:4px 0;font-size:14px;color:var(--ink-2)}
 .vnote code{font-family:var(--font-mono);font-size:.9em;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 5px;border-radius:5px}
-#scriptList{margin-top:22px;display:flex;flex-direction:column;gap:14px}
 .sc{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:16px 18px}
 .sc-h{display:flex;align-items:flex-start;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
 .sc-n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);font:700 14px/30px var(--font-en);text-align:center}
@@ -514,7 +511,9 @@ body.vxing{overflow:hidden}
 .vx-h{margin:0 0 18px;font:700 clamp(19px,3vmin,42px)/1.35 var(--font-ar);color:#45d2ba;text-wrap:balance}
 .vx-beat{animation:vxIn .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vxIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.vx-step{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.vx-body{transition:opacity .6s ease,transform .6s ease}
+.vx-body.vx-out{opacity:0;transform:translateY(-8px)}
+.vx-step{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .vx-step.on{opacity:1;transform:none}
 .vx-stage .ar{font:600 clamp(17px,2.7vmin,34px)/1.8 var(--font-ar);color:#f4f1ea;margin:0 0 8px}
 .vx-stage .en,.vx-stage p.en{font:400 clamp(13px,1.75vmin,22px)/1.6 var(--font-en);color:rgba(242,239,231,.55);direction:ltr;text-align:left;margin:0 0 16px}
@@ -591,6 +590,7 @@ body.vxing{overflow:hidden}
   background:linear-gradient(180deg,#45d2ba,rgba(69,210,186,.15));transform:scaleY(0);transform-origin:top;
   transition:transform .65s cubic-bezier(.2,.7,.2,1) .12s}
 .vx-step.on::before{transform:scaleY(1)}
+.vx-h .h-en{display:block;font-family:var(--font-en);direction:ltr;text-align:right;font-size:.56em;font-weight:600;opacity:.82;margin-top:.3em;letter-spacing:-.2px}
 .vx-h{position:relative;padding-bottom:9px}
 .vx-h::after{content:'';position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;border-radius:2px;
   background:linear-gradient(to left,#45d2ba,rgba(69,210,186,0));animation:vxLine .9s cubic-bezier(.2,.7,.2,1) .15s forwards}
@@ -615,17 +615,11 @@ body.vxing{overflow:hidden}
 .cover-photo.portrait::after{display:none}
 .cover-photo.portrait img{
   object-position:50% 16%;
-  filter:grayscale(1) contrast(1.12) brightness(1.01);
 }
-.cover-photo.portrait .tone{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(158deg,#0b6b5f 0%,#14413d 46%,#121417 100%);
-  mix-blend-mode:color;opacity:.72;
-}
+.cover-photo.portrait .tone{display:none}
 .cover-photo.portrait .vignette{
   position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 12%,transparent 42%,rgba(8,14,13,.42) 100%),
-             linear-gradient(180deg,transparent 62%,rgba(8,14,13,.72) 100%);
+  background:linear-gradient(180deg,transparent 66%,rgba(8,14,13,.62) 100%);
 }
 .cover-photo.portrait .cover-cap{
   inset-inline:16px;bottom:16px;display:flex;flex-direction:column;gap:2px;
@@ -640,7 +634,7 @@ body.vxing{overflow:hidden}
 @media(max-width:819px){.cover-photo.portrait{aspect-ratio:1/1;max-height:none}}
 .cover-photo.portrait::before{
   content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), inset 0 0 60px rgba(8,20,18,.35);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
 }
 
 /* ---------- print overrides ---------- */
@@ -780,15 +774,14 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
       <p class="h-en">The lecture plan</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 1–2</p>
 
   <h4>أجزاء المحاضرة الثمانية · The lecture's eight parts</h4>
   <div class="bi">
-    <p class="ar">المحاضرة اسمها «أول برنامج». الشريحة اتنين فيها أجندة المحاضرة: ثمانية أجزاء بالترتيب. الجدول ده هو الأجندة زي ما هي مكتوبة في الشريحة، وجنبها الشرائح اللي كل جزء بيغطيها، ورقم القسم اللي بيشرحه في الموقع.</p>
-    <p class="en">The lecture is "First Program". Slide 2 lists its agenda: eight parts in order. This table reproduces the agenda as the slide writes it, with the slide range each part covers and the section here that teaches it.</p>
+    <p class="ar">المحاضرة اسمها «أول برنامج»، وليها تمانية أجزاء بالترتيب. الجدول ده بيعرض الأجزاء، وجنب كل جزء القسم اللي بيشرحه في الموقع.</p>
+    <p class="en">The lecture is "First Program". Its agenda lists eight parts in order; the table below gives them, with the section that teaches each one.</p>
   </div>
   <table class="tbl">
-    <thead><tr><th>#</th><th>الجزء في الشريحة · Part</th><th>الشرائح</th><th>القسم</th></tr></thead>
+    <thead><tr><th>#</th><th>الجزء · Part</th><th>القسم</th></tr></thead>
     <tbody>
       <tr><td class="num">١</td><td class="ltr">Computer hardware and software</td><td class="num">3–5</td><td class="num">2</td></tr>
       <tr><td class="num">٢</td><td class="ltr">How to write a program?</td><td class="num">6–16</td><td class="num">3</td></tr>
@@ -801,8 +794,8 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
     </tbody>
   </table>
   <div class="note">
-    <p class="ar">ملاحظة على الترتيب: الأجندة بتحط «بناء أول برنامج» رابع و«الذاكرة» خامس، لكن الشرائح نفسها بتحط الذاكرة (20–25) قبل أول برنامج (31–35). الموقع ماشي على ترتيب الشرائح زي ما هي في الملف، مش على ترتيب الأجندة، عشان مفيش حاجة تتشرح قبل اللي بتبني عليه.</p>
-    <p class="en">On the order: the agenda puts "Building our first program" fourth and "Memory" fifth, but the slides themselves put memory (20–25) before the first program (31–35). This site follows the slide order, so nothing is taught before the part it depends on.</p>
+    <p class="ar">ملاحظة على الترتيب: الأجندة بتحط «بناء أول برنامج» رابع و«الذاكرة» خامس، لكن الذاكرة لازم تيجي الأول: المتغير لازم يكون موجود قبل ما البرنامج يستخدمه. الترتيب هنا ماشي على الاعتماد ده.</p>
+    <p class="en">The agenda puts "Building our first program" fourth and "Memory" fifth, but memory has to come first: a variable must exist before a program uses it. The order here follows that dependency.</p>
   </div>
 </article>
 <article class="sec" id="s1">
@@ -813,7 +806,6 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
       <p class="h-en">Computer hardware and software</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 3–5</p>
 
   <h4>وحدات الكمبيوتر الخمسة · The five hardware units</h4>
   <figure class="fig">
@@ -856,8 +848,8 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
       <line x1="572" y1="276" x2="572" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
     </svg>
     <figcaption>
-      رسم من الشريحة 3 (أعيد رسمه) — المعالج جواه Control Unit و ALU، وكل الوحدات بتتبادل البيانات على الـ Bus.
-      <span class="en">Redrawn from slide 3 — the processor holds the Control Unit and the ALU, and the units exchange data over the Bus.</span>
+      المعالج جواه Control Unit و ALU، وكل الوحدات بتتبادل البيانات على الـ Bus.
+      <span class="en">The processor holds the Control Unit and the ALU, and the units exchange data over the Bus.</span>
     </figcaption>
   </figure>
 
@@ -920,10 +912,10 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
     </div>
   </div>
   <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> ملاحظة على الشرائح</div>
+    <div class="ct"><span class="ico">◇</span> ملاحظة</div>
     <div class="bi">
-      <p class="ar">الشريحة 5 كاتبة العمليات الحسابية كـ <span class="term">(*, /, +, -)</span> من غير <span class="term">**</span> و <span class="term">//</span>، مع إن الشريحة 30 بتضيفهم. القايمة هنا زي ما هي في الشريحة 5 بالظبط.</p>
-      <p class="en">Slide 5 lists the arithmetic operations as (*, /, +, -) without ** or //, although slide 30 adds them. The list here is reproduced exactly as slide 5 has it.</p>
+      <p class="ar">العمليات الحسابية هنا <span class="term">(*, /, +, -)</span>. الـ <span class="term">**</span> و <span class="term">//</span> بييجوا بعدين، مع قسم التعابير الحسابية.</p>
+      <p class="en">The arithmetic operations are *, /, + and -. The power and floor-division operators come later, with the arithmetic section.</p>
     </div>
   </div>
 </article>
@@ -935,15 +927,14 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
       <p class="h-en">How to write a program? Algorithms</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 6–16</p>
 
   <h4>١. المطبخ: الوصفة = خوارزمية · The kitchen analogy</h4>
   <p class="bi">
-    <span class="ar">الشرائح بتبدأ من وصفة أومليت عشان توضّح إن الخوارزمية سلسلة خطوات ليها ترتيب، والترتيب مش تفصيلة.</span>
-    <span class="en">The deck starts from an omelette recipe to show that an algorithm is an ordered sequence of steps, and the order is not a detail.</span>
+    <span class="ar">وصفة الأومليت بتوضّح إن الخوارزمية سلسلة خطوات ليها ترتيب، والترتيب مش تفصيلة.</span>
+    <span class="en">An omelette recipe shows that an algorithm is an ordered sequence of steps, and the order is not a detail.</span>
   </p>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 7 · omelette recipe</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">omelette recipe</span></div>
     <pre><code>1. Break 2 eggs in the bowl
 2. Put grains of salt in the bowl
 3. Mix together in the bowl
@@ -955,14 +946,14 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
       <p class="en">Common between recipes and algorithms: a sequence of steps, and it has an order. Performing step 3 means steps 1 and 2 are complete.</p>
     </div></li>
     <li><div class="bi">
-      <p class="ar">تغيير الترتيب <b>ممكن</b> يخرّب الوصفة — الشرائح بتقول <span class="term">MAY</span> مش <span class="term">always</span>. اللي بيحدد الترتيب هو <b>الاعتماديات</b> (dependencies): كل خطوة بتبني على اللي قبلها.</p>
-      <p class="en">Changing the order MAY ruin it — the deck says MAY, not always. What determines the order is dependencies: each step builds on the previous ones.</p>
+      <p class="ar">تغيير الترتيب <b>ممكن</b> يخرّب الوصفة، و<span class="term">MAY</span> هي الكلمة الصح: مش دايماً. اللي بيحدد الترتيب هو <b>الاعتماديات</b> (dependencies): كل خطوة بتبني على اللي قبلها.</p>
+      <p class="en">Changing the order MAY ruin it, and MAY is the right word: it is not always fatal. What decides the order is dependencies, since each step builds on the ones before it.</p>
     </div></li>
   </ul>
 
   <h4>٢. while و for من المطبخ · Loops, from the kitchen</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 8 · while loop</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">while loop</span></div>
     <pre><code>1. Break 2 eggs in the bowl
 2. Put grains of salt in the bowl
 3. While not well mixed:
@@ -971,7 +962,7 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
     <div class="code-out">The condition that must remain valid for a while loop to keep iterating</div>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 9 · for loop</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">for loop</span></div>
     <pre><code>1. Repeat 5 times:
       i.  Break 2 eggs in the bowl
       ii. Put grains of salt in the bowl
@@ -983,8 +974,8 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
   <div class="callout note">
     <div class="ct"><span class="ico">◆</span> الفرق في سطر</div>
     <div class="bi">
-      <p class="ar"><span class="term">while</span> بتكرر طول ما شرط صح، و<span class="term">for</span> بتكرر عدد معروف من المرات. الشريحة بتوضّح الفكرتين بالمطبخ، ومابتكتبش كود Python ليهم في المحاضرة دي.</p>
-      <p class="en">while repeats as long as a condition is valid; for repeats a known number of times. The deck shows both ideas through cooking and does not write Python code for them in this lecture.</p>
+      <p class="ar"><span class="term">while</span> بتكرر طول ما شرط صح، و<span class="term">for</span> بتكرر عدد معروف من المرات. الفكرتين متوضحين هنا بالمطبخ، وكود Python بتاعهم بييجي بعدين.</p>
+      <p class="en">while repeats as long as a condition is valid; for repeats a known number of times. Both are shown here through cooking; the Python code for them comes later.</p>
     </div>
   </div>
 
@@ -1030,18 +1021,18 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
       <p class="en">It began as a subject in mathematics: the goal was a single set of directions describing how all problems of a particular type could be solved.</p>
     </div></li>
     <li><div class="bi">
-      <p class="ar"><b>اقتباس الشرائح (Brookshear):</b> «لو مفيش خوارزمية لحل مشكلة، يبقى حل المشكلة دي خارج قدرات الأجهزة.»</p>
-      <p class="en">Quoted from the deck (Brookshear, <i>Computer Science: an overview</i>): "If no algorithm exists for solving a problem, then the solution of that problem lies beyond the capabilities of machines."</p>
+      <p class="ar">زي ما Brookshear بيقول في <i>Computer Science: an overview</i>: «لو مفيش خوارزمية لحل مشكلة، يبقى حل المشكلة دي خارج قدرات الأجهزة.»</p>
+      <p class="en">As Brookshear puts it in <i>Computer Science: an overview</i>: "If no algorithm exists for solving a problem, then the solution of that problem lies beyond the capabilities of machines."</p>
     </div></li>
   </ul>
 
   <h4>٥. التعريف الرسمي — وثلاث كلمات امتحان · The formal definition</h4>
   <p class="bi">
-    <span class="ar">الخوارزمية هي <b>ordered</b> و<b>executable</b> و<b>terminating</b>: خطوات مرتّبة، قابلة للتنفيذ، وعملية بتنتهي. والشرائح بتضيف استثناءات مهمة لكل صفة.</span>
-    <span class="en">An algorithm is an ordered set of executable steps that defines a terminating process: ordered, executable, terminating. The deck adds an important exception to each.</span>
+    <span class="ar">الخوارزمية هي <b>ordered</b> و<b>executable</b> و<b>terminating</b>: خطوات مرتّبة، قابلة للتنفيذ، وعملية بتنتهي. وكل صفة من التلاتة ليها استثناء مهم.</span>
+    <span class="en">An algorithm is an ordered set of executable steps that defines a terminating process: ordered, executable, terminating. Each of the three has an exception worth knowing.</span>
   </p>
   <table class="tbl">
-    <thead><tr><th>الصفة</th><th>المعنى</th><th>الاستثناء اللي في الشرائح</th></tr></thead>
+    <thead><tr><th>الصفة</th><th>المعنى</th><th>الاستثناء</th></tr></thead>
     <tbody>
       <tr><td>Ordered</td><td>الخطوات بتتنفذ بالتسلسل</td><td>الخوارزميات المتوازية (parallel) ليها أكتر من مسار تنفيذ، والـ nondeterministic مش بتلتزم</td></tr>
       <tr><td>Executable</td><td>خطوة ممكن تتعمل فعلاً</td><td>«اعمل ليستة بكل الأعداد الصحيحة الموجبة» — مش executable</td></tr>
@@ -1061,23 +1052,23 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
     </div></li>
   </ul>
   <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="ct"><span class="ico">◇</span> نقطة ناقصة</div>
     <div class="bi">
-      <p class="ar">الشريحة 13 بتعرّف الـ Flowchart وبس — مفيش ولا flowchart واحد مرسوم في المحاضرة كلها. الموقع مش هيخترع رموز من برّه؛ اللي عايز flowchart يرسمه من الـ pseudocode اللي في الشرائح.</p>
-      <p class="en">Slide 13 defines a flowchart and stops there — the deck never draws one. This site does not invent symbol conventions from outside; you can draw one from the pseudocode the deck gives.</p>
+      <p class="ar">الـ Flowchart معرّف هنا وبس، ومفيش ولا flowchart واحد مرسوم. الرسم من الـ pseudocode تمرين مفيد، لأن الـ pseudocode فيه الانتقالات اللي الرسمة هتوضحها.</p>
+      <p class="en">A flowchart is a graphical representation of an algorithm. Drawing one from the pseudocode is a useful exercise; the pseudocode already carries the transitions a flowchart would show.</p>
     </div>
   </div>
 
   <h4>٧. ثلاث أمثلة pseudocode · Three worked examples</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 14 · area of a circle</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">area of a circle</span></div>
     <pre><code>Step 1: Get Radius from user
 Step 2: Set Pi = 3.14
 Step 3: Calculate Area = Pi * Radius * Radius
 Step 4: Print Area</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 15 · Fahrenheit to Celsius</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">Fahrenheit to Celsius</span></div>
     <pre><code class="py">T(°C) = (T(°F) - 32) × 5/9
 
 Step 1: Get Temp in Fahrenheit (F) from user
@@ -1085,7 +1076,7 @@ Step 2: Calculate C = 5/9 * (F-32)
 Step 3: Print C</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 16 · X² and X³</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">X² and X³</span></div>
     <pre><code>Step 1: Get X from user
 Step 2: Set XSquare = X * X
 Step 3: Set XCube = XSquare * X
@@ -1095,7 +1086,7 @@ Step 4: Print XSquare, XCube</code></pre>
     <div class="ct"><span class="ico">⚠</span> المصيدة</div>
     <div class="bi">
       <p class="ar">في مثال X² و X³، الخطوة 3 بتستخدم <span class="term">XSquare</span> اللي اتعمل في الخطوة 2 — لو عكستهم، الخطوة هتستخدم حاجة لسه مش موجودة. ده بالظبط معنى dependencies اللي في شريحة 7.</p>
-      <p class="en">In the X²/X³ example, step 3 uses XSquare from step 2 — swap them and a step uses something that does not exist yet. This is exactly the dependency idea from slide 7.</p>
+      <p class="en">In the X²/X³ example, step 3 uses XSquare from step 2. Swap them and a step uses something that does not exist yet, which is the dependency rule again.</p>
     </div>
   </div>
 </article>
@@ -1107,7 +1098,6 @@ Step 4: Print XSquare, XCube</code></pre>
       <p class="h-en">Substitution in mathematics &amp; programming</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 17–19</p>
 
   <p class="bi">
     <span class="ar">السوفتوير اتطوّر الأول عشان يحل مسائل رياضية، فبيتبع نفس مفاهيم تقييم التعابير. التعويض في الرياضيات بيعمل بنفس الطريقة في الكود: بتحط قيمة الاسم مكانه، خطوة خطوة.</span>
@@ -1116,7 +1106,7 @@ Step 4: Print XSquare, XCube</code></pre>
 
   <h4>يدويًا · By hand</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 18</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code>x = 4
 y = e ** sqrt(x)</code></pre>
     <div class="code-out">y = e ** sqrt(4)
@@ -1127,7 +1117,7 @@ y = 7.38</div>
 
   <h4>في Python · In Python</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 19</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code class="py">import math
 x = 4
 y = math.exp(math.sqrt(x))</code></pre>
@@ -1147,9 +1137,9 @@ y = math.exp(math.sqrt(x))</code></pre>
     </div></li>
   </ul>
 
-  <h4>تمرين الشريحة · The deck's exercise</h4>
+  <h4>تمرين · Exercise</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 19 · exercise</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">exercise</span></div>
     <pre><code class="py">x = 4
 y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
   </div>
@@ -1160,8 +1150,8 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
   <div class="callout trap">
     <div class="ct"><span class="ico">⚠</span> المصيدة</div>
     <div class="bi">
-      <p class="ar">في الشريحة 18 سطر <span class="term">y = 2.7182</span> مش الناتج النهائي — ده سطر التعويض عن <span class="term">e</span> بقيمتها. الناتج النهائي هو <b>7.38</b>. كتير بيقف عند 2.7182 ويحسبه إجابة.</p>
-      <p class="en">On slide 18 the line y = 2.7182 is not the final answer — it is the step that replaces e with its value. The final answer is 7.38. Students often stop at 2.7182.</p>
+      <p class="ar">سطر <span class="term">y = 2.7182</span> مش الناتج النهائي، ده سطر التعويض عن <span class="term">e</span> بقيمتها. الناتج النهائي هو <b>7.38</b>، وكتير بيقف عند 2.7182 ويحسبه إجابة.</p>
+      <p class="en">The line y = 2.7182 is not the final answer: it is the step that replaces e with its value. The final answer is 7.38, and stopping at 2.7182 is a common mistake.</p>
     </div>
     <div class="bi">
       <p class="ar">و<span class="term">math.exp(x)</span> معناها e مرفوعة لأس x، مش «exp للأس» بمعنى قوة.</p>
@@ -1177,7 +1167,6 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
       <p class="h-en">Memory, variables and types</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 20–25</p>
 
   <figure class="fig">
     <svg viewBox="0 0 760 380" role="img" aria-label="Memory locations: names on the left, values in cells, binary addresses on the far left" style="direction:ltr">
@@ -1213,8 +1202,8 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
       <text x="520" y="341" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
     </svg>
     <figcaption>
-      من الشريحة 20 — كل بايت له عنوان بالأرقام الثنائية، و٤ أو ٨ بايت بيكوّنوا memory location واحدة. البرامج بتسمّي الأماكن دي بحروف وأرقام.
-      <span class="en">From slide 20 — each byte has an address in binary; 4 or 8 bytes form one memory location. Programs name these locations with letters and numbers.</span>
+      كل بايت له عنوان بالأرقام الثنائية، و٤ أو ٨ بايت بيكوّنوا memory location واحدة. البرامج بتسمّي الأماكن دي بحروف وأرقام.
+      <span class="en">Each byte has an address in binary, and 4 or 8 bytes form one memory location. Programs name these locations with letters and numbers.</span>
     </figcaption>
   </figure>
 
@@ -1244,13 +1233,13 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
     </tbody>
   </table>
   <p class="bi">
-    <span class="ar">تمرين الشريحة 21: <span class="term">Xyz</span> ✔ · <span class="term">3xyz</span> ✘ (بيبدأ برقم) · <span class="term">x-y</span> ✘ (الشرطة مش مسموحة) · <span class="term">ab2cd</span> ✔ · <span class="term">a12345</span> ✔ · <span class="term">myvar</span> ✔ · <span class="term">AbCdE1234</span> ✔</span>
-    <span class="en">Slide 21 exercise: Xyz ✔ · 3xyz ✘ (starts with a digit) · x-y ✘ (the hyphen is not allowed) · ab2cd ✔ · a12345 ✔ · myvar ✔ · AbCdE1234 ✔</span>
+    <span class="ar">تمرين: <span class="term">Xyz</span> ✔ · <span class="term">3xyz</span> ✘ (بيبدأ برقم) · <span class="term">x-y</span> ✘ (الشرطة مش مسموحة) · <span class="term">ab2cd</span> ✔ · <span class="term">a12345</span> ✔ · <span class="term">myvar</span> ✔ · <span class="term">AbCdE1234</span> ✔</span>
+    <span class="en">Exercise: Xyz ✔ · 3xyz ✘ (starts with a digit) · x-y ✘ (the hyphen is not allowed) · ab2cd ✔ · a12345 ✔ · myvar ✔ · AbCdE1234 ✔</span>
   </p>
 
   <h4>الأنواع · Types</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slides 22–24</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code class="py">x = 4          # int
 y = x * 2      # y = 8, int
 type(x)        # &lt;class 'int'&gt;
@@ -1265,7 +1254,7 @@ x + '3'        # 'A3'
 x + 3          # TypeError</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 25 · conversions</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">conversions</span></div>
     <pre><code class="py">int('4')            # 4
 int(4.5)            # 4
 float('4.2')        # 4.2
@@ -1289,10 +1278,9 @@ str(4.2)            # '4.2'
       <p class="h-en">Getting input / displaying output</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 26–29</p>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 26</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code class="py">h = input('Enter height: ')</code></pre>
     <div class="code-out">Enter height: 5
 # h now holds the STRING '5' — the default input is string data type</div>
@@ -1303,14 +1291,14 @@ str(4.2)            # '4.2'
   </p>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 27 · with conversion</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">with conversion</span></div>
     <pre><code class="py">h = int(input('Enter height: '))</code></pre>
     <div class="code-out">Enter height: 5
 # input returns the string '5' → int('5') = 5 → h holds the INT 5</div>
   </div>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slides 28–29 · print</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">print</span></div>
     <pre><code class="py">print(h)                          # 5
 print(a)                          # 102
 print('Height = ' + str(h))       # Height = 5
@@ -1328,10 +1316,10 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
     </div></li>
   </ul>
   <div class="callout note">
-    <div class="ct"><span class="ico">◆</span> تمرين الشريحة 27</div>
+    <div class="ct"><span class="ico">◆</span> تمرين</div>
     <div class="bi">
-      <p class="ar">«اكتب جملة Python تاخد نصف قطر دايرة من المستخدم وتخزنه في R» — الإجابة اللي بتعمل نفس اللي في الشريحة: <span class="term">R = int(input('Enter radius: '))</span>.</p>
-      <p class="en">"Write a Python statement to take the circle radius from the user and store it in R" — the statement that does what the slide does: R = int(input('Enter radius: ')).</p>
+      <p class="ar">«اكتب جملة Python تاخد نصف قطر دايرة من المستخدم وتخزنه في R»، والإجابة اللي بتعمل كده: <span class="term">R = int(input(&#39;Enter radius: &#39;))</span>.</p>
+      <p class="en">"Write a Python statement to take the circle radius from the user and store it in R": the statement that does it is R = int(input(&#39;Enter radius: &#39;)).</p>
     </div>
   </div>
   <div class="callout trap">
@@ -1350,10 +1338,9 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
       <p class="h-en">Arithmetic expressions</p>
     </div>
   </div>
-  <p class="sec-slides">Slide 30</p>
 
   <table class="tbl">
-    <thead><tr><th>العملية</th><th>المعنى</th><th>مثال من الشريحة</th></tr></thead>
+    <thead><tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr></thead>
     <tbody>
       <tr><td class="ltr">**</td><td>Exponentiation (الأس)</td><td class="ltr">5**2 is 25</td></tr>
       <tr><td class="ltr">*</td><td>Multiplication</td><td class="ltr">4 * 2 → 8</td></tr>
@@ -1365,7 +1352,7 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
   </table>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 30 · worked example</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">worked example</span></div>
     <pre><code class="py">x = 4; y = 3.5; z = 2
 a = x + y - 5 / (3+z)
 b = a + x / 2</code></pre>
@@ -1379,15 +1366,15 @@ b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
       <p class="en">A semicolon can be used to separate multiple statements on one line.</p>
     </div></li>
     <li><div class="bi">
-      <p class="ar">العمليات بتتنفذ واحدة في المرة حسب الـ precedence. الشرائح بتقول صريح إن الـ precedence هيتدرس في محاضرات جاية.</p>
-      <p class="en">Operations are executed one at a time according to their precedence. The deck states plainly that precedence will be studied further in future lectures.</p>
+      <p class="ar">العمليات بتتنفذ واحدة في المرة حسب الـ precedence، والـ precedence نفسه هيتدرس في محاضرات جاية.</p>
+      <p class="en">Operations are executed one at a time according to their precedence. Precedence itself is studied further in later lectures.</p>
     </div></li>
   </ul>
   <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="ct"><span class="ico">◇</span> نقطة ناقصة</div>
     <div class="bi">
-      <p class="ar">المحاضرة مابتديش جدول precedence كامل — بتقول إنه جاي بعدين. الأسئلة هنا مابتسألش عن ترتيب عمليات مش مشروح؛ بتسأل عن التتابع اللي في الشريحة نفسها (الأقواس الأول، وبعدين الضرب/القسمة، وبعدين الجمع/الطرح).</p>
-      <p class="en">The lecture does not give a full precedence table — it says that comes later. The questions here never test precedence the deck has not shown; they follow the slide's own example (parentheses first, then * and /, then + and -).</p>
+      <p class="ar">مفيش جدول precedence كامل هنا، ومش محتاجينه في الجزء ده: الأقواس الأول، وبعدين الضرب/القسمة، وبعدين الجمع/الطرح. الأسئلة مابتسألش عن أي ترتيب أبعد من كده.</p>
+      <p class="en">There is no full precedence table yet, and none is needed here: parentheses first, then * and /, then + and -. The questions never test anything beyond that.</p>
     </div>
   </div>
 </article>
@@ -1399,11 +1386,10 @@ b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
       <p class="h-en">Building our first program</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 31–35</p>
 
   <p class="bi">
-    <span class="ar">الشريحة 31 بتعيد الخطوات الأربعة قبل أول برنامج — عشان تشوف الخطوات وهي بتشتغل على مسألة حقيقية.</span>
-    <span class="en">Slide 31 repeats the four steps before the first program, so you see them applied to a real problem.</span>
+    <span class="ar">الخطوات الأربعة بتتطبق هنا على مسألة حقيقية من أولها لآخرها.</span>
+    <span class="en">The four steps are applied here to a real problem, start to finish.</span>
   </p>
 
   <h4>مساحة المستطيل · Area of a rectangle</h4>
@@ -1417,7 +1403,7 @@ b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
     </tbody>
   </table>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slides 33–34 · program and testing</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">program and testing</span></div>
     <pre><code class="py">h = int(input('Enter height: '))
 w = int(input('Enter width: '))
 area = h * w
@@ -1431,7 +1417,7 @@ Enter width: 4
 
   <h4>مساحة الدائرة · Area of a circle</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 35</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code class="py">import math
 
 r = int(input('Enter radius:'))
@@ -1443,8 +1429,8 @@ print(area)</code></pre>
 # memory after running:  radius = 5   area = 78.5398</div>
   </div>
   <p class="bi">
-    <span class="ar">الخوارزمية في الشريحة: 1) خد نصف القطر r، 2) احسب area = pi*r**2، 3) اطبع area. الـ <span class="term">math.pi</span> جاية من مكتبة <span class="term">math</span>، عشان كده في <span class="term">import math</span> في الأول.</span>
-    <span class="en">The slide's algorithm: 1) get radius r, 2) calculate area = pi*r**2, 3) print area. math.pi comes from the math library, which is why the program starts with import math.</span>
+    <span class="ar">الخوارزمية: 1) خد نصف القطر r، 2) احسب area = pi*r**2، 3) اطبع area. الـ <span class="term">math.pi</span> جاية من مكتبة <span class="term">math</span>، عشان كده في <span class="term">import math</span> في الأول.</span>
+    <span class="en">The algorithm: 1) get radius r, 2) calculate area = pi*r**2, 3) print area. math.pi comes from the math library, which is why the program starts with import math.</span>
   </p>
 
   <div class="callout trap">
@@ -1454,8 +1440,8 @@ print(area)</code></pre>
       <p class="en">Leave out int() and h is a string, so h * w repeats text instead of computing an area. Use math.pi without import math and you get a NameError. Print area before computing it and you get one too.</p>
     </div>
     <div class="bi">
-      <p class="ar">الـ <span class="term">r = int(...)</span> معناه إن نص القطر لازم يكون عدد صحيح — الشريحة بتاخده int، فمفيش 5.5.</p>
-      <p class="en">r = int(...) means the radius must be a whole number — the slide takes it as an int, so 5.5 is not accepted.</p>
+      <p class="ar">الـ <span class="term">r = int(...)</span> معناه إن نص القطر لازم يكون عدد صحيح، وهو بيتقرا int، فمفيش 5.5.</p>
+      <p class="en">r = int(...) means the radius must be a whole number, and it is read as an int, so 5.5 is not accepted.</p>
     </div>
   </div>
 </article>
@@ -1467,11 +1453,10 @@ print(area)</code></pre>
       <p class="h-en">Sample programs</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 36–39</p>
 
   <h4>عدد الأتوبيسات · Number of buses</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 36 · algorithm</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">algorithm</span></div>
     <pre><code>1. Get number of students as numS
 2. Get the bus capacity as busC
 3. Calculate num of buses as
@@ -1479,7 +1464,7 @@ print(area)</code></pre>
 4. Print numB</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 37 · program</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">program</span></div>
     <pre><code class="py">import math
 numS = int(input('Enter number of students:'))
 busC = int(input('Enter bus capacity:'))
@@ -1493,7 +1478,7 @@ math.floor(1.2) = 1   (floor rounds down to the nearest integer)</div>
 
   <h4>عدد الدرزن والباقي · Dozens and remainder</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 38 · algorithm</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">algorithm</span></div>
     <pre><code>1. Get a number as N
 2. Calculate dozen = N/12 (no fraction)
 3. Calculate the remainder (r) of dividing N by 12
@@ -1501,7 +1486,7 @@ math.floor(1.2) = 1   (floor rounds down to the nearest integer)</div>
 5. Print r</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 39 · program</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">program</span></div>
     <pre><code class="py">import math
 N = int(input('Enter a number'))
 dozen = N // 12
@@ -1580,69 +1565,69 @@ print(r)</code></pre>
   <p class="pq-q">إيه الوحدة اللي بتنسّق عمل كل الوحدات التانية، وتبعت إشارات التحكم، وتحس بحالتها؟</p>
   <p class="pq-e">Which unit coordinates the operation of all the other units, sends control signals to them, and senses their status?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Control Unit</span></li><li class=""><span class="oa">Arithmetic and Logic Unit (ALU)</span></li><li class=""><span class="oa">Memory Unit</span></li><li class=""><span class="oa">Input Unit</span></li></ul>
-  <p class="pq-w">الشريحة 4 بتسمي الـ Control Unit «nerve center»: بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.</p>
-  <p class="pq-w e">Slide 4 calls the Control Unit the nerve center that sends control signals to all units and senses their status.</p>
+  <p class="pq-w">بتسمي الـ Control Unit «nerve center»: بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.</p>
+  <p class="pq-w e">calls the Control Unit the nerve center that sends control signals to all units and senses their status.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">2</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
   <p class="pq-q">إيه اللي بتعمله الـ Arithmetic and Logic Unit؟</p>
   <p class="pq-e">What does the Arithmetic and Logic Unit do?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتقرأ المعاملات من الذاكرة، وتعمل العملية، وتخزّن الناتج في الذاكرة</span><span class="oe">It reads the operands from memory, performs the operation, and stores the resultant value in memory.</span></li><li class=""><span class="oa">بتنسّق عمل الوحدات التانية</span><span class="oe">It coordinates the other units.</span></li><li class=""><span class="oa">بتستقبل الإدخال من المستخدم وتترجمه</span><span class="oe">It accepts input from the user and translates it.</span></li><li class=""><span class="oa">بتعرض المعلومات للعالم الخارجي</span><span class="oe">It displays processed information to the outside world.</span></li></ul>
-  <p class="pq-w">ده نص تعريف الشريحة 4 للـ ALU بالحرف.</p>
-  <p class="pq-w e">This is slide 4's definition of the ALU word for word.</p>
+  <p class="pq-w">ده نص تعريف للـ ALU بالحرف.</p>
+  <p class="pq-w e">This is 's definition of the ALU word for word.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">3</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
   <p class="pq-q">الكيبورد والـ joystick والـ microphone والـ mouse أمثلة على إيه؟</p>
   <p class="pq-e">A keyboard, a joystick, a microphone and a mouse are examples of what?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Input Unit</span></li><li class=""><span class="oa">Output Unit</span></li><li class=""><span class="oa">Memory Unit</span></li><li class=""><span class="oa">Control Unit</span></li></ul>
-  <p class="pq-w">الشريحة 4 بتديهم كأمثلة على الـ Input Unit، اللي بيستقبل الإدخال ويترجمه ويبعته للمعالج.</p>
-  <p class="pq-w e">Slide 4 gives them as examples of the Input Unit, which accepts input, translates it, and transmits it to the processor.</p>
+  <p class="pq-w">بتديهم كأمثلة على الـ Input Unit، اللي بيستقبل الإدخال ويترجمه ويبعته للمعالج.</p>
+  <p class="pq-w e">gives them as examples of the Input Unit, which accepts input, translates it, and transmits it to the processor.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">4</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
   <p class="pq-q">الشاشات والطابعات (2D و3D) والسماعات والبروجكتور أمثلة على إيه؟</p>
   <p class="pq-e">Monitors, printers (2D and 3D), speakers and projectors are examples of what?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Output Unit</span></li><li class=""><span class="oa">Input Unit</span></li><li class=""><span class="oa">ALU</span></li><li class=""><span class="oa">Memory Unit</span></li></ul>
-  <p class="pq-w">دي أمثلة الشريحة 4 على الـ Output Unit اللي بيعرض المعلومات للعالم برّه.</p>
-  <p class="pq-w e">These are slide 4's examples of the Output Unit, which displays processed information to the outside world.</p>
+  <p class="pq-w">دي أمثلة على الـ Output Unit اللي بيعرض المعلومات للعالم برّه.</p>
+  <p class="pq-w e">These are 's examples of the Output Unit, which displays processed information to the outside world.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">5</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
   <p class="pq-q">وظيفة الـ Memory Unit إيه بالظبط؟</p>
   <p class="pq-e">What exactly is the job of the Memory Unit?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتخزّن البرامج والبيانات</span><span class="oe">It stores programs and data.</span></li><li class=""><span class="oa">بتخزّن البيانات بس</span><span class="oe">It stores data only.</span></li><li class=""><span class="oa">بتنفّذ العمليات الحسابية</span><span class="oe">It performs arithmetic operations.</span></li><li class=""><span class="oa">بتترجم الإدخال للمعالج</span><span class="oe">It translates input for the processor.</span></li></ul>
-  <p class="pq-w">الشريحة 4: «Memory Unit: stores programs and data». البرامج نفسها بتتخزن، مش البيانات بس.</p>
-  <p class="pq-w e">Slide 4: "Memory Unit: stores programs and data." The programs themselves are stored, not just data.</p>
+  <p class="pq-w">«Memory Unit: stores programs and data». البرامج نفسها بتتخزن، مش البيانات بس.</p>
+  <p class="pq-w e">"Memory Unit: stores programs and data." The programs themselves are stored, not just data.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">6</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
-  <p class="pq-q">الذاكرة بتتقسم لكام فئة حسب الشريحة 4، وإيه هما؟</p>
-  <p class="pq-e">According to slide 4, memory has how many classes, and what are they?</p>
+  <p class="pq-q">الذاكرة بتتقسم لكام فئة حسب ، وإيه هما؟</p>
+  <p class="pq-e">According to , memory has how many classes, and what are they?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">فئتين: primary و secondary</span><span class="oe">Two classes: primary and secondary.</span></li><li class=""><span class="oa">فئتين: input و output</span><span class="oe">Two classes: input and output.</span></li><li class=""><span class="oa">تلاتة: cache و RAM و disk</span><span class="oe">Three: cache, RAM and disk.</span></li><li class=""><span class="oa">فئة واحدة بس</span><span class="oe">One class only.</span></li></ul>
-  <p class="pq-w">الشريحة بتقول «two classes primary and secondary» — وبس، من غير تفاصيل زيادة.</p>
+  <p class="pq-w">بتقول «two classes primary and secondary» — وبس، من غير تفاصيل زيادة.</p>
   <p class="pq-w e">The slide says "two classes primary and secondary" — and nothing more about them.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">7</span><span class="pq-meta">الهاردوير والسوفتوير · slide 3</span></div>
-  <p class="pq-q">في رسم الشريحة 3، إيه اللي جوه الـ Processor؟</p>
-  <p class="pq-e">In the slide 3 diagram, what is inside the Processor?</p>
+  <p class="pq-q">في رسم ، إيه اللي جوه الـ Processor؟</p>
+  <p class="pq-e">In , what is inside the Processor?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Control Unit و Arithmetic Logic Unit</span><span class="oe">The Control Unit and the Arithmetic Logic Unit.</span></li><li class=""><span class="oa">Memory Unit و Bus</span><span class="oe">The Memory Unit and the Bus.</span></li><li class=""><span class="oa">Input Unit و Output Unit</span><span class="oe">The Input Unit and the Output Unit.</span></li><li class=""><span class="oa">Memory Unit بس</span><span class="oe">The Memory Unit only.</span></li></ul>
   <p class="pq-w">الرسم بيحط الـ Control Unit والـ ALU جوه صندوق اسمه Processor.</p>
   <p class="pq-w e">The diagram places the Control Unit and the ALU inside a box labelled Processor.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">8</span><span class="pq-meta">الهاردوير والسوفتوير · slide 3</span></div>
-  <p class="pq-q">في رسم الشريحة 3، كل الوحدات متوصلة بإيه؟</p>
-  <p class="pq-e">In the slide 3 diagram, what are all the units connected to?</p>
+  <p class="pq-q">في رسم ، كل الوحدات متوصلة بإيه؟</p>
+  <p class="pq-e">In , what are all the units connected to?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الـ Bus</span></li><li class=""><span class="oa">الـ ALU</span></li><li class=""><span class="oa">الـ Input Unit</span></li><li class=""><span class="oa">الـ Memory Unit</span></li></ul>
-  <p class="pq-w">الرسم بيرسم شريط أفقي اسمه Bus، وكل الوحدات ليها سهم عليه. الشريحة 4 مابتعرّفش الـ Bus في النص، الرسم هو اللي بيوضّحه.</p>
-  <p class="pq-w e">The diagram draws a horizontal bar labelled Bus with an arrow to it from every unit. Slide 4 does not define the Bus in text; the diagram is what shows it.</p>
+  <p class="pq-w">الرسم بيرسم شريط أفقي اسمه Bus، وكل الوحدات ليها سهم عليه. مابتعرّفش الـ Bus في النص، الرسم هو اللي بيوضّحه.</p>
+  <p class="pq-w e">The diagram draws a horizontal bar labelled Bus with an arrow to it from every unit. does not define the Bus in text; the diagram is what shows it.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">9</span><span class="pq-meta">الهاردوير والسوفتوير · slide 5</span></div>
-  <p class="pq-q">إيه تعريف الـ software program في الشريحة 5؟</p>
-  <p class="pq-e">How does slide 5 define a software program?</p>
+  <p class="pq-q">إيه تعريف الـ software program ؟</p>
+  <p class="pq-e">How does define a software program?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">سلسلة من التعليمات</span><span class="oe">A sequence of instructions.</span></li><li class=""><span class="oa">مجموعة أجهزة متوصلة ببعض</span><span class="oe">A set of connected devices.</span></li><li class=""><span class="oa">مكان في الذاكرة بيتخزن فيه رقم</span><span class="oe">A memory location that holds a number.</span></li><li class=""><span class="oa">برنامج بلغة Python بس</span><span class="oe">A program written only in Python.</span></li></ul>
   <p class="pq-w">«A software program is a sequence of such instructions» — التعليمات دي هي القدرات اللي الكمبيوتر بينفذها.</p>
   <p class="pq-w e">"A software program is a sequence of such instructions" — those instructions being the capabilities the computer performs.</p>
@@ -1652,16 +1637,16 @@ print(r)</code></pre>
   <p class="pq-q">الكمبيوتر بينفّذ كام تعليمة في المرة الواحدة؟</p>
   <p class="pq-e">How many instructions does a computer perform at a time?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">واحدة</span><span class="oe">One.</span></li><li class=""><span class="oa">اتنين</span><span class="oe">Two.</span></li><li class=""><span class="oa">حسب سرعة المعالج</span><span class="oe">As many as the processor speed allows.</span></li><li class=""><span class="oa">كل التعليمات مع بعض</span><span class="oe">All of them together.</span></li></ul>
-  <p class="pq-w">الشريحة 5: «A computer can perform a specific set of instructions, one at a time».</p>
-  <p class="pq-w e">Slide 5: "A computer can perform a specific set of instructions, one at a time."</p>
+  <p class="pq-w">«A computer can perform a specific set of instructions, one at a time».</p>
+  <p class="pq-w e">"A computer can perform a specific set of instructions, one at a time."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">11</span><span class="pq-meta">الهاردوير والسوفتوير · slide 5</span></div>
-  <p class="pq-q">إيه اللي مش من القدرات الخمسة اللي عدّدتها الشريحة 5؟</p>
-  <p class="pq-e">Which of these is NOT one of the five capabilities listed on slide 5?</p>
+  <p class="pq-q">إيه اللي مش من القدرات الخمسة اللي عدّدتها ؟</p>
+  <p class="pq-e">Which of these is NOT one of the five capabilities listed ?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">تحميل فيديو من الإنترنت</span><span class="oe">Downloading a video from the internet.</span></li><li class=""><span class="oa">Get input</span></li><li class=""><span class="oa">Display output</span></li><li class=""><span class="oa">Repeat instructions</span></li></ul>
-  <p class="pq-w">القايمة في الشريحة 5: get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions. مفيش تحميل من الإنترنت.</p>
-  <p class="pq-w e">Slide 5's list is: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions. Downloading is not on it.</p>
+  <p class="pq-w">القايمة : get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions. مفيش تحميل من الإنترنت.</p>
+  <p class="pq-w e">'s list is: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions. Downloading is not on it.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">12</span><span class="pq-meta">الهاردوير والسوفتوير · slide 5</span></div>
@@ -1676,21 +1661,21 @@ print(r)</code></pre>
   <p class="pq-q">الوحدة اللي بتستقبل الإدخال من المستخدم وتترجمه وتبعته للمعالج هي:</p>
   <p class="pq-e">The unit that accepts input from users, translates it and transmits it to the processor is:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Input Unit</span></li><li class=""><span class="oa">Output Unit</span></li><li class=""><span class="oa">Control Unit</span></li><li class=""><span class="oa">Memory Unit</span></li></ul>
-  <p class="pq-w">ده نص تعريف الشريحة 4 للـ Input Unit.</p>
-  <p class="pq-w e">That is slide 4's definition of the Input Unit.</p>
+  <p class="pq-w">ده نص تعريف للـ Input Unit.</p>
+  <p class="pq-w e">That is 's definition of the Input Unit.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">14</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
   <p class="pq-q">الوحدة اللي بتعرض المعلومات بعد ما اتشغّلت للعالم برّه هي:</p>
   <p class="pq-e">The unit that displays processed information to the outside world is:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Output Unit</span></li><li class=""><span class="oa">Input Unit</span></li><li class=""><span class="oa">ALU</span></li><li class=""><span class="oa">Memory Unit</span></li></ul>
-  <p class="pq-w">الشريحة 4: «Output Unit: display processed information to the outside world».</p>
-  <p class="pq-w e">Slide 4: "Output Unit: display processed information to the outside world."</p>
+  <p class="pq-w">«Output Unit: display processed information to the outside world».</p>
+  <p class="pq-w e">"Output Unit: display processed information to the outside world."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">15</span><span class="pq-meta">الهاردوير والسوفتوير · slide 5</span></div>
-  <p class="pq-q">برنامج بياخد ٣ أرقام من المستخدم ويطبع أكبرهم — محتاج أنهي قدرات من قايمة الشريحة 5؟</p>
-  <p class="pq-e">A program that reads three numbers from the user and prints the largest needs which capabilities from slide 5's list?</p>
+  <p class="pq-q">برنامج بياخد ٣ أرقام من المستخدم ويطبع أكبرهم — محتاج أنهي قدرات من قايمة ؟</p>
+  <p class="pq-e">A program that reads three numbers from the user and prints the largest needs which capabilities 's list?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Get input، و compute a logical expression and branch، و display output</span><span class="oe">Get input, compute a logical expression and branch, and display output.</span></li><li class=""><span class="oa">Compute an arithmetic expression بس</span><span class="oe">Compute an arithmetic expression only.</span></li><li class=""><span class="oa">Repeat instructions بس</span><span class="oe">Repeat instructions only.</span></li><li class=""><span class="oa">Get input بس</span><span class="oe">Get input only.</span></li></ul>
   <p class="pq-w">لازم تاخد إدخال، وتقارن (تعبير منطقي وتفرّع) عشان تعرف الأكبر، وتطبع الناتج.</p>
   <p class="pq-w e">You need input, a comparison (logical expression and branch) to find the largest, and output to show it.</p>
@@ -1700,8 +1685,8 @@ print(r)</code></pre>
   <p class="pq-q">أنهي جملة صح عن الذاكرة؟</p>
   <p class="pq-e">Which statement about memory is correct?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتخزّن البرامج والبيانات مع بعض</span><span class="oe">It stores programs and data.</span></li><li class=""><span class="oa">بتخزّن البيانات بس</span><span class="oe">It stores data only.</span></li><li class=""><span class="oa">بتخزّن البرامج بس</span><span class="oe">It stores programs only.</span></li><li class=""><span class="oa">هي جزء من الـ ALU</span><span class="oe">It is part of the ALU.</span></li></ul>
-  <p class="pq-w">الشريحة 4 بتقول «stores programs and data». والذاكرة وحدة مستقلة، مش جزء من الـ ALU.</p>
-  <p class="pq-w e">Slide 4 says "stores programs and data". Memory is its own unit, not part of the ALU.</p>
+  <p class="pq-w">بتقول «stores programs and data». والذاكرة وحدة مستقلة، مش جزء من الـ ALU.</p>
+  <p class="pq-w e">says "stores programs and data". Memory is its own unit, not part of the ALU.</p>
 </div></section>
 <section class="p-sec"><h2 class="ph">3. الخوارزميات وإزاي تكتب برنامج <span class="ph-en">Algorithms: how to write a program</span></h2>
   <p class="ph-sub">30 سؤال · slides 6–16</p><div class="pq">
@@ -1709,23 +1694,23 @@ print(r)</code></pre>
   <p class="pq-q">إيه الترتيب الصح للخطوات الأربعة لكتابة برنامج؟</p>
   <p class="pq-e">What is the correct order of the four steps for writing a program?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">اقرأ المشكلة وحدد المدخلات والمخرجات ← اكتب الخطوات (algorithm) ← حوّلها كود (program) ← اختبر</span><span class="oe">Read the problem and identify input/output → write the steps (algorithm) → convert to code (program) → test.</span></li><li class=""><span class="oa">اكتب الكود ← اختبر ← اقرأ المشكلة ← اكتب الخطوات</span><span class="oe">Write code → test → read the problem → write the steps.</span></li><li class=""><span class="oa">اقرأ المشكلة ← اكتب الكود ← اكتب الخطوات ← اختبر</span><span class="oe">Read the problem → write code → write the steps → test.</span></li><li class=""><span class="oa">اختبر ← اكتب الكود ← اقرأ المشكلة ← اكتب الخطوات</span><span class="oe">Test → write code → read the problem → write the steps.</span></li></ul>
-  <p class="pq-w">الشريحة 10 بترقّمهم: 1) افهم المشكلة، 2) algorithm، 3) program، 4) testing.</p>
-  <p class="pq-w e">Slide 10 numbers them: 1) understand the problem, 2) algorithm, 3) program, 4) testing.</p>
+  <p class="pq-w">بترقّمهم: 1) افهم المشكلة، 2) algorithm، 3) program، 4) testing.</p>
+  <p class="pq-w e">numbers them: 1) understand the problem, 2) algorithm, 3) program, 4) testing.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">18</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 10</span></div>
   <p class="pq-q">الخطوة الأولى بتطلب تحدد إيه بالتحديد؟</p>
   <p class="pq-e">What exactly does the first step ask you to identify?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الـ input ومداه، والـ output، والعلاقة بينهم</span><span class="oe">The input and its range, the output, and the relationship between them.</span></li><li class=""><span class="oa">اسم البرنامج وامتداد الملف</span><span class="oe">The program name and file extension.</span></li><li class=""><span class="oa">نوع الكمبيوتر ولغة البرمجة</span><span class="oe">The computer model and the programming language.</span></li><li class=""><span class="oa">عدد الأسطر في الكود</span><span class="oe">The number of lines in the code.</span></li></ul>
-  <p class="pq-w">الشريحة 10: input و range، و output، والعلاقة (how to compute the output) اللي هي خطوة الفهم.</p>
-  <p class="pq-w e">Slide 10: the input and its range, the output, and the relationship (how to compute the output) — comprehension.</p>
+  <p class="pq-w">input و range، و output، والعلاقة (how to compute the output) اللي هي خطوة الفهم.</p>
+  <p class="pq-w e">the input and its range, the output, and the relationship (how to compute the output) — comprehension.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">19</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 10</span></div>
   <p class="pq-q">الخطوة اللي بتطلع منها الـ Algorithm هي أنهي واحدة؟</p>
   <p class="pq-e">Which step produces the Algorithm?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">التانية: اكتب أفكارك كسلسلة خطوات</span><span class="oe">Step 2: write your thoughts as a sequence of steps.</span></li><li class=""><span class="oa">التالتة: حوّل لغة البرمجة</span><span class="oe">Step 3: convert to code.</span></li><li class=""><span class="oa">الرابعة: اختبر</span><span class="oe">Step 4: test.</span></li><li class=""><span class="oa">الأولى: اقرأ المشكلة</span><span class="oe">Step 1: read the problem.</span></li></ul>
-  <p class="pq-w">الشريحة بتحط [Algorithm] جنب الخطوة 2.</p>
+  <p class="pq-w">بتحط [Algorithm] جنب الخطوة 2.</p>
   <p class="pq-w e">The slide puts [Algorithm] next to step 2.</p>
 </div>
 <div class="pq">
@@ -1733,7 +1718,7 @@ print(r)</code></pre>
   <p class="pq-q">الخطوة اللي بتطلع منها الـ Program هي:</p>
   <p class="pq-e">The step that produces the Program is:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">التالتة: حوّل الخطوات لكود</span><span class="oe">Step 3: convert the steps to code.</span></li><li class=""><span class="oa">التانية: اكتب الخطوات</span><span class="oe">Step 2: write the steps.</span></li><li class=""><span class="oa">الرابعة: اختبر</span><span class="oe">Step 4: test.</span></li><li class=""><span class="oa">الأولى: اقرأ المشكلة</span><span class="oe">Step 1: read the problem.</span></li></ul>
-  <p class="pq-w">الشريحة بتحط [Program] جنب الخطوة 3.</p>
+  <p class="pq-w">بتحط [Program] جنب الخطوة 3.</p>
   <p class="pq-w e">The slide puts [Program] next to step 3.</p>
 </div>
 <div class="pq">
@@ -1741,8 +1726,8 @@ print(r)</code></pre>
   <p class="pq-q">الـ Testing في الخطوة الرابعة معناه إيه بالظبط؟</p>
   <p class="pq-e">What does Testing in step 4 actually mean?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">تقارن ناتج برنامجك بناتج بشر</span><span class="oe">Compare your program's result against a human result.</span></li><li class=""><span class="oa">تتأكد إن الكود بيشتغل من غير أخطاء بس</span><span class="oe">Only check that the code runs without errors.</span></li><li class=""><span class="oa">تقرأ الكود تاني</span><span class="oe">Read the code again.</span></li><li class=""><span class="oa">تخلي حد تاني يكتبه</span><span class="oe">Have someone else write it.</span></li></ul>
-  <p class="pq-w">الشريحة 10: «compare your program result against a human result» — مش مجرد إنه اشتغل.</p>
-  <p class="pq-w e">Slide 10: "compare your program result against a human result" — not merely that it ran.</p>
+  <p class="pq-w">«compare your program result against a human result» — مش مجرد إنه اشتغل.</p>
+  <p class="pq-w e">"compare your program result against a human result" — not merely that it ran.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">22</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 10</span></div>
@@ -1757,15 +1742,15 @@ print(r)</code></pre>
   <p class="pq-q">كلمة Algorithm جاية من مين، وفين، وإمتى؟</p>
   <p class="pq-e">Where does the word algorithm come from, where, and when?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">محمد بن موسى الخوارزمي، بيت الحكمة في بغداد، القرن التاسع</span><span class="oe">Muḥammad ibn Musa al-Khwarizmi, the House of Wisdom in Baghdad, 9th century.</span></li><li class=""><span class="oa">إسحاق نيوتن، لندن، القرن السابع عشر</span><span class="oe">Isaac Newton, London, 17th century.</span></li><li class=""><span class="oa">ألان تورينج، مانشستر، القرن العشرين</span><span class="oe">Alan Turing, Manchester, 20th century.</span></li><li class=""><span class="oa">الخوارزمي، القاهرة، القرن الحداشر</span><span class="oe">al-Khwarizmi, Cairo, 11th century.</span></li></ul>
-  <p class="pq-w">الشريحة 11: الخوارزمي، من أول مديري بيت الحكمة، بغداد، القرن التاسع.</p>
-  <p class="pq-w e">Slide 11: al-Khwarizmi, one of the first Directors of the House of Wisdom, Baghdad, 9th century.</p>
+  <p class="pq-w">الخوارزمي، من أول مديري بيت الحكمة، بغداد، القرن التاسع.</p>
+  <p class="pq-w e">al-Khwarizmi, one of the first Directors of the House of Wisdom, Baghdad, 9th century.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">24</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 11</span></div>
-  <p class="pq-q">التعريف غير الرسمي للخوارزمية في الشريحة 11 هو:</p>
-  <p class="pq-e">The informal definition of an algorithm on slide 11 is:</p>
+  <p class="pq-q">التعريف غير الرسمي للخوارزمية هو:</p>
+  <p class="pq-e">The informal definition of an algorithm is:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">مجموعة خطوات بتوصف إزاي تتعمل مهمة</span><span class="oe">A set of steps that describes how a task can be performed.</span></li><li class=""><span class="oa">برنامج مكتوب بلغة Python</span><span class="oe">A program written in Python.</span></li><li class=""><span class="oa">رسم بياني للبيانات</span><span class="oe">A graph of the data.</span></li><li class=""><span class="oa">قاعدة بيانات فيها النتائج</span><span class="oe">A database holding the results.</span></li></ul>
-  <p class="pq-w">ده نص الشريحة: «a set of steps that describes how a task can be performed».</p>
+  <p class="pq-w">ده نص : «a set of steps that describes how a task can be performed».</p>
   <p class="pq-w e">The slide says: "a set of steps that describes how a task can be performed."</p>
 </div>
 <div class="pq">
@@ -1773,7 +1758,7 @@ print(r)</code></pre>
   <p class="pq-q">عبارة «لو مفيش خوارزمية لحل مشكلة، يبقى حلها خارج قدرات الأجهزة» معناها إيه؟</p>
   <p class="pq-e">"If no algorithm exists for solving a problem, then the solution lies beyond the capabilities of machines" means what?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الآلة مش هتحل مشكلة مفيش لها خطوات محددة</span><span class="oe">A machine cannot solve a problem that has no defined steps.</span></li><li class=""><span class="oa">كل مشكلة ليها خوارزمية لازم</span><span class="oe">Every problem has an algorithm.</span></li><li class=""><span class="oa">الأجهزة أسرع من البشر دايماً</span><span class="oe">Machines are always faster than people.</span></li><li class=""><span class="oa">الخوارزمية لازم تكون بلغة برمجة</span><span class="oe">An algorithm must be in a programming language.</span></li></ul>
-  <p class="pq-w">الشريحة بتقول إن الخوارزمية شرط: من غيرها مفيش حل على الآلة. الجملة من كتاب Brookshear اللي الشرائح بتستشهد بيه.</p>
+  <p class="pq-w">بتقول إن الخوارزمية شرط: من غيرها مفيش حل على الآلة. الجملة من كتاب Brookshear اللي بتستشهد بيه.</p>
   <p class="pq-w e">The slide makes the algorithm a precondition: without one there is no machine solution. The line comes from Brookshear, which the slide cites.</p>
 </div>
 <div class="pq">
@@ -1781,64 +1766,64 @@ print(r)</code></pre>
   <p class="pq-q">التعريف الرسمي للخوارزمية بيقوم على تلات صفات. إيه هما؟</p>
   <p class="pq-e">The formal definition rests on three properties. What are they?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Ordered و Executable و Terminating</span><span class="oe">Ordered, Executable, Terminating.</span></li><li class=""><span class="oa">Fast و Short و Pretty</span><span class="oe">Fast, Short, Pretty.</span></li><li class=""><span class="oa">Input و Output و Memory</span><span class="oe">Input, Output, Memory.</span></li><li class=""><span class="oa">Readable و Short و Simple</span><span class="oe">Readable, Short, Simple.</span></li></ul>
-  <p class="pq-w">الشريحة 12: «an ordered set of executable steps that defines a terminating process».</p>
-  <p class="pq-w e">Slide 12: "an ordered set of executable steps that defines a terminating process."</p>
+  <p class="pq-w">«an ordered set of executable steps that defines a terminating process».</p>
+  <p class="pq-w e">"an ordered set of executable steps that defines a terminating process."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">27</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 12</span></div>
   <p class="pq-q">يعني إيه «Ordered» في تعريف الخوارزمية؟</p>
   <p class="pq-e">What does "ordered" mean in the definition of an algorithm?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الخطوات بتتنفذ في تسلسل</span><span class="oe">The steps are executed in a sequence.</span></li><li class=""><span class="oa">الخطوات مرتبة أبجدياً</span><span class="oe">The steps are sorted alphabetically.</span></li><li class=""><span class="oa">الخطوات مكتوبة بالترتيب التنازلي</span><span class="oe">The steps are written in descending order.</span></li><li class=""><span class="oa">الخطوات اختيارية</span><span class="oe">The steps are optional.</span></li></ul>
-  <p class="pq-w">الشريحة 12: «Steps are executed in a sequence» — وبتذكر إن الخوارزميات المتوازية ليها أكتر من مسار تنفيذ.</p>
-  <p class="pq-w e">Slide 12: "Steps are executed in a sequence" — noting that parallel algorithms may have more than one execution path.</p>
+  <p class="pq-w">«Steps are executed in a sequence» — وبتذكر إن الخوارزميات المتوازية ليها أكتر من مسار تنفيذ.</p>
+  <p class="pq-w e">"Steps are executed in a sequence" — noting that parallel algorithms may have more than one execution path.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">28</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 12</span></div>
-  <p class="pq-q">أنهي مثال من الشريحة 12 بيوضّح خطوة مش Executable؟</p>
-  <p class="pq-e">Which example from slide 12 shows a step that is not executable?</p>
+  <p class="pq-q">أنهي مثال بيوضّح خطوة مش Executable؟</p>
+  <p class="pq-e">Which example shows a step that is not executable?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">اعمل ليستة بكل الأعداد الصحيحة الموجبة</span><span class="oe">Make a list of all the positive integers.</span></li><li class=""><span class="oa">اقرأ نصف القطر من المستخدم</span><span class="oe">Get the radius from the user.</span></li><li class=""><span class="oa">احسب المساحة = Pi * R * R</span><span class="oe">Calculate Area = Pi * Radius * Radius.</span></li><li class=""><span class="oa">اطبع المساحة</span><span class="oe">Print Area.</span></li></ul>
-  <p class="pq-w">الشريحة 12 بتحط السؤال ده تحت «Executable» — الليستة دي مالهاش نهاية، فمش خطوة تتعمل.</p>
-  <p class="pq-w e">Slide 12 puts this question under "Executable" — that list never ends, so it is not a step that can be done.</p>
+  <p class="pq-w">بتحط السؤال ده تحت «Executable» — الليستة دي مالهاش نهاية، فمش خطوة تتعمل.</p>
+  <p class="pq-w e">puts this question under "Executable" — that list never ends, so it is not a step that can be done.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">29</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 12</span></div>
-  <p class="pq-q">الشرائح بتذكر استثناء لإيه في صفة «Terminating»؟</p>
+  <p class="pq-q">بتذكر استثناء لإيه في صفة «Terminating»؟</p>
   <p class="pq-e">What exception does the deck give for "terminating"?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">عمليات مفيدة مالهاش نهاية زي متابعة العلامات الحيوية لمريض</span><span class="oe">Meaningful non-terminating processes such as monitoring a patient's vital signs.</span></li><li class=""><span class="oa">البرامج اللي بتاخد إدخال من المستخدم</span><span class="oe">Programs that read user input.</span></li><li class=""><span class="oa">البرامج اللي فيها while loop</span><span class="oe">Programs with a while loop.</span></li><li class=""><span class="oa">البرامج اللي بتطبع كتير</span><span class="oe">Programs that print a lot.</span></li></ul>
-  <p class="pq-w">الشريحة 12: «some meaningful non-terminating processes such as monitoring the vital signs of a patient».</p>
-  <p class="pq-w e">Slide 12: "some meaningful non-terminating processes such as monitoring the vital signs of a patient."</p>
+  <p class="pq-w">«some meaningful non-terminating processes such as monitoring the vital signs of a patient».</p>
+  <p class="pq-w e">"some meaningful non-terminating processes such as monitoring the vital signs of a patient."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">30</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 12</span></div>
   <p class="pq-q">الخوارزميات المتوازية (parallel) إيه اللي بيختلف فيها عن صفة «Ordered»؟</p>
   <p class="pq-e">What is different about parallel algorithms with respect to "ordered"?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">ممكن يكون ليها أكتر من مسار تنفيذ</span><span class="oe">They may have more than one execution path.</span></li><li class=""><span class="oa">مالهاش خطوات</span><span class="oe">They have no steps.</span></li><li class=""><span class="oa">بتنفّذ خطوة واحدة بس</span><span class="oe">They execute only one step.</span></li><li class=""><span class="oa">مبتنتهيش أبداً</span><span class="oe">They never terminate.</span></li></ul>
-  <p class="pq-w">الشريحة 12 بين قوسين: «In parallel algorithms, we may have more than one execution path».</p>
-  <p class="pq-w e">Slide 12 in parentheses: "In parallel algorithms, we may have more than one execution path."</p>
+  <p class="pq-w">بين قوسين: «In parallel algorithms, we may have more than one execution path».</p>
+  <p class="pq-w e">in parentheses: "In parallel algorithms, we may have more than one execution path."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">31</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 12</span></div>
   <p class="pq-q">الخوارزميات الـ nondeterministic بالنسبة لصفة «Ordered»:</p>
   <p class="pq-e">Nondeterministic algorithms, with respect to "ordered":</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">مش بتلتزم بالقيد ده</span><span class="oe">Do not conform to that restriction.</span></li><li class=""><span class="oa">بتلتزم أكتر من غيرها</span><span class="oe">Conform more strictly than others.</span></li><li class=""><span class="oa">هي نفس المتوازية بالظبط</span><span class="oe">Are exactly the same as parallel ones.</span></li><li class=""><span class="oa">مبتنفعش تبقى خوارزمية</span><span class="oe">Cannot be algorithms at all.</span></li></ul>
-  <p class="pq-w">الشريحة 12: «Some algorithms (nondeterministic algorithms) do not conform to this restriction».</p>
-  <p class="pq-w e">Slide 12: "Some algorithms (nondeterministic algorithms) do not conform to this restriction."</p>
+  <p class="pq-w">«Some algorithms (nondeterministic algorithms) do not conform to this restriction».</p>
+  <p class="pq-w e">"Some algorithms (nondeterministic algorithms) do not conform to this restriction."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">32</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 13</span></div>
-  <p class="pq-q">إيه وصف الـ Pseudocode في الشريحة 13؟</p>
-  <p class="pq-e">How does slide 13 describe pseudocode?</p>
+  <p class="pq-q">إيه وصف الـ Pseudocode ؟</p>
+  <p class="pq-e">How does describe pseudocode?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، وأقل رسمية من لغة البرمجة</span><span class="oe">An intuitive notational system where ideas are expressed informally; less formal than the target language.</span></li><li class=""><span class="oa">تمثيل رسومي بالأسهم والأشكال</span><span class="oe">A graphical representation with arrows and shapes.</span></li><li class=""><span class="oa">كود Python جاهز للتشغيل</span><span class="oe">Ready-to-run Python code.</span></li><li class=""><span class="oa">لغة برمجة رسمية معتمدة</span><span class="oe">A formal, standardized programming language.</span></li></ul>
-  <p class="pq-w">الشريحة 13: intuitive، informal، less formal من اللغة الهدف، وأسهل وأوضح.</p>
-  <p class="pq-w e">Slide 13: intuitive, informal, less formal than the target language, flexible and easy to understand.</p>
+  <p class="pq-w">intuitive، informal، less formal من اللغة الهدف، وأسهل وأوضح.</p>
+  <p class="pq-w e">intuitive, informal, less formal than the target language, flexible and easy to understand.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">33</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 13</span></div>
-  <p class="pq-q">الـ Flowchart في الشريحة 13 هو:</p>
-  <p class="pq-e">A flowchart, per slide 13, is:</p>
+  <p class="pq-q">الـ Flowchart هو:</p>
+  <p class="pq-e">A flowchart, per , is:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">تمثيل رسومي للخوارزمية بيوضّح الانتقالات ومسارات التنفيذ</span><span class="oe">A graphical representation of an algorithm that shows transitions and execution paths.</span></li><li class=""><span class="oa">طريقة كتابة أفكار بشكل نصي غير رسمي</span><span class="oe">A way of writing ideas informally as text.</span></li><li class=""><span class="oa">نوع من أنواع الذاكرة</span><span class="oe">A kind of memory.</span></li><li class=""><span class="oa">اختصار لـ for loop</span><span class="oe">Short for a for loop.</span></li></ul>
-  <p class="pq-w">الشريحة 13: graphical representation، وبتدي طريقة بسيطة لتصوّر الانتقالات وتحليل مسارات التنفيذ.</p>
-  <p class="pq-w e">Slide 13: a graphical representation that provides a simple way to visualize transitions and analyze execution paths.</p>
+  <p class="pq-w">graphical representation، وبتدي طريقة بسيطة لتصوّر الانتقالات وتحليل مسارات التنفيذ.</p>
+  <p class="pq-w e">a graphical representation that provides a simple way to visualize transitions and analyze execution paths.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">34</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 14</span></div>
@@ -1861,8 +1846,8 @@ print(r)</code></pre>
   <p class="pq-q">العلاقة الصحيحة لتحويل Fahrenheit لـ Celsius هي:</p>
   <p class="pq-e">The correct relationship for converting Fahrenheit to Celsius is:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">C = 5/9 * (F - 32)</span></li><li class=""><span class="oa">C = (F - 32) * 9/5</span></li><li class=""><span class="oa">C = 9/5 * F + 32</span></li><li class=""><span class="oa">C = F * 5/9</span></li></ul>
-  <p class="pq-w">الشريحة 15: T(°C) = (T(°F) - 32) × 5/9، والخطوة 2 بتكتبها C = 5/9 * (F-32).</p>
-  <p class="pq-w e">Slide 15: T(°C) = (T(°F) - 32) × 5/9, and step 2 writes it as C = 5/9 * (F-32).</p>
+  <p class="pq-w">T(°C) = (T(°F) - 32) × 5/9، والخطوة 2 بتكتبها C = 5/9 * (F-32).</p>
+  <p class="pq-w e">T(°C) = (T(°F) - 32) × 5/9, and step 2 writes it as C = 5/9 * (F-32).</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">37</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 15</span></div>
@@ -1893,8 +1878,8 @@ print(r)</code></pre>
   <p class="pq-q">في مثال X² و X³، إزاي بيتحسب XCube؟</p>
   <p class="pq-e">In the X²/X³ example, how is XCube computed?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">XCube = XSquare * X</span></li><li class=""><span class="oa">XCube = X * X</span></li><li class=""><span class="oa">XCube = XSquare * XSquare</span></li><li class=""><span class="oa">XCube = XSquare / X</span></li></ul>
-  <p class="pq-w">الشريحة 16: «Step 3: Set XCube = XSquare * X» — بيستخدم ناتج الخطوة اللي قبلها.</p>
-  <p class="pq-w e">Slide 16: "Step 3: Set XCube = XSquare * X" — it uses the result of the previous step.</p>
+  <p class="pq-w">«Step 3: Set XCube = XSquare * X» — بيستخدم ناتج الخطوة اللي قبلها.</p>
+  <p class="pq-w e">"Step 3: Set XCube = XSquare * X" — it uses the result of the previous step.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">41</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 16</span></div>
@@ -1902,30 +1887,30 @@ print(r)</code></pre>
   <p class="pq-e">If we swap step 2 and step 3 in the X²/X³ example, what goes wrong?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الخطوة بقت بتستخدم XSquare قبل ما يتحسب</span><span class="oe">A step uses XSquare before it has been computed.</span></li><li class=""><span class="oa">مفيش مشكلة خالص</span><span class="oe">No problem at all.</span></li><li class=""><span class="oa">البرنامج هيطبع مرتين</span><span class="oe">The program would print twice.</span></li><li class=""><span class="oa">X هيبقى نص</span><span class="oe">X would become a string.</span></li></ul>
   <p class="pq-w">XCube = XSquare * X محتاج XSquare موجود. الاعتماديات هي اللي بتحدد الترتيب (شريحة 7).</p>
-  <p class="pq-w e">XCube = XSquare * X needs XSquare to exist. Dependencies determine the order (slide 7).</p>
+  <p class="pq-w e">XCube = XSquare * X needs XSquare to exist. Dependencies determine the order ().</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">42</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 8</span></div>
   <p class="pq-q">في وصفة الأومليت بـ while، إيه الشرط اللي لازم يفضل صح عشان التكرار يكمل؟</p>
   <p class="pq-e">In the while-loop omelette recipe, which condition must stay true for the loop to keep repeating?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">«not well mixed» — لسه مش مختلط كويس</span><span class="oe">"not well mixed".</span></li><li class=""><span class="oa">«hot pan» — الطاسة سخنة</span><span class="oe">"hot pan".</span></li><li class=""><span class="oa">«2 eggs» — بيضتين</span><span class="oe">"2 eggs".</span></li><li class=""><span class="oa">«grains of salt» — شوية ملح</span><span class="oe">"grains of salt".</span></li></ul>
-  <p class="pq-w">الشريحة 8: «While not well mixed: mix together in the bowl» — والشرط هو اللي بيخلي الـ while تكرر.</p>
-  <p class="pq-w e">Slide 8: "While not well mixed: mix together in the bowl" — the condition is what keeps the while iterating.</p>
+  <p class="pq-w">«While not well mixed: mix together in the bowl» — والشرط هو اللي بيخلي الـ while تكرر.</p>
+  <p class="pq-w e">"While not well mixed: mix together in the bowl" — the condition is what keeps the while iterating.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">43</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 9</span></div>
-  <p class="pq-q">لو عايز تعمل ٥ أطباق أومليت، الشرائح بتستخدم أنهي نوع تكرار؟</p>
+  <p class="pq-q">لو عايز تعمل ٥ أطباق أومليت، بتستخدم أنهي نوع تكرار؟</p>
   <p class="pq-e">To make five omelette plates, which kind of loop does the deck use?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">for loop بعدد مرات معروف</span><span class="oe">A for loop, repeating a known number of times.</span></li><li class=""><span class="oa">while loop بشرط</span><span class="oe">A while loop with a condition.</span></li><li class=""><span class="oa">مفيش تكرار</span><span class="oe">No loop at all.</span></li><li class=""><span class="oa">دالة جاهزة</span><span class="oe">A built-in function.</span></li></ul>
-  <p class="pq-w">الشريحة 9: «Repeat 5 times» — وده الـ for loop اللي بيتكرر عدد معروف من المرات.</p>
-  <p class="pq-w e">Slide 9: "Repeat 5 times" — the for loop, which repeats a known number of times.</p>
+  <p class="pq-w">«Repeat 5 times» — وده الـ for loop اللي بيتكرر عدد معروف من المرات.</p>
+  <p class="pq-w e">"Repeat 5 times" — the for loop, which repeats a known number of times.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">44</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 7</span></div>
-  <p class="pq-q">حسب الشريحة 7، تغيير ترتيب خطوات الوصفة:</p>
-  <p class="pq-e">According to slide 7, changing the order of a recipe's steps:</p>
+  <p class="pq-q">حسب ، تغيير ترتيب خطوات الوصفة:</p>
+  <p class="pq-e">According to , changing the order of a recipe's steps:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">ممكن يخرّبها — مش لازم دايماً</span><span class="oe">May ruin it — not always.</span></li><li class=""><span class="oa">بايظها دايماً</span><span class="oe">Always ruins it.</span></li><li class=""><span class="oa">مابيأثرش خالص</span><span class="oe">Never matters.</span></li><li class=""><span class="oa">بيخليها أسرع</span><span class="oe">Makes it faster.</span></li></ul>
-  <p class="pq-w">الشريحة بتكتب «changing order MAY ruin it» وبتسأل عن أمثلة من غير ما تجزم.</p>
+  <p class="pq-w">بتكتب «changing order MAY ruin it» وبتسأل عن أمثلة من غير ما تجزم.</p>
   <p class="pq-w e">The slide writes "changing order MAY ruin it" and asks about examples without asserting an outcome.</p>
 </div>
 <div class="pq">
@@ -1933,64 +1918,64 @@ print(r)</code></pre>
   <p class="pq-q">إيه اللي بيحدد الترتيب الصح للخطوات؟</p>
   <p class="pq-e">What determines the correct order of the steps?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الاعتماديات: كل خطوة بتبني على اللي قبلها</span><span class="oe">Dependencies: each step builds on the previous ones.</span></li><li class=""><span class="oa">طول الخطوة</span><span class="oe">The length of each step.</span></li><li class=""><span class="oa">ترتيب الحروف</span><span class="oe">Alphabetical order.</span></li><li class=""><span class="oa">عدد الخطوات</span><span class="oe">The number of steps.</span></li></ul>
-  <p class="pq-w">الشريحة 7: «Dependencies (building on previous steps) is the key to determine the order».</p>
-  <p class="pq-w e">Slide 7: "Dependencies (building on previous steps) is the key to determine the order."</p>
+  <p class="pq-w">«Dependencies (building on previous steps) is the key to determine the order».</p>
+  <p class="pq-w e">"Dependencies (building on previous steps) is the key to determine the order."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">46</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 7</span></div>
-  <p class="pq-q">ليه الشريحة بتشبّه الوصفة بالخوارزمية؟</p>
+  <p class="pq-q">ليه بتشبّه الوصفة بالخوارزمية؟</p>
   <p class="pq-e">Why does the deck compare a recipe to an algorithm?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">لأن الاتنين سلسلة خطوات ليها ترتيب</span><span class="oe">Because both are a sequence of steps that has an order.</span></li><li class=""><span class="oa">لأن الاتنين بيتكتبوا بـ Python</span><span class="oe">Because both are written in Python.</span></li><li class=""><span class="oa">لأن الاتنين بيتنفذوا على الكمبيوتر</span><span class="oe">Because both run on a computer.</span></li><li class=""><span class="oa">لأن الاتنين مالهمش نهاية</span><span class="oe">Because neither terminates.</span></li></ul>
-  <p class="pq-w">الشريحة 7 بتقول المشترك: sequence of steps، وليه ترتيب، والترتيب بيتحدد بالاعتماديات.</p>
-  <p class="pq-w e">Slide 7 states the common ground: a sequence of steps, with an order, and dependencies determine that order.</p>
+  <p class="pq-w">بتقول المشترك: sequence of steps، وليه ترتيب، والترتيب بيتحدد بالاعتماديات.</p>
+  <p class="pq-w e">states the common ground: a sequence of steps, with an order, and dependencies determine that order.</p>
 </div></section>
 <section class="p-sec"><h2 class="ph">4. التعويض <span class="ph-en">Substitution</span></h2>
   <p class="ph-sub">18 سؤال · slides 17–19</p><div class="pq">
   <div class="pq-h"><span class="pq-n">47</span><span class="pq-meta">التعويض · slide 17</span></div>
-  <p class="pq-q">ليه الشرائح بتقول إن السوفتوير بيتبع نفس مفاهيم تقييم التعابير الرياضية؟</p>
+  <p class="pq-q">ليه بتقول إن السوفتوير بيتبع نفس مفاهيم تقييم التعابير الرياضية؟</p>
   <p class="pq-e">Why does the deck say software follows the same concepts as evaluating mathematical expressions?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">لأن السوفتوير اتطوّر الأول عشان يحل مسائل رياضية</span><span class="oe">Because software evolved first to serve solving mathematical problems.</span></li><li class=""><span class="oa">لأن الرياضيات أسهل من البرمجة</span><span class="oe">Because mathematics is easier than programming.</span></li><li class=""><span class="oa">لأن الكمبيوتر بيفهم الرياضيات بس</span><span class="oe">Because computers understand only mathematics.</span></li><li class=""><span class="oa">لأن كل البرامج بتتكتب بمعادلات</span><span class="oe">Because all programs are written as equations.</span></li></ul>
-  <p class="pq-w">الشريحة 17: «Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions».</p>
-  <p class="pq-w e">Slide 17: "Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions."</p>
+  <p class="pq-w">«Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions».</p>
+  <p class="pq-w e">"Software evolved first to serve solving mathematical problems. Therefore, it follows the main concepts of evaluating expressions."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">48</span><span class="pq-meta">التعويض · slide 17</span></div>
   <p class="pq-q">يعني إيه Substitution؟</p>
   <p class="pq-e">What is substitution?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">إنك تحط قيمة الاسم مكانه وتكمّل خطوة خطوة</span><span class="oe">Replacing a name with its value and continuing step by step.</span></li><li class=""><span class="oa">إنك تغيّر اسم المتغير</span><span class="oe">Renaming a variable.</span></li><li class=""><span class="oa">إنك تحذف سطر من الكود</span><span class="oe">Deleting a line of code.</span></li><li class=""><span class="oa">إنك تطبع القيمة</span><span class="oe">Printing the value.</span></li></ul>
-  <p class="pq-w">الشريحة 17: «Substitution in mathematical expressions works the same way in code» — الاسم بيتشال وقيمته بتتحط مكانه.</p>
-  <p class="pq-w e">Slide 17: "Substitution in mathematical expressions works the same way in code" — the name is replaced by its value.</p>
+  <p class="pq-w">«Substitution in mathematical expressions works the same way in code» — الاسم بيتشال وقيمته بتتحط مكانه.</p>
+  <p class="pq-w e">"Substitution in mathematical expressions works the same way in code" — the name is replaced by its value.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">49</span><span class="pq-meta">التعويض · slide 19</span></div>
   <p class="pq-q">في <span class="term">math.exp(math.sqrt(x))</span>، إيه أول حاجة بتتحسب؟</p>
   <p class="pq-e">In math.exp(math.sqrt(x)), what is computed first?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">math.sqrt(x)</span></li><li class=""><span class="oa">math.exp</span></li><li class=""><span class="oa">الاتنين مع بعض</span><span class="oe">Both at the same time</span></li><li class=""><span class="oa">اللي على الشمال</span><span class="oe">The leftmost one</span></li></ul>
-  <p class="pq-w">الشريحة 19 بتمشي من جوّه لبرّه: أول حاجة math.sqrt(4) بترجع 2، وبعدها math.exp(2).</p>
-  <p class="pq-w e">Slide 19 works inside-out: first math.sqrt(4) returns 2, then math.exp(2).</p>
+  <p class="pq-w">بتمشي من جوّه لبرّه: أول حاجة math.sqrt(4) بترجع 2، وبعدها math.exp(2).</p>
+  <p class="pq-w e">works inside-out: first math.sqrt(4) returns 2, then math.exp(2).</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">50</span><span class="pq-meta">التعويض · slide 19</span></div>
   <p class="pq-q"><span class="term">math.sqrt(4)</span> بترجع إيه؟</p>
   <p class="pq-e">What does math.sqrt(4) return?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">2</span></li><li class=""><span class="oa">4</span></li><li class=""><span class="oa">16</span></li><li class=""><span class="oa">2.0 فقط كنص</span><span class="oe">2.0 as a string</span></li></ul>
-  <p class="pq-w">الشريحة 19: «Function math.sqrt(4) ... returns back 2».</p>
-  <p class="pq-w e">Slide 19: "Function math.sqrt(4) ... returns back 2."</p>
+  <p class="pq-w">«Function math.sqrt(4) ... returns back 2».</p>
+  <p class="pq-w e">"Function math.sqrt(4) ... returns back 2."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">51</span><span class="pq-meta">التعويض · slide 19</span></div>
-  <p class="pq-q"><span class="term">math.exp(2)</span> بترجع إيه (زي ما الشريحة بتحسبها)؟</p>
+  <p class="pq-q"><span class="term">math.exp(2)</span> بترجع إيه (زي ما بتحسبها)؟</p>
   <p class="pq-e">What does math.exp(2) return, as the slide computes it?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">7.38</span></li><li class=""><span class="oa">2.7182</span></li><li class=""><span class="oa">2</span></li><li class=""><span class="oa">4</span></li></ul>
-  <p class="pq-w">الشريحة 19: «Function math.exp(2) ... returns back 7.38 which gets assigned to y». و2.7182 هي قيمة e نفسها، مش الناتج.</p>
-  <p class="pq-w e">Slide 19: "Function math.exp(2) ... returns back 7.38 which gets assigned to y." 2.7182 is the value of e itself, not the result.</p>
+  <p class="pq-w">«Function math.exp(2) ... returns back 7.38 which gets assigned to y». و2.7182 هي قيمة e نفسها، مش الناتج.</p>
+  <p class="pq-w e">"Function math.exp(2) ... returns back 7.38 which gets assigned to y." 2.7182 is the value of e itself, not the result.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">52</span><span class="pq-meta">التعويض · slide 18</span></div>
   <p class="pq-q">x = 4 و y = e^√x — الناتج النهائي لـ y؟</p>
   <p class="pq-e">With x = 4 and y = e^√x, the final value of y is?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">7.38</span></li><li class=""><span class="oa">2.7182</span></li><li class=""><span class="oa">4</span></li><li class=""><span class="oa">2</span></li></ul>
-  <p class="pq-w">√4 = 2، و e² = 7.38. الشريحة بتمشي: e^√4 ← e^2 ← 2.7182² ← 7.38.</p>
+  <p class="pq-w">√4 = 2، و e² = 7.38. بتمشي: e^√4 ← e^2 ← 2.7182² ← 7.38.</p>
   <p class="pq-w e">√4 = 2, and e² = 7.38. The slide goes: e^√4 → e^2 → 2.7182² → 7.38.</p>
 </div>
 <div class="pq">
@@ -1998,24 +1983,24 @@ print(r)</code></pre>
   <p class="pq-q"><span class="term">import math</span> بتعمل إيه؟</p>
   <p class="pq-e">What does import math do?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتستورد المكتبة اللي فيها الدوال الرياضية</span><span class="oe">It imports the library that contains the mathematical functions.</span></li><li class=""><span class="oa">بتحسب الجذر التربيعي</span><span class="oe">It computes a square root.</span></li><li class=""><span class="oa">بتطبع قيمة pi</span><span class="oe">It prints the value of pi.</span></li><li class=""><span class="oa">بتعرّف متغير اسمه math</span><span class="oe">It defines a variable named math.</span></li></ul>
-  <p class="pq-w">الشريحة 19: «import the library called math which contains mathematical functions».</p>
-  <p class="pq-w e">Slide 19: "import the library called math which contains mathematical functions."</p>
+  <p class="pq-w">«import the library called math which contains mathematical functions».</p>
+  <p class="pq-w e">"import the library called math which contains mathematical functions."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">54</span><span class="pq-meta">التعويض · slide 19</span></div>
   <p class="pq-q">لو ناديت <span class="term">math.sqrt(4)</span> من غير <span class="term">import math</span>، إيه اللي يحصل؟</p>
   <p class="pq-e">If you call math.sqrt(4) without import math, what happens?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">البرنامج بيفشل لأن math مش معرّفة</span><span class="oe">The program fails because math is not defined.</span></li><li class=""><span class="oa">بيطبع 2 عادي</span><span class="oe">It prints 2 anyway.</span></li><li class=""><span class="oa">بيطبع 0</span><span class="oe">It prints 0.</span></li><li class=""><span class="oa">بيشتغل بس ببطء</span><span class="oe">It runs, only slower.</span></li></ul>
-  <p class="pq-w">الشريحة 19: «Refer to the library before calling any function from inside it» — من غير الاستيراد الاسم math مش موجود.</p>
-  <p class="pq-w e">Slide 19: "Refer to the library before calling any function from inside it" — without the import the name math does not exist.</p>
+  <p class="pq-w">«Refer to the library before calling any function from inside it» — من غير الاستيراد الاسم math مش موجود.</p>
+  <p class="pq-w e">"Refer to the library before calling any function from inside it" — without the import the name math does not exist.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">55</span><span class="pq-meta">التعويض · slide 19</span></div>
   <p class="pq-q"><span class="term">math.exp(x)</span> معناها إيه رياضيًا؟</p>
   <p class="pq-e">What does math.exp(x) mean mathematically?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">e مرفوعة لأس x</span><span class="oe">e raised to the power x.</span></li><li class=""><span class="oa">x مرفوعة لأس 2</span><span class="oe">x squared.</span></li><li class=""><span class="oa">الجذر التربيعي لـ x</span><span class="oe">The square root of x.</span></li><li class=""><span class="oa">الأس الطبيعي لـ 10</span><span class="oe">The natural log of 10.</span></li></ul>
-  <p class="pq-w">الشريحة 19 بتعوّض math.exp(2) بـ e² وتساويها 7.38.</p>
-  <p class="pq-w e">Slide 19 substitutes math.exp(2) with e² and evaluates it as 7.38.</p>
+  <p class="pq-w">بتعوّض math.exp(2) بـ e² وتساويها 7.38.</p>
+  <p class="pq-w e">substitutes math.exp(2) with e² and evaluates it as 7.38.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">56</span><span class="pq-meta">التعويض · slide 19</span></div>
@@ -2043,7 +2028,7 @@ print(r)</code></pre>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">59</span><span class="pq-meta">التعويض · slide 19</span></div>
-  <p class="pq-q">تمرين الشريحة: x = 4 و y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). قيمة y؟</p>
+  <p class="pq-q">تمرين : x = 4 و y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). قيمة y؟</p>
   <p class="pq-e">The slide's exercise: x = 4 and y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2). What is y?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">-1.0</span></li><li class=""><span class="oa">1.0</span></li><li class=""><span class="oa">0.0</span></li><li class=""><span class="oa">3.14</span></li></ul>
   <p class="pq-w">x/2-2 = 0، exp(0) = 1، 1*π = π، cos(π) = -1، sin(π/2) = 1، فـ y = -1/1 = -1.0.</p>
@@ -2075,18 +2060,18 @@ print(r)</code></pre>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">63</span><span class="pq-meta">التعويض · slide 19</span></div>
-  <p class="pq-q">في تتبّع الشريحة 19، الخطوة الأولى إيه؟</p>
-  <p class="pq-e">In the slide 19 trace, what is step 1?</p>
+  <p class="pq-q">في تتبّع ، الخطوة الأولى إيه؟</p>
+  <p class="pq-e">In trace, what is step 1?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">القيمة 4 بتتخصص للمتغير x</span><span class="oe">4 is assigned to x.</span></li><li class=""><span class="oa">math.sqrt بتتحسب</span><span class="oe">math.sqrt is evaluated.</span></li><li class=""><span class="oa">y بتتطبع</span><span class="oe">y is printed.</span></li><li class=""><span class="oa">math بتتستورد</span><span class="oe">math is imported.</span></li></ul>
-  <p class="pq-w">الشريحة: «1. First 4 is assigned to x». التعويض بيبدأ بعد التخصيص.</p>
+  <p class="pq-w">«1. First 4 is assigned to x». التعويض بيبدأ بعد التخصيص.</p>
   <p class="pq-w e">The slide: "1. First 4 is assigned to x." Substitution starts after assignment.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">64</span><span class="pq-meta">التعويض · slide 18</span></div>
-  <p class="pq-q">في سطور الشريحة 18: y = e^√4، بعدها y = e^2، بعدها y = 2.7182، بعدها y = 7.38. السطر «y = 2.7182» بيعمل إيه؟</p>
-  <p class="pq-e">On slide 18: y = e^√4, then y = e^2, then y = 2.7182, then y = 7.38. What does the line "y = 2.7182" do?</p>
-  <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بيعوّض عن e بقيمتها قبل الحساب</span><span class="oe">It replaces e with its value before computing.</span></li><li class=""><span class="oa">ده الناتج النهائي</span><span class="oe">It is the final answer.</span></li><li class=""><span class="oa">بيعرّف متغير جديد اسمه y</span><span class="oe">It defines a new variable named y.</span></li><li class=""><span class="oa">ده خطأ في الشريحة</span><span class="oe">It is an error in the slide.</span></li></ul>
-  <p class="pq-w">الشريحة بتستبدل e بـ 2.7182 وبعدها بتحسب 2.7182² = 7.38. الناتج النهائي هو 7.38.</p>
+  <p class="pq-q">في سطور : y = e^√4، بعدها y = e^2، بعدها y = 2.7182، بعدها y = 7.38. السطر «y = 2.7182» بيعمل إيه؟</p>
+  <p class="pq-e">On : y = e^√4, then y = e^2, then y = 2.7182, then y = 7.38. What does the line "y = 2.7182" do?</p>
+  <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بيعوّض عن e بقيمتها قبل الحساب</span><span class="oe">It replaces e with its value before computing.</span></li><li class=""><span class="oa">ده الناتج النهائي</span><span class="oe">It is the final answer.</span></li><li class=""><span class="oa">بيعرّف متغير جديد اسمه y</span><span class="oe">It defines a new variable named y.</span></li><li class=""><span class="oa">ده خطأ </span><span class="oe">It is an error in the slide.</span></li></ul>
+  <p class="pq-w">بتستبدل e بـ 2.7182 وبعدها بتحسب 2.7182² = 7.38. الناتج النهائي هو 7.38.</p>
   <p class="pq-w e">The slide replaces e with 2.7182 and then computes 2.7182² = 7.38. The final answer is 7.38.</p>
 </div></section>
 <section class="p-sec"><h2 class="ph">5. الذاكرة والمتغيرات والأنواع <span class="ph-en">Memory, variables, types</span></h2>
@@ -2095,40 +2080,40 @@ print(r)</code></pre>
   <p class="pq-q">الذاكرة بتتقسم لإيه؟</p>
   <p class="pq-e">Memory is divided into what?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">bytes</span></li><li class=""><span class="oa">variables</span></li><li class=""><span class="oa">files</span></li><li class=""><span class="oa">functions</span></li></ul>
-  <p class="pq-w">الشريحة 20: «Memory is divided into bytes».</p>
-  <p class="pq-w e">Slide 20: "Memory is divided into bytes."</p>
+  <p class="pq-w">«Memory is divided into bytes».</p>
+  <p class="pq-w e">"Memory is divided into bytes."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">66</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 20</span></div>
   <p class="pq-q">عنوان كل بايت بيتكتب بأي نظام؟</p>
   <p class="pq-e">Each byte's address is represented in which system?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الأرقام الثنائية (binary)</span><span class="oe">Binary numbers.</span></li><li class=""><span class="oa">الأرقام العشرية</span><span class="oe">Decimal numbers.</span></li><li class=""><span class="oa">الحروف اللاتينية</span><span class="oe">Latin letters.</span></li><li class=""><span class="oa">النظام الست عشري فقط</span><span class="oe">Hexadecimal only.</span></li></ul>
-  <p class="pq-w">الشريحة 20: «Each byte has its own address represented by binary numbers».</p>
-  <p class="pq-w e">Slide 20: "Each byte has its own address represented by binary numbers."</p>
+  <p class="pq-w">«Each byte has its own address represented by binary numbers».</p>
+  <p class="pq-w e">"Each byte has its own address represented by binary numbers."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">67</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 20</span></div>
   <p class="pq-q">كام بايت بيكوّنوا memory location لتخزين عدد صحيح أو عشري؟</p>
   <p class="pq-e">How many bytes form a memory location for an integer or a floating number?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">4 أو 8</span><span class="oe">4 or 8.</span></li><li class=""><span class="oa">1 أو 2</span><span class="oe">1 or 2.</span></li><li class=""><span class="oa">16 بس</span><span class="oe">16 only.</span></li><li class=""><span class="oa">2 أو 4</span><span class="oe">2 or 4.</span></li></ul>
-  <p class="pq-w">الشريحة 20: «4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers».</p>
-  <p class="pq-w e">Slide 20: "4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers."</p>
+  <p class="pq-w">«4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers».</p>
+  <p class="pq-w e">"4 or 8 bytes form a memory location to store integer or floating (Ex 10.2345) numbers."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">68</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 21</span></div>
   <p class="pq-q">إيه تعريف الـ Variable؟</p>
   <p class="pq-e">What is a variable?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">مساحة ليها اسم لتخزين قيمة</span><span class="oe">A named space for storing a value.</span></li><li class=""><span class="oa">نوع من أنواع الذاكرة الخارجية</span><span class="oe">A kind of secondary memory.</span></li><li class=""><span class="oa">دالة جاهزة في Python</span><span class="oe">A built-in Python function.</span></li><li class=""><span class="oa">عنوان بيتكتب بالثنائي</span><span class="oe">An address written in binary.</span></li></ul>
-  <p class="pq-w">الشريحة 21: «Variable: a named space for storing a value».</p>
-  <p class="pq-w e">Slide 21: "Variable: a named space for storing a value."</p>
+  <p class="pq-w">«Variable: a named space for storing a value».</p>
+  <p class="pq-w e">"Variable: a named space for storing a value."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">69</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 21</span></div>
   <p class="pq-q">اسم المتغير لازم يبدأ بـ:</p>
   <p class="pq-e">A variable name must start with:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">حرف أو _</span><span class="oe">A letter or _</span></li><li class=""><span class="oa">رقم</span><span class="oe">A digit</span></li><li class=""><span class="oa">علامة ناقص</span><span class="oe">A minus sign</span></li><li class=""><span class="oa">أي رمز</span><span class="oe">Any symbol</span></li></ul>
-  <p class="pq-w">الشريحة 21: «Must start with a letter or _».</p>
-  <p class="pq-w e">Slide 21: "Must start with a letter or _."</p>
+  <p class="pq-w">«Must start with a letter or _».</p>
+  <p class="pq-w e">"Must start with a letter or _."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">70</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 21</span></div>
@@ -2143,21 +2128,21 @@ print(r)</code></pre>
   <p class="pq-q">في Python، المتغيرين area و Area:</p>
   <p class="pq-e">In Python, the variables area and Area are:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">مختلفين، لأن اللغة case sensitive</span><span class="oe">Different, because the language is case sensitive.</span></li><li class=""><span class="oa">نفس المتغير</span><span class="oe">The same variable.</span></li><li class=""><span class="oa">غلط استخدام واحد منهم</span><span class="oe">Both invalid.</span></li><li class=""><span class="oa">بيتعاملوا كأرقام</span><span class="oe">Treated as numbers.</span></li></ul>
-  <p class="pq-w">الشريحة 21: «Python (as well as most others) is case sensitive (area and Area are different)».</p>
-  <p class="pq-w e">Slide 21: "Python (as well as most others) is case sensitive (area and Area are different)."</p>
+  <p class="pq-w">«Python (as well as most others) is case sensitive (area and Area are different)».</p>
+  <p class="pq-w e">"Python (as well as most others) is case sensitive (area and Area are different)."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">72</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 21</span></div>
   <p class="pq-q">ليه x-y مش اسم متغير صالح؟</p>
   <p class="pq-e">Why is x-y not a valid variable name?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الشرطة مش من الحروف ولا الأرقام ولا _</span><span class="oe">The hyphen is not a letter, a digit, or _</span></li><li class=""><span class="oa">بيبدأ بحرف</span><span class="oe">It starts with a letter</span></li><li class=""><span class="oa">طويل جداً</span><span class="oe">It is too long</span></li><li class=""><span class="oa">فيه حرف كبير</span><span class="oe">It has an uppercase letter</span></li></ul>
-  <p class="pq-w">الشريحة 21 بتسمح بحروف وأرقام و _ بس. x-y شكله طرح، مش اسم واحد.</p>
-  <p class="pq-w e">Slide 21 allows letters, digits and _ only. x-y reads as a subtraction, not a single name.</p>
+  <p class="pq-w">بتسمح بحروف وأرقام و _ بس. x-y شكله طرح، مش اسم واحد.</p>
+  <p class="pq-w e">allows letters, digits and _ only. x-y reads as a subtraction, not a single name.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">73</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 21</span></div>
-  <p class="pq-q">الشريحة 21 بتقول استخدم أسماء معبّرة وابعد عن إيه؟</p>
-  <p class="pq-e">Slide 21 says use meaningful names and avoid what?</p>
+  <p class="pq-q">بتقول استخدم أسماء معبّرة وابعد عن إيه؟</p>
+  <p class="pq-e">says use meaningful names and avoid what?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الـ reserved words</span><span class="oe">Reserved words.</span></li><li class=""><span class="oa">الحروف الكبيرة</span><span class="oe">Uppercase letters.</span></li><li class=""><span class="oa">الأرقام</span><span class="oe">Digits.</span></li><li class=""><span class="oa">الـ _</span><span class="oe">The _ character.</span></li></ul>
   <p class="pq-w">«Use meaningful variable names (avoid reserved words)» — الكلمات المحجوزة للغة نفسها.</p>
   <p class="pq-w e">"Use meaningful variable names (avoid reserved words)" — words the language reserves for itself.</p>
@@ -2191,8 +2176,8 @@ print(r)</code></pre>
   <p class="pq-q">x = 4.0 و y = x * 2. قيمة y ونوعها؟</p>
   <p class="pq-e">x = 4.0 and y = x * 2. What is y and its type?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">8.0 ونوعه float</span><span class="oe">8.0, and its type is float.</span></li><li class=""><span class="oa">8 ونوعه int</span><span class="oe">8, and its type is int.</span></li><li class=""><span class="oa">8.0 ونوعه int</span><span class="oe">8.0, and its type is int.</span></li><li class=""><span class="oa">42 ونوعه str</span><span class="oe">42, and its type is str.</span></li></ul>
-  <p class="pq-w">الشريحة 23: x = 4.0 و y = x * 2 بتطلع 8.0 — الـ float بيفضل float.</p>
-  <p class="pq-w e">Slide 23: x = 4.0 and y = x * 2 gives 8.0 — the float stays a float.</p>
+  <p class="pq-w">x = 4.0 و y = x * 2 بتطلع 8.0 — الـ float بيفضل float.</p>
+  <p class="pq-w e">x = 4.0 and y = x * 2 gives 8.0 — the float stays a float.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">78</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 22</span></div>
@@ -2207,8 +2192,8 @@ print(r)</code></pre>
   <p class="pq-q">x = 'A'. ناتج <span class="term">x * 2</span>؟</p>
   <p class="pq-e">x = 'A'. What is x * 2?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">'AA'</span></li><li class=""><span class="oa">'A2'</span></li><li class=""><span class="oa">2</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">ضرب النص في عدد بيكرره. الشريحة 24 بتعرض x*2 كنص مكرر.</p>
-  <p class="pq-w e">Multiplying a string by a number repeats it. Slide 24 shows x*2 as the repeated string.</p>
+  <p class="pq-w">ضرب النص في عدد بيكرره. بتعرض x*2 كنص مكرر.</p>
+  <p class="pq-w e">Multiplying a string by a number repeats it. shows x*2 as the repeated string.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">80</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 24</span></div>
@@ -2231,56 +2216,56 @@ print(r)</code></pre>
   <p class="pq-q">x = 'A'. إيه اللي بيحصل في <span class="term">x + 3</span>؟</p>
   <p class="pq-e">x = 'A'. What happens with x + 3?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">خطأ، لأنك بتجمع نص برقم</span><span class="oe">An error, because you are adding a string and a number.</span></li><li class=""><span class="oa">بيطبع A3</span><span class="oe">It prints A3.</span></li><li class=""><span class="oa">بيطبع A</span><span class="oe">It prints A.</span></li><li class=""><span class="oa">بيطبع 3</span><span class="oe">It prints 3.</span></li></ul>
-  <p class="pq-w">الشريحة 24 بتحط x + 3 كسؤال: جمع نص ورقم من غير تحويل مش بيشتغل — لازم str(3) الأول.</p>
-  <p class="pq-w e">Slide 24 poses x + 3 as a question: adding a string and a number without conversion does not work — you need str(3) first.</p>
+  <p class="pq-w">بتحط x + 3 كسؤال: جمع نص ورقم من غير تحويل مش بيشتغل — لازم str(3) الأول.</p>
+  <p class="pq-w e">poses x + 3 as a question: adding a string and a number without conversion does not work — you need str(3) first.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">83</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 25</span></div>
   <p class="pq-q">ناتج <span class="term">int('4')</span>؟</p>
   <p class="pq-e">What is int('4')?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">4</span></li><li class=""><span class="oa">'4'</span></li><li class=""><span class="oa">4.0</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">الشريحة 25: int('4') بتحوّل النص لعدد صحيح 4.</p>
-  <p class="pq-w e">Slide 25: int('4') converts the string to the integer 4.</p>
+  <p class="pq-w">int('4') بتحوّل النص لعدد صحيح 4.</p>
+  <p class="pq-w e">int('4') converts the string to the integer 4.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">84</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 25</span></div>
   <p class="pq-q">ناتج <span class="term">int(4.5)</span>؟</p>
   <p class="pq-e">What is int(4.5)?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">4</span></li><li class=""><span class="oa">5</span></li><li class=""><span class="oa">4.5</span></li><li class=""><span class="oa">'4.5'</span></li></ul>
-  <p class="pq-w">الشريحة 25: int(4.5) = 4 — بيقطع الكسر، مش بيقرّب.</p>
-  <p class="pq-w e">Slide 25: int(4.5) = 4 — it truncates, it does not round.</p>
+  <p class="pq-w">int(4.5) = 4 — بيقطع الكسر، مش بيقرّب.</p>
+  <p class="pq-w e">int(4.5) = 4 — it truncates, it does not round.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">85</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 25</span></div>
   <p class="pq-q">ناتج <span class="term">float('4.2')</span>؟</p>
   <p class="pq-e">What is float('4.2')?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">4.2</span></li><li class=""><span class="oa">'4.2'</span></li><li class=""><span class="oa">4</span></li><li class=""><span class="oa">42</span></li></ul>
-  <p class="pq-w">الشريحة 25: float('4.2') = 4.2 كعدد عشري.</p>
-  <p class="pq-w e">Slide 25: float('4.2') = 4.2 as a floating number.</p>
+  <p class="pq-w">float('4.2') = 4.2 كعدد عشري.</p>
+  <p class="pq-w e">float('4.2') = 4.2 as a floating number.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">86</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 25</span></div>
   <p class="pq-q">ناتج <span class="term">float('4')</span>؟</p>
   <p class="pq-e">What is float('4')?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">4.0</span></li><li class=""><span class="oa">4</span></li><li class=""><span class="oa">'4'</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">الشريحة 25: float('4') = 4.0 — بيحوّل لعدد عشري، فبيضيف النقطة.</p>
-  <p class="pq-w e">Slide 25: float('4') = 4.0 — it converts to a floating number, so the decimal point appears.</p>
+  <p class="pq-w">float('4') = 4.0 — بيحوّل لعدد عشري، فبيضيف النقطة.</p>
+  <p class="pq-w e">float('4') = 4.0 — it converts to a floating number, so the decimal point appears.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">87</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 25</span></div>
   <p class="pq-q">ناتج <span class="term">str(4.2)</span>؟</p>
   <p class="pq-e">What is str(4.2)?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">'4.2'</span></li><li class=""><span class="oa">4.2</span></li><li class=""><span class="oa">4</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">الشريحة 25: str(4.2) بتحوّل الرقم لنص '4.2'.</p>
-  <p class="pq-w e">Slide 25: str(4.2) turns the number into the string '4.2'.</p>
+  <p class="pq-w">str(4.2) بتحوّل الرقم لنص '4.2'.</p>
+  <p class="pq-w e">str(4.2) turns the number into the string '4.2'.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">88</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 25</span></div>
   <p class="pq-q">ناتج <span class="term">'Area=' + str(4.2)</span>؟</p>
   <p class="pq-e">What is 'Area=' + str(4.2)?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">'Area=4.2'</span></li><li class=""><span class="oa">'Area= 4.2'</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li><li class=""><span class="oa">'Area=4'</span></li></ul>
-  <p class="pq-w">الشريحة 25: الناتج 'Area=4.2' — والـ str هي اللي خلت الجمع ممكن.</p>
-  <p class="pq-w e">Slide 25: the result is 'Area=4.2' — str is what made the addition possible.</p>
+  <p class="pq-w">الناتج 'Area=4.2' — والـ str هي اللي خلت الجمع ممكن.</p>
+  <p class="pq-w e">the result is 'Area=4.2' — str is what made the addition possible.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">89</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 24</span></div>
@@ -2293,10 +2278,10 @@ print(r)</code></pre>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">90</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 20</span></div>
   <p class="pq-q">في رسم الذاكرة (شريحة 20)، إيه علاقة الاسم زي x بالـ memory location؟</p>
-  <p class="pq-e">In the memory diagram (slide 20), what is the relation between a name like x and the memory location?</p>
+  <p class="pq-e">In the memory diagram (), what is the relation between a name like x and the memory location?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الاسم بيدل على المكان اللي فيه القيمة</span><span class="oe">The name refers to the location that holds the value.</span></li><li class=""><span class="oa">الاسم هو القيمة نفسها</span><span class="oe">The name is the value itself.</span></li><li class=""><span class="oa">الاسم هو عنوان البايت بالثنائي</span><span class="oe">The name is the byte address in binary.</span></li><li class=""><span class="oa">الاسم بيتخزن في الـ ALU</span><span class="oe">The name is stored in the ALU.</span></li></ul>
-  <p class="pq-w">الشريحة 20: «Software programs use letters and numbers to name the memory location» — الاسم عنوان مقروء، والقيمة جوه المكان.</p>
-  <p class="pq-w e">Slide 20: "Software programs use letters and numbers to name the memory location" — the name is a readable address; the value sits inside the location.</p>
+  <p class="pq-w">«Software programs use letters and numbers to name the memory location» — الاسم عنوان مقروء، والقيمة جوه المكان.</p>
+  <p class="pq-w e">"Software programs use letters and numbers to name the memory location" — the name is a readable address; the value sits inside the location.</p>
 </div></section>
 <section class="p-sec"><h2 class="ph">6. الإدخال والإخراج <span class="ph-en">Input and output</span></h2>
   <p class="ph-sub">18 سؤال · slides 26–29</p><div class="pq">
@@ -2304,32 +2289,32 @@ print(r)</code></pre>
   <p class="pq-q">لو المستخدم كتب 5 في <span class="term">input()</span>، إيه نوع القيمة اللي بترجع؟</p>
   <p class="pq-e">If the user types 5 into input(), what type does it return?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">نص (string)</span><span class="oe">A string.</span></li><li class=""><span class="oa">عدد صحيح (int)</span><span class="oe">An integer.</span></li><li class=""><span class="oa">عدد عشري (float)</span><span class="oe">A float.</span></li><li class=""><span class="oa">حسب اللي كتبه</span><span class="oe">Whatever they typed.</span></li></ul>
-  <p class="pq-w">الشريحة 26: «Note: the default input is string data type».</p>
-  <p class="pq-w e">Slide 26: "Note: the default input is string data type."</p>
+  <p class="pq-w">«Note: the default input is string data type».</p>
+  <p class="pq-w e">"Note: the default input is string data type."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">92</span><span class="pq-meta">الإدخال والإخراج · slide 26</span></div>
   <p class="pq-q">إيه دور <span class="term">'Enter height: '</span> جوه <span class="term">input()</span>؟</p>
   <p class="pq-e">What is the role of 'Enter height: ' inside input()?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الرسالة اللي بتظهر للمستخدم</span><span class="oe">The message shown to the user.</span></li><li class=""><span class="oa">اسم مكان الذاكرة</span><span class="oe">The name of the memory location.</span></li><li class=""><span class="oa">الكلمة اللي بتوقف البرنامج</span><span class="oe">The keyword that pauses the program.</span></li><li class=""><span class="oa">القيمة الافتراضية للإدخال</span><span class="oe">The default value of the input.</span></li></ul>
-  <p class="pq-w">الشريحة 26 بتسميها «Message to the user».</p>
-  <p class="pq-w e">Slide 26 labels it "Message to the user".</p>
+  <p class="pq-w">بتسميها «Message to the user».</p>
+  <p class="pq-w e">labels it "Message to the user".</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">93</span><span class="pq-meta">الإدخال والإخراج · slide 26</span></div>
   <p class="pq-q">كلمة <span class="term">input</span> بتعمل إيه في تنفيذ البرنامج؟</p>
   <p class="pq-e">What does the keyword input do to program execution?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتوقف التنفيذ لحد ما تاخد إدخال من الكيبورد</span><span class="oe">It holds execution to get input from the keyboard.</span></li><li class=""><span class="oa">بتطبع الناتج على الشاشة</span><span class="oe">It prints output to the screen.</span></li><li class=""><span class="oa">بتحوّل النص لرقم</span><span class="oe">It converts the text to a number.</span></li><li class=""><span class="oa">بتستورد مكتبة</span><span class="oe">It imports a library.</span></li></ul>
-  <p class="pq-w">الشريحة 26: «Keyword to hold the program execution to get input from the keyboard».</p>
-  <p class="pq-w e">Slide 26: "Keyword to hold the program execution to get input from the keyboard."</p>
+  <p class="pq-w">«Keyword to hold the program execution to get input from the keyboard».</p>
+  <p class="pq-w e">"Keyword to hold the program execution to get input from the keyboard."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">94</span><span class="pq-meta">الإدخال والإخراج · slide 27</span></div>
   <p class="pq-q"><span class="term">int(input('Enter height: '))</span> بتعمل إيه زيادة عن <span class="term">input()</span>؟</p>
   <p class="pq-e">What does int(input('Enter height: ')) do that input() alone does not?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتحوّل النص اللي رجع لعدد صحيح</span><span class="oe">It converts the returned string to an integer.</span></li><li class=""><span class="oa">بتطبع الرسالة مرتين</span><span class="oe">It prints the message twice.</span></li><li class=""><span class="oa">بتخزن النص في int</span><span class="oe">It stores the string inside int.</span></li><li class=""><span class="oa">بتمنع المستخدم يكتب نص</span><span class="oe">It stops the user typing text.</span></li></ul>
-  <p class="pq-w">الشريحة 27: int('5') = 5 — الـ int بتحوّل النص اللي رجع من الـ input.</p>
-  <p class="pq-w e">Slide 27: int('5') = 5 — int converts the string that input returned.</p>
+  <p class="pq-w">int('5') = 5 — الـ int بتحوّل النص اللي رجع من الـ input.</p>
+  <p class="pq-w e">int('5') = 5 — int converts the string that input returned.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">95</span><span class="pq-meta">الإدخال والإخراج · slide 27</span></div>
@@ -2341,27 +2326,27 @@ print(r)</code></pre>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">96</span><span class="pq-meta">الإدخال والإخراج · slide 27</span></div>
-  <p class="pq-q">تمرين الشريحة 27: جملة تاخد نصف القطر من المستخدم وتخزنه في R؟</p>
-  <p class="pq-e">Slide 27 exercise: a statement that takes the radius from the user and stores it in R?</p>
+  <p class="pq-q">تمرين : جملة تاخد نصف القطر من المستخدم وتخزنه في R؟</p>
+  <p class="pq-e">: a statement that takes the radius from the user and stores it in R?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">R = int(input('Enter radius: '))</span></li><li class=""><span class="oa">R = input('Enter radius: ')</span></li><li class=""><span class="oa">input('Enter radius: ')</span></li><li class=""><span class="oa">R = print('Enter radius: ')</span></li></ul>
-  <p class="pq-w">زي نمط الشريحة 27 بالظبط: تخزين في مكان اسمه R وتحويل بـ int. الاختيار التاني بيخزن نص.</p>
-  <p class="pq-w e">Exactly the slide 27 pattern: store in R and convert with int. The second choice stores a string.</p>
+  <p class="pq-w">زي بالظبط: تخزين في مكان اسمه R وتحويل بـ int. الاختيار التاني بيخزن نص.</p>
+  <p class="pq-w e">Exactly pattern: store in R and convert with int. The second choice stores a string.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">97</span><span class="pq-meta">الإدخال والإخراج · slide 28</span></div>
   <p class="pq-q">h = 5. ناتج <span class="term">print(h)</span>؟</p>
   <p class="pq-e">h = 5. What does print(h) output?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">5</span></li><li class=""><span class="oa">h</span></li><li class=""><span class="oa">'5'</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">الشريحة 28: print(h) بتطبع قيمة h اللي في الذاكرة، يعني 5.</p>
-  <p class="pq-w e">Slide 28: print(h) prints the value of h in memory, which is 5.</p>
+  <p class="pq-w">print(h) بتطبع قيمة h اللي في الذاكرة، يعني 5.</p>
+  <p class="pq-w e">print(h) prints the value of h in memory, which is 5.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">98</span><span class="pq-meta">الإدخال والإخراج · slide 29</span></div>
   <p class="pq-q">h = 5. ناتج <span class="term">print('Height = ' + str(h))</span>؟</p>
   <p class="pq-e">h = 5. What does print('Height = ' + str(h)) output?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Height = 5</span></li><li class=""><span class="oa">Height =5</span></li><li class=""><span class="oa">Height = '5'</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">الشريحة 29: الناتج «Height = 5» — المسافة جاية من النص نفسه.</p>
-  <p class="pq-w e">Slide 29: the output is "Height = 5" — the space comes from the string itself.</p>
+  <p class="pq-w">الناتج «Height = 5» — المسافة جاية من النص نفسه.</p>
+  <p class="pq-w e">the output is "Height = 5" — the space comes from the string itself.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">99</span><span class="pq-meta">الإدخال والإخراج · slide 29</span></div>
@@ -2376,32 +2361,32 @@ print(r)</code></pre>
   <p class="pq-q">في <span class="term">print('Height =', h)</span>، إيه اللي مش محتاجينه؟</p>
   <p class="pq-e">In print('Height =', h), what is not needed?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">تحويل النوع بـ str</span><span class="oe">A type conversion with str.</span></li><li class=""><span class="oa">الفاصلة</span><span class="oe">The comma.</span></li><li class=""><span class="oa">الرسالة النصية</span><span class="oe">The text message.</span></li><li class=""><span class="oa">اسم المتغير</span><span class="oe">The variable name.</span></li></ul>
-  <p class="pq-w">الشريحة 29: «No type conversion needed» مع الفاصلة.</p>
-  <p class="pq-w e">Slide 29: "No type conversion needed" with the comma.</p>
+  <p class="pq-w">«No type conversion needed» مع الفاصلة.</p>
+  <p class="pq-w e">"No type conversion needed" with the comma.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">101</span><span class="pq-meta">الإدخال والإخراج · slide 29</span></div>
   <p class="pq-q">الفاصلة في <span class="term">print</span> بتضيف إيه أوتوماتيك بين العناصر؟</p>
   <p class="pq-e">The comma inside print automatically adds what between the elements?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">مسافة</span><span class="oe">A space.</span></li><li class=""><span class="oa">سطر جديد</span><span class="oe">A new line.</span></li><li class=""><span class="oa">فاصلة</span><span class="oe">A comma.</span></li><li class=""><span class="oa">لا حاجة</span><span class="oe">Nothing.</span></li></ul>
-  <p class="pq-w">الشريحة 29: «Automatically inserts space between the elements».</p>
-  <p class="pq-w e">Slide 29: "Automatically inserts space between the elements."</p>
+  <p class="pq-w">«Automatically inserts space between the elements».</p>
+  <p class="pq-w e">"Automatically inserts space between the elements."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">102</span><span class="pq-meta">الإدخال والإخراج · slide 29</span></div>
   <p class="pq-q">h = 5 و a = 102. ناتج <span class="term">print('Height =', h, 'and area =', a)</span>؟</p>
   <p class="pq-e">h = 5 and a = 102. What does print('Height =', h, 'and area =', a) output?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">Height = 5 and area = 102</span></li><li class=""><span class="oa">Height =5 and area =102</span></li><li class=""><span class="oa">Height = 5 and area = 102 مع فاصلات</span><span class="oe">Height = 5 and area = 102 with commas between them</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">ده ناتج الشريحة 29 بالحرف.</p>
-  <p class="pq-w e">That is slide 29's output exactly.</p>
+  <p class="pq-w">ده ناتج بالحرف.</p>
+  <p class="pq-w e">That is 's output exactly.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">103</span><span class="pq-meta">الإدخال والإخراج · slide 29</span></div>
   <p class="pq-q">h = 5. إيه اللي بيحصل في <span class="term">print('Height = ' + h)</span>؟</p>
   <p class="pq-e">h = 5. What happens with print('Height = ' + h)?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">خطأ، لأن الـ + بين نص ورقم مش مسموح</span><span class="oe">An error, because + between a string and a number is not allowed.</span></li><li class=""><span class="oa">بيطبع Height = 5</span><span class="oe">It prints Height = 5.</span></li><li class=""><span class="oa">بيطبع Height =</span><span class="oe">It prints Height =.</span></li><li class=""><span class="oa">بيطبع 5</span><span class="oe">It prints 5.</span></li></ul>
-  <p class="pq-w">نفس سبب الحاجة لـ str في الشريحة 29: الجمع بين نص ورقم مش بيشتغل.</p>
-  <p class="pq-w e">Same reason slide 29 needs str: adding a string and a number does not work.</p>
+  <p class="pq-w">نفس سبب الحاجة لـ str : الجمع بين نص ورقم مش بيشتغل.</p>
+  <p class="pq-w e">Same reasneeds str: adding a string and a number does not work.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">104</span><span class="pq-meta">الإدخال والإخراج · slide 26</span></div>
@@ -2416,32 +2401,32 @@ print(r)</code></pre>
   <p class="pq-q">ناتج <span class="term">print('5' * 2)</span>؟</p>
   <p class="pq-e">What does print('5' * 2) output?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">55</span></li><li class=""><span class="oa">10</span></li><li class=""><span class="oa">'5' * 2</span></li><li class=""><span class="oa">خطأ</span><span class="oe">An error</span></li></ul>
-  <p class="pq-w">نفس قاعدة الشريحة 24: نص × عدد = تكرار النص.</p>
-  <p class="pq-w e">Same rule as slide 24: string × number repeats the string.</p>
+  <p class="pq-w">نفس قاعدة : نص × عدد = تكرار النص.</p>
+  <p class="pq-w e">Same rule as : string × number repeats the string.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">106</span><span class="pq-meta">الإدخال والإخراج · slide 26</span></div>
   <p class="pq-q">h = input('Enter height: ') والمستخدم كتب 5. القيمة اللي في h؟</p>
   <p class="pq-e">h = input('Enter height: ') and the user types 5. What does h hold?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">النص '5'</span><span class="oe">The string '5'</span></li><li class=""><span class="oa">العدد 5</span><span class="oe">The number 5</span></li><li class=""><span class="oa">العدد 5.0</span><span class="oe">The number 5.0</span></li><li class=""><span class="oa">لا شيء</span><span class="oe">Nothing</span></li></ul>
-  <p class="pq-w">الشريحة 26 بتوضّح إن h بياخد '5' كنص.</p>
-  <p class="pq-w e">Slide 26 shows h taking '5' as a string.</p>
+  <p class="pq-w">بتوضّح إن h بياخد '5' كنص.</p>
+  <p class="pq-w e">shows h taking '5' as a string.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">107</span><span class="pq-meta">الإدخال والإخراج · slide 27</span></div>
   <p class="pq-q">لو عايز تقرأ نصف القطر كعدد عشري (زي 2.5) بدل صحيح، تكتب إيه؟</p>
   <p class="pq-e">To read the radius as a decimal number (like 2.5) instead of a whole number, you write:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">r = float(input('Enter radius: '))</span></li><li class=""><span class="oa">r = int(input('Enter radius: '))</span></li><li class=""><span class="oa">r = input('Enter radius: ')</span></li><li class=""><span class="oa">r = str(input('Enter radius: '))</span></li></ul>
-  <p class="pq-w">نفس نمط الشريحة 27 بس بـ float بدل int، عشان تقبل الكسر العشري.</p>
-  <p class="pq-w e">The slide 27 pattern with float instead of int, so a decimal fraction is accepted.</p>
+  <p class="pq-w">نفس بس بـ float بدل int، عشان تقبل الكسر العشري.</p>
+  <p class="pq-w e">The pattern with float instead of int, so a decimal fraction is accepted.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">108</span><span class="pq-meta">الإدخال والإخراج · slide 29</span></div>
   <p class="pq-q"><span class="term">print('Height = ' + str(h))</span> و <span class="term">print('Height =', h)</span> — إيه الصح؟</p>
   <p class="pq-e">print('Height = ' + str(h)) versus print('Height =', h) — which is true?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الاتنين بيطبعوا نفس الشكل «Height = 5»</span><span class="oe">Both print the same thing: "Height = 5".</span></li><li class=""><span class="oa">الأولى بس اللي شغالة</span><span class="oe">Only the first works.</span></li><li class=""><span class="oa">التانية بس اللي شغالة</span><span class="oe">Only the second works.</span></li><li class=""><span class="oa">الاتنين بيطبعوا من غير مسافة</span><span class="oe">Both print with no space.</span></li></ul>
-  <p class="pq-w">الشريحة 29 بتعرض الاتنين بنفس الناتج: المسافة مرة جاية من النص، ومرة من الفاصلة.</p>
-  <p class="pq-w e">Slide 29 shows both with the same output: the space comes from the string in one case and from the comma in the other.</p>
+  <p class="pq-w">بتعرض الاتنين بنفس الناتج: المسافة مرة جاية من النص، ومرة من الفاصلة.</p>
+  <p class="pq-w e">shows both with the same output: the space comes from the string in one case and from the comma in the other.</p>
 </div></section>
 <section class="p-sec"><h2 class="ph">7. التعابير الحسابية <span class="ph-en">Arithmetic expressions</span></h2>
   <p class="ph-sub">14 سؤال · slides 30</p><div class="pq">
@@ -2449,16 +2434,16 @@ print(r)</code></pre>
   <p class="pq-q"><span class="term">**</span> في Python معناها إيه؟</p>
   <p class="pq-e">What does ** mean in Python?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الأس (exponentiation)</span><span class="oe">Exponentiation.</span></li><li class=""><span class="oa">الضرب</span><span class="oe">Multiplication.</span></li><li class=""><span class="oa">القسمة</span><span class="oe">Division.</span></li><li class=""><span class="oa">الباقي</span><span class="oe">Remainder.</span></li></ul>
-  <p class="pq-w">الشريحة 30: «** Exponentiation (5**2 is 25)».</p>
-  <p class="pq-w e">Slide 30: "** Exponentiation (5**2 is 25)."</p>
+  <p class="pq-w">«** Exponentiation (5**2 is 25)».</p>
+  <p class="pq-w e">"** Exponentiation (5**2 is 25)."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">110</span><span class="pq-meta">التعابير الحسابية · slide 30</span></div>
   <p class="pq-q"><span class="term">//</span> معناها إيه؟</p>
   <p class="pq-e">What does // mean?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">القسمة اللي بترمي الكسر (floor division)</span><span class="oe">Floor division.</span></li><li class=""><span class="oa">القسمة العادية</span><span class="oe">Ordinary division.</span></li><li class=""><span class="oa">الأس</span><span class="oe">Exponentiation.</span></li><li class=""><span class="oa">الباقي</span><span class="oe">Remainder.</span></li></ul>
-  <p class="pq-w">الشريحة 30: «*, /, // Multiplication, division, and floor division» — والتالتة floor division.</p>
-  <p class="pq-w e">Slide 30: "*, /, // Multiplication, division, and floor division" — the third is floor division.</p>
+  <p class="pq-w">«*, /, // Multiplication, division, and floor division» — والتالتة floor division.</p>
+  <p class="pq-w e">"*, /, // Multiplication, division, and floor division" — the third is floor division.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">111</span><span class="pq-meta">التعابير الحسابية · slide 30</span></div>
@@ -2473,7 +2458,7 @@ print(r)</code></pre>
   <p class="pq-q">x = 4; y = 3.5; z = 2. ناتج <span class="term">a = x + y - 5 / (3+z)</span>؟</p>
   <p class="pq-e">x = 4; y = 3.5; z = 2. What is a = x + y - 5 / (3+z)?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">6.5</span></li><li class=""><span class="oa">7.5</span></li><li class=""><span class="oa">4.5</span></li><li class=""><span class="oa">8.5</span></li></ul>
-  <p class="pq-w">(3+z) = 5، و5/5 = 1، يبقى 4 + 3.5 - 1 = 6.5 — وده اللي في ذاكرة الشريحة.</p>
+  <p class="pq-w">(3+z) = 5، و5/5 = 1، يبقى 4 + 3.5 - 1 = 6.5 — وده اللي في ذاكرة .</p>
   <p class="pq-w e">(3+z) = 5, and 5/5 = 1, so 4 + 3.5 - 1 = 6.5 — the value the slide's memory shows.</p>
 </div>
 <div class="pq">
@@ -2481,7 +2466,7 @@ print(r)</code></pre>
   <p class="pq-q">وبعدين <span class="term">b = a + x / 2</span> لما a = 6.5 و x = 4؟</p>
   <p class="pq-e">Then b = a + x / 2 with a = 6.5 and x = 4?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">8.5</span></li><li class=""><span class="oa">10.5</span></li><li class=""><span class="oa">6.5</span></li><li class=""><span class="oa">4.5</span></li></ul>
-  <p class="pq-w">x/2 = 2، يبقى 6.5 + 2 = 8.5 — زي ذاكرة الشريحة.</p>
+  <p class="pq-w">x/2 = 2، يبقى 6.5 + 2 = 8.5 — زي ذاكرة .</p>
   <p class="pq-w e">x/2 = 2, so 6.5 + 2 = 8.5 — matching the slide's memory.</p>
 </div>
 <div class="pq">
@@ -2497,15 +2482,15 @@ print(r)</code></pre>
   <p class="pq-q">الفاصلة المنقوطة <span class="term">;</span> بتعمل إيه؟</p>
   <p class="pq-e">What does the semicolon ; do?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">بتفصل أكتر من جملة في سطر واحد</span><span class="oe">It separates multiple statements on one line.</span></li><li class=""><span class="oa">بتنهي البرنامج</span><span class="oe">It ends the program.</span></li><li class=""><span class="oa">بتطبع الناتج</span><span class="oe">It prints the result.</span></li><li class=""><span class="oa">بتعرّف متغير</span><span class="oe">It declares a variable.</span></li></ul>
-  <p class="pq-w">الشريحة 30: «(semicolon can be used to separate multiple lines)» — زي x=4; y=3.5; z=2.</p>
-  <p class="pq-w e">Slide 30: "(semicolon can be used to separate multiple lines)" — as in x=4; y=3.5; z=2.</p>
+  <p class="pq-w">«(semicolon can be used to separate multiple lines)» — زي x=4; y=3.5; z=2.</p>
+  <p class="pq-w e">"(semicolon can be used to separate multiple lines)" — as in x=4; y=3.5; z=2.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">116</span><span class="pq-meta">التعابير الحسابية · slide 30</span></div>
-  <p class="pq-q">حسب الشريحة 30، العمليات بتتنفذ إزاي؟</p>
-  <p class="pq-e">According to slide 30, how are operations executed?</p>
+  <p class="pq-q">حسب ، العمليات بتتنفذ إزاي؟</p>
+  <p class="pq-e">According to , how are operations executed?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">واحدة في المرة حسب الـ precedence</span><span class="oe">One at a time, according to precedence.</span></li><li class=""><span class="oa">كلها مع بعض</span><span class="oe">All at once.</span></li><li class=""><span class="oa">من اليمين للشمال دايماً</span><span class="oe">Always right to left.</span></li><li class=""><span class="oa">بترتيب كتابتها بس</span><span class="oe">In the order written only.</span></li></ul>
-  <p class="pq-w">الشريحة: «Operations are executed only one at a time according to their precedence (priority)» — وبترجع للـ precedence في محاضرة جاية.</p>
+  <p class="pq-w">«Operations are executed only one at a time according to their precedence (priority)» — وبترجع للـ precedence في محاضرة جاية.</p>
   <p class="pq-w e">The slide: "Operations are executed only one at a time according to their precedence (priority)" — and defers precedence to a future lecture.</p>
 </div>
 <div class="pq">
@@ -2529,13 +2514,13 @@ print(r)</code></pre>
   <p class="pq-q">x = 4. ناتج <span class="term">x ** 2</span>؟</p>
   <p class="pq-e">x = 4. What is x ** 2?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">16</span></li><li class=""><span class="oa">8</span></li><li class=""><span class="oa">2</span></li><li class=""><span class="oa">4</span></li></ul>
-  <p class="pq-w">الأس: 4² = 16. الشريحة بتدي 5**2 = 25 كتأكيد.</p>
+  <p class="pq-w">الأس: 4² = 16. بتدي 5**2 = 25 كتأكيد.</p>
   <p class="pq-w e">Exponentiation: 4² = 16. The slide gives 5**2 = 25 as its example.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">120</span><span class="pq-meta">التعابير الحسابية · slide 30</span></div>
-  <p class="pq-q">في مثال الشريحة 30، أنهي قيمة float؟</p>
-  <p class="pq-e">In slide 30's example, which value is a float?</p>
+  <p class="pq-q">في مثال ، أنهي قيمة float؟</p>
+  <p class="pq-e">In 's example, which value is a float?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">y = 3.5</span></li><li class=""><span class="oa">x = 4</span></li><li class=""><span class="oa">z = 2</span></li><li class=""><span class="oa">a = 6.5 بس مش b</span><span class="oe">a = 6.5 but not b</span></li></ul>
   <p class="pq-w">y = 3.5 هي الوحيدة اللي فيها نقطة عشرية في التخصيص. (a و b بيطلعوا float نتيجة الحساب.)</p>
   <p class="pq-w e">y = 3.5 is the only one with a decimal point in its assignment. (a and b come out as floats from the arithmetic.)</p>
@@ -2562,8 +2547,8 @@ print(r)</code></pre>
   <p class="pq-q">في خوارزمية مساحة المستطيل، إيه ترتيب الخطوات؟</p>
   <p class="pq-e">In the rectangle-area algorithm, what is the order of the steps?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">خد الطول، خد العرض، احسب area = h*w، اطبع area</span><span class="oe">Get height, get width, calculate area = h*w, print area.</span></li><li class=""><span class="oa">خد الطول، احسب area، خد العرض، اطبع</span><span class="oe">Get height, calculate area, get width, print.</span></li><li class=""><span class="oa">احسب area، اطبع، خد الطول، خد العرض</span><span class="oe">Calculate area, print, get height, get width.</span></li><li class=""><span class="oa">اطبع، خد الطول، خد العرض، احسب</span><span class="oe">Print, get height, get width, calculate.</span></li></ul>
-  <p class="pq-w">الشريحة 32: Get height as h ← Get width as w ← Calculate area = h*w ← Print area.</p>
-  <p class="pq-w e">Slide 32: Get height as h → Get width as w → Calculate area = h*w → Print area.</p>
+  <p class="pq-w">Get height as h ← Get width as w ← Calculate area = h*w ← Print area.</p>
+  <p class="pq-w e">Get height as h → Get width as w → Calculate area = h*w → Print area.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">124</span><span class="pq-meta">أول برنامج · slide 33</span></div>
@@ -2578,23 +2563,23 @@ print(r)</code></pre>
   <p class="pq-q">لو المستخدم دخل height = 5 و width = 4، البرنامج بيطبع إيه؟</p>
   <p class="pq-e">If the user enters height = 5 and width = 4, what does the program print?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">20</span></li><li class=""><span class="oa">9</span></li><li class=""><span class="oa">54</span></li><li class=""><span class="oa">5 4</span></li></ul>
-  <p class="pq-w">5 * 4 = 20 — وده اللي في ذاكرة الشريحة 34 (area = 20).</p>
-  <p class="pq-w e">5 * 4 = 20 — the value in slide 34's memory picture (area = 20).</p>
+  <p class="pq-w">5 * 4 = 20 — وده اللي في ذاكرة (area = 20).</p>
+  <p class="pq-w e">5 * 4 = 20 — the value 's memory picture (area = 20).</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">126</span><span class="pq-meta">أول برنامج · slide 34</span></div>
   <p class="pq-q">نفس البرنامج بـ height = 7 و width = 6، الناتج؟</p>
   <p class="pq-e">The same program with height = 7 and width = 6 outputs?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">42</span></li><li class=""><span class="oa">13</span></li><li class=""><span class="oa">76</span></li><li class=""><span class="oa">1</span></li></ul>
-  <p class="pq-w">7 * 6 = 42، ونفس خطوات الشريحة 34 بالظبط.</p>
-  <p class="pq-w e">7 * 6 = 42, following slide 34's steps exactly.</p>
+  <p class="pq-w">7 * 6 = 42، ونفس خطوات بالظبط.</p>
+  <p class="pq-w e">7 * 6 = 42, following 's steps exactly.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">127</span><span class="pq-meta">أول برنامج · slide 34</span></div>
-  <p class="pq-q">بعد تشغيل البرنامج بـ 5 و4، ذاكرة الشريحة 34 فيها إيه؟</p>
-  <p class="pq-e">After running with 5 and 4, what does slide 34's memory hold?</p>
+  <p class="pq-q">بعد تشغيل البرنامج بـ 5 و4، ذاكرة فيها إيه؟</p>
+  <p class="pq-e">After running with 5 and 4, what does 's memory hold?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">h = 5 و w = 4 و area = 20</span><span class="oe">h = 5, w = 4, area = 20.</span></li><li class=""><span class="oa">h = 20 و w = 4</span><span class="oe">h = 20 and w = 4.</span></li><li class=""><span class="oa">area = 5 بس</span><span class="oe">area = 5 only.</span></li><li class=""><span class="oa">المتغيرات بتتمسح بعد الطباعة</span><span class="oe">The variables are erased after printing.</span></li></ul>
-  <p class="pq-w">الشريحة بترسم h و w و area والقيم 5 و4 و20.</p>
+  <p class="pq-w">بترسم h و w و area والقيم 5 و4 و20.</p>
   <p class="pq-w e">The slide draws h, w and area holding 5, 4 and 20.</p>
 </div>
 <div class="pq">
@@ -2602,7 +2587,7 @@ print(r)</code></pre>
   <p class="pq-q">لو كتبنا h = input(...) و w = input(...) من غير int، إيه اللي يحصل في <span class="term">area = h * w</span>؟</p>
   <p class="pq-e">If we write h = input(...) and w = input(...) without int, what happens at area = h * w?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">النصين بيتكرروا بدل ما يتضربوا</span><span class="oe">The two strings get repeated instead of multiplied.</span></li><li class=""><span class="oa">بيطلع خطأ فورًا</span><span class="oe">It raises an error immediately.</span></li><li class=""><span class="oa">بيطبع 20 زي العادي</span><span class="oe">It prints 20 as usual.</span></li><li class=""><span class="oa">بيطبع 0</span><span class="oe">It prints 0.</span></li></ul>
-  <p class="pq-w">بالنص، * معناها تكرار: '5'*'' مش حساب. عشان كده الشريحة بتستخدم int().</p>
+  <p class="pq-w">بالنص، * معناها تكرار: '5'*'' مش حساب. عشان كده بتستخدم int().</p>
   <p class="pq-w e">With strings, * means repetition, not arithmetic. That is why the slide uses int().</p>
 </div>
 <div class="pq">
@@ -2610,23 +2595,23 @@ print(r)</code></pre>
   <p class="pq-q">ليه برنامج مساحة الدايرة بيبدأ بـ <span class="term">import math</span>؟</p>
   <p class="pq-e">Why does the circle-area program start with import math?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">عشان يستخدم math.pi</span><span class="oe">To use math.pi.</span></li><li class=""><span class="oa">عشان يطبع الأرقام</span><span class="oe">To print numbers.</span></li><li class=""><span class="oa">عشان ياخد إدخال</span><span class="oe">To read input.</span></li><li class=""><span class="oa">عشان يحوّل الأنواع</span><span class="oe">To convert types.</span></li></ul>
-  <p class="pq-w">الشريحة 35: area = math.pi*r**2 — الـ pi جاية من المكتبة.</p>
-  <p class="pq-w e">Slide 35: area = math.pi*r**2 — pi comes from the library.</p>
+  <p class="pq-w">area = math.pi*r**2 — الـ pi جاية من المكتبة.</p>
+  <p class="pq-w e">area = math.pi*r**2 — pi comes from the library.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">130</span><span class="pq-meta">أول برنامج · slide 35</span></div>
   <p class="pq-q">برنامج الدايرة بـ radius = 5 بيطبع إيه؟</p>
   <p class="pq-e">The circle program with radius = 5 prints what?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">78.5398</span></li><li class=""><span class="oa">31.4</span></li><li class=""><span class="oa">25</span></li><li class=""><span class="oa">15.7</span></li></ul>
-  <p class="pq-w">π × 5² = π × 25 ≈ 78.5398 — ناتج الشريحة 35.</p>
-  <p class="pq-w e">π × 5² = π × 25 ≈ 78.5398 — slide 35's output.</p>
+  <p class="pq-w">π × 5² = π × 25 ≈ 78.5398 — ناتج .</p>
+  <p class="pq-w e">π × 5² = π × 25 ≈ 78.5398 — 's output.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">131</span><span class="pq-meta">أول برنامج · slide 35</span></div>
   <p class="pq-q">نفس البرنامج بـ radius = 10، الناتج حوالي كام؟</p>
   <p class="pq-e">The same program with radius = 10 gives approximately?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">314.16</span></li><li class=""><span class="oa">31.42</span></li><li class=""><span class="oa">100</span></li><li class=""><span class="oa">62.83</span></li></ul>
-  <p class="pq-w">π × 100 ≈ 314.1593 — بنفس علاقة الشريحة area = math.pi*r**2.</p>
+  <p class="pq-w">π × 100 ≈ 314.1593 — بنفس علاقة area = math.pi*r**2.</p>
   <p class="pq-w e">π × 100 ≈ 314.1593 — the same relationship as the slide, area = math.pi*r**2.</p>
 </div>
 <div class="pq">
@@ -2642,15 +2627,15 @@ print(r)</code></pre>
   <p class="pq-q">الخطوة 2 في خوارزمية الدايرة بتقول إيه؟</p>
   <p class="pq-e">What does step 2 of the circle algorithm say?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">احسب area = pi*r**2</span><span class="oe">Calculate area = pi*r**2.</span></li><li class=""><span class="oa">خد نصف القطر r</span><span class="oe">Get radius r.</span></li><li class=""><span class="oa">اطبع area</span><span class="oe">Print area.</span></li><li class=""><span class="oa">استورد math</span><span class="oe">Import math.</span></li></ul>
-  <p class="pq-w">الشريحة 35: 1) Get radius r، 2) Calculate area = pi*r**2، 3) Print area.</p>
-  <p class="pq-w e">Slide 35: 1) Get radius r, 2) Calculate area = pi*r**2, 3) Print area.</p>
+  <p class="pq-w">1) Get radius r، 2) Calculate area = pi*r**2، 3) Print area.</p>
+  <p class="pq-w e">1) Get radius r, 2) Calculate area = pi*r**2, 3) Print area.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">134</span><span class="pq-meta">أول برنامج · slide 35</span></div>
   <p class="pq-q">في <span class="term">r = int(input('Enter radius:'))</span>، معنى int إيه هنا؟</p>
   <p class="pq-e">In r = int(input('Enter radius:')), what does int mean here?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">نصف القطر لازم يكون عدد صحيح</span><span class="oe">The radius must be a whole number.</span></li><li class=""><span class="oa">نصف القطر هيتطبع كعدد صحيح</span><span class="oe">The radius will be printed as a whole number.</span></li><li class=""><span class="oa">البرنامج بيشتغل عدد صحيح من المرات</span><span class="oe">The program runs a whole number of times.</span></li><li class=""><span class="oa">المساحة هتتقرب لعدد صحيح</span><span class="oe">The area will be rounded to a whole number.</span></li></ul>
-  <p class="pq-w">الـ int بتحوّل الإدخال لعدد صحيح، فالكسر العشري مش مقبول. ده قيد في الشريحة نفسها.</p>
+  <p class="pq-w">الـ int بتحوّل الإدخال لعدد صحيح، فالكسر العشري مش مقبول. ده قيد نفسها.</p>
   <p class="pq-w e">int converts the input to a whole number, so a decimal is not accepted. That is a limit of the slide's own program.</p>
 </div>
 <div class="pq">
@@ -2658,8 +2643,8 @@ print(r)</code></pre>
   <p class="pq-q">لو حطينا <span class="term">print(area)</span> قبل سطر <span class="term">area = h * w</span>، إيه اللي يحصل؟</p>
   <p class="pq-e">If print(area) comes before area = h * w, what happens?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">خطأ، لأن area لسه مش معرّفة</span><span class="oe">An error, because area is not defined yet.</span></li><li class=""><span class="oa">بيطبع 0</span><span class="oe">It prints 0.</span></li><li class=""><span class="oa">بيطبع 20</span><span class="oe">It prints 20.</span></li><li class=""><span class="oa">بيطبع None</span><span class="oe">It prints None.</span></li></ul>
-  <p class="pq-w">الترتيب في الشريحة 34 مقصود: الحساب قبل الطباعة. لو عكست، الاسم لسه مش موجود.</p>
-  <p class="pq-w e">The order in slide 34 is deliberate: compute, then print. Reversed, the name does not exist yet.</p>
+  <p class="pq-w">الترتيب مقصود: الحساب قبل الطباعة. لو عكست، الاسم لسه مش موجود.</p>
+  <p class="pq-w e">The order is deliberate: compute, then print. Reversed, the name does not exist yet.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">136</span><span class="pq-meta">أول برنامج · slide 33</span></div>
@@ -2674,8 +2659,8 @@ print(r)</code></pre>
   <p class="pq-q">الـ Testing في مثال المستطيل كان إيه؟</p>
   <p class="pq-e">What was the Testing in the rectangle example?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">ندخل 5 و4 ونتأكد إن الناتج 20</span><span class="oe">Enter 5 and 4 and check the output is 20.</span></li><li class=""><span class="oa">نتأكد إن الكود مافيهوش أخطاء إملائية</span><span class="oe">Check the code has no typos.</span></li><li class=""><span class="oa">نشغّل البرنامج مرتين</span><span class="oe">Run the program twice.</span></li><li class=""><span class="oa">نطبع الكود</span><span class="oe">Print the code.</span></li></ul>
-  <p class="pq-w">الشريحة 34 بتعرض المدخلات 5 و4 والناتج 20 — مقارنة بنتيجة بشر متوقعة.</p>
-  <p class="pq-w e">Slide 34 shows inputs 5 and 4 and output 20 — compared against the expected human result.</p>
+  <p class="pq-w">بتعرض المدخلات 5 و4 والناتج 20 — مقارنة بنتيجة بشر متوقعة.</p>
+  <p class="pq-w e">shows inputs 5 and 4 and output 20 — compared against the expected human result.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">138</span><span class="pq-meta">أول برنامج · slide 35</span></div>
@@ -2691,15 +2676,15 @@ print(r)</code></pre>
   <p class="pq-q">خوارزمية عدد الأتوبيسات بتبدأ إزاي؟</p>
   <p class="pq-e">How does the buses algorithm start?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">خد عدد الطلبة numS</span><span class="oe">Get number of students as numS.</span></li><li class=""><span class="oa">خد سعة الأتوبيس busC</span><span class="oe">Get the bus capacity as busC.</span></li><li class=""><span class="oa">احسب numB</span><span class="oe">Calculate numB.</span></li><li class=""><span class="oa">اطبع numB</span><span class="oe">Print numB.</span></li></ul>
-  <p class="pq-w">الشريحة 36: 1) Get number of students as numS، 2) Get bus capacity as busC، 3) احسب numB، 4) اطبع.</p>
-  <p class="pq-w e">Slide 36: 1) Get number of students as numS, 2) Get the bus capacity as busC, 3) calculate numB, 4) print.</p>
+  <p class="pq-w">1) Get number of students as numS، 2) Get bus capacity as busC، 3) احسب numB، 4) اطبع.</p>
+  <p class="pq-w e">1) Get number of students as numS, 2) Get the bus capacity as busC, 3) calculate numB, 4) print.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">140</span><span class="pq-meta">برامج نموذجية · slide 37</span></div>
   <p class="pq-q">numS = 60 و busC = 50. قيمة <span class="term">numS/busC</span> قبل أي تقريب؟</p>
   <p class="pq-e">numS = 60 and busC = 50. What is numS/busC before any rounding?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">1.2</span></li><li class=""><span class="oa">2</span></li><li class=""><span class="oa">1</span></li><li class=""><span class="oa">0.83</span></li></ul>
-  <p class="pq-w">60/50 = 1.2 — وده اللي الشريحة بتقول عليه «??? But it should be 2».</p>
+  <p class="pq-w">60/50 = 1.2 — وده اللي بتقول عليه «??? But it should be 2».</p>
   <p class="pq-w e">60/50 = 1.2 — the value the slide flags with "??? But it should be 2".</p>
 </div>
 <div class="pq">
@@ -2707,16 +2692,16 @@ print(r)</code></pre>
   <p class="pq-q"><span class="term">math.ceil(1.2)</span> = ؟</p>
   <p class="pq-e">math.ceil(1.2) = ?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">2</span></li><li class=""><span class="oa">1</span></li><li class=""><span class="oa">1.2</span></li><li class=""><span class="oa">0</span></li></ul>
-  <p class="pq-w">الشريحة 37: «math.ceil(1.2) = 2 — ceil rounds up to nearest integer».</p>
-  <p class="pq-w e">Slide 37: "math.ceil(1.2) = 2 — ceil rounds up to nearest integer."</p>
+  <p class="pq-w">«math.ceil(1.2) = 2 — ceil rounds up to nearest integer».</p>
+  <p class="pq-w e">"math.ceil(1.2) = 2 — ceil rounds up to nearest integer."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">142</span><span class="pq-meta">برامج نموذجية · slide 37</span></div>
   <p class="pq-q"><span class="term">math.floor(1.2)</span> = ؟</p>
   <p class="pq-e">math.floor(1.2) = ?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">1</span></li><li class=""><span class="oa">2</span></li><li class=""><span class="oa">1.2</span></li><li class=""><span class="oa">0</span></li></ul>
-  <p class="pq-w">الشريحة 37: «math.floor(1.2) = 1 — floor rounds down to nearest integer».</p>
-  <p class="pq-w e">Slide 37: "math.floor(1.2) = 1 — floor rounds down to nearest integer."</p>
+  <p class="pq-w">«math.floor(1.2) = 1 — floor rounds down to nearest integer».</p>
+  <p class="pq-w e">"math.floor(1.2) = 1 — floor rounds down to nearest integer."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">143</span><span class="pq-meta">برامج نموذجية · slide 37</span></div>
@@ -2760,27 +2745,27 @@ print(r)</code></pre>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">148</span><span class="pq-meta">برامج نموذجية · slide 39</span></div>
-  <p class="pq-q">حسب الشريحة 39، <span class="term">N // 12</span> بتساوي إيه؟</p>
-  <p class="pq-e">According to slide 39, N // 12 is the same as:</p>
+  <p class="pq-q">حسب ، <span class="term">N // 12</span> بتساوي إيه؟</p>
+  <p class="pq-e">According to , N // 12 is the same as:</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">math.floor(N / 12)</span></li><li class=""><span class="oa">math.ceil(N / 12)</span></li><li class=""><span class="oa">N / 12</span></li><li class=""><span class="oa">N % 12</span></li></ul>
-  <p class="pq-w">الشريحة 39: «N // 12 is the same as math.floor(N / 12)».</p>
-  <p class="pq-w e">Slide 39: "N // 12 is the same as math.floor(N / 12)."</p>
+  <p class="pq-w">«N // 12 is the same as math.floor(N / 12)».</p>
+  <p class="pq-w e">"N // 12 is the same as math.floor(N / 12)."</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">149</span><span class="pq-meta">برامج نموذجية · slide 39</span></div>
   <p class="pq-q"><span class="term">%</span> بترجع إيه؟</p>
   <p class="pq-e">What does % return?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">باقي القسمة</span><span class="oe">The remainder of the division.</span></li><li class=""><span class="oa">نسبة مئوية</span><span class="oe">A percentage.</span></li><li class=""><span class="oa">القسمة الصحيحة</span><span class="oe">The whole-number division.</span></li><li class=""><span class="oa">الأس</span><span class="oe">The exponent.</span></li></ul>
-  <p class="pq-w">الشريحة 38 بتطلب «the remainder (r) of dividing N by 12»، والشريحة 39 بتحلها بـ N % 12.</p>
-  <p class="pq-w e">Slide 38 asks for "the remainder (r) of dividing N by 12", and slide 39 solves it with N % 12.</p>
+  <p class="pq-w">بتطلب «the remainder (r) of dividing N by 12»، وبتحلها بـ N % 12.</p>
+  <p class="pq-w e">asks for "the remainder (r) of dividing N by 12", and solves it with N % 12.</p>
 </div>
 <div class="pq">
   <div class="pq-h"><span class="pq-n">150</span><span class="pq-meta">برامج نموذجية · slide 39</span></div>
   <p class="pq-q">لو كتبنا <span class="term">dozen = N / 12</span> بـ / واحدة بس، إيه الغلط؟</p>
   <p class="pq-e">If we write dozen = N / 12 with a single /, what is wrong?</p>
   <ul class="pq-o"><li class="ok"><b>✓</b> <span class="oa">الناتج هيطلع كسر، والخطوة طالبة من غير كسر</span><span class="oe">The result comes out as a fraction, and the step asks for no fraction.</span></li><li class=""><span class="oa">هيطبع عدد صحيح عادي</span><span class="oe">It prints a whole number anyway.</span></li><li class=""><span class="oa">هيحصل خطأ فورًا</span><span class="oe">It raises an error immediately.</span></li><li class=""><span class="oa">هيطلع باقي القسمة</span><span class="oe">It gives the remainder instead.</span></li></ul>
-  <p class="pq-w">الشريحة 38 بتقول «(no fraction)»، والشريحة 39 بتحلها بـ // اللي هي floor division.</p>
-  <p class="pq-w e">Slide 38 says "(no fraction)", and slide 39 solves it with //, which is floor division.</p>
+  <p class="pq-w">بتقول «(no fraction)»، وبتحلها بـ // اللي هي floor division.</p>
+  <p class="pq-w e">says "(no fraction)", and solves it with //, which is floor division.</p>
 </div></section>
 
 <section class="p-sec"><h2 class="ph">المعجم<span class="ph-en">Glossary</span></h2>
@@ -2793,8 +2778,8 @@ print(r)</code></pre>
 <tr><td class="gt-term"><b dir="ltr">Arithmetic and Logic Unit (ALU)</b><br><span>وحدة الحساب والمنطق</span></td><td class="gt-def"><p>بتحسب التعابير الحسابية والمنطقية: بتقرأ المعاملات من الذاكرة، وتعمل العملية، وتخزّن الناتج في الذاكرة.</p><p class="e">Calculates arithmetic and logical expressions: reads the operands from memory, performs the operation, and stores the resultant value in memory.</p><span class="gt-s">slide 4</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Control Unit</b><br><span>وحدة التحكم</span></td><td class="gt-def"><p>بتنسّق عمل كل الوحدات التانية. هي «nerve center» اللي بيبعت إشارات التحكم لكل الوحدات ويحس بحالتها.</p><p class="e">Coordinates the operation of all other units. It is the nerve center that sends control signals to all units and senses their status.</p><span class="gt-s">slide 4</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Memory Unit</b><br><span>وحدة الذاكرة</span></td><td class="gt-def"><p>بتخزّن البرامج والبيانات. ليها فئتين: primary و secondary.</p><p class="e">Stores programs and data. Two classes: primary and secondary.</p><span class="gt-s">slide 4</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">Processor</b><br><span>المعالج</span></td><td class="gt-def"><p>الصندوق اللي جوه الكمبيوتر وفيه الـ Control Unit والـ ALU (في رسم الشريحة 3).</p><p class="e">The box inside the computer that holds the Control Unit and the ALU (slide 3 diagram).</p><span class="gt-s">slide 3</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">Bus</b><br><span>الناقل</span></td><td class="gt-def"><p>الشريط اللي كل الوحدات متوصلة بيه في الرسم، وبيتبادل عليه البيانات. الشريحة بتعرضه في الرسم من غير تعريف في النص.</p><p class="e">The bar every unit connects to in the diagram, over which data is exchanged. The deck shows it in the drawing without defining it in the text.</p><span class="gt-s">slide 3</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">Processor</b><br><span>المعالج</span></td><td class="gt-def"><p>الصندوق اللي جوه الكمبيوتر وفيه الـ Control Unit والـ ALU.</p><p class="e">The box inside the computer that holds the Control Unit and the ALU.</p><span class="gt-s">slide 3</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">Bus</b><br><span>الناقل</span></td><td class="gt-def"><p>الشريط اللي كل الوحدات متوصلة بيه في الرسم، وبيتبادل عليه البيانات. الرسم بيعرضه في الرسم من غير تعريف في النص.</p><p class="e">The bar every unit connects to in the diagram, over which data is exchanged. The deck shows it in the drawing without defining it in the text.</p><span class="gt-s">slide 3</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Software program</b><br><span>برنامج</span></td><td class="gt-def"><p>سلسلة من التعليمات. الكمبيوتر بينفّذ مجموعة محددة من التعليمات، واحدة في المرة.</p><p class="e">A sequence of instructions. A computer performs a specific set of instructions, one at a time.</p><span class="gt-s">slide 5</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Instruction set</b><br><span>مجموعة التعليمات</span></td><td class="gt-def"><p>القدرات اللي الكمبيوتر بينفّذها: get input، display output، compute an arithmetic expression، compute a logical expression and branch، repeat instructions.</p><p class="e">The capabilities the computer performs: get input, display output, compute an arithmetic expression, compute a logical expression and branch, repeat instructions.</p><span class="gt-s">slide 5</span></td></tr>
   </table></section>
@@ -2806,9 +2791,9 @@ print(r)</code></pre>
 <tr><td class="gt-term"><b dir="ltr">Executable</b><br><span>قابل للتنفيذ</span></td><td class="gt-def"><p>خطوة ممكن تتعمل فعلاً. «اعمل ليستة بكل الأعداد الصحيحة الموجبة» مش executable.</p><p class="e">A step that can be done. "Make a list of all the positive integers" is not executable.</p><span class="gt-s">slide 12</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Terminating</b><br><span>منتهي</span></td><td class="gt-def"><p>التنفيذ لازم يوصل لنهاية. فيه عمليات مفيدة مالهاش نهاية زي متابعة العلامات الحيوية لمريض.</p><p class="e">The execution must lead to an end. Some meaningful non-terminating processes exist, such as monitoring the vital signs of a patient.</p><span class="gt-s">slide 12</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Pseudocode</b><br><span>كود شبه برمجي</span></td><td class="gt-def"><p>نظام كتابة بديهي تتكتب فيه الأفكار بشكل غير رسمي، وأقل رسمية من لغة البرمجة الهدف.</p><p class="e">An intuitive notational system in which ideas are expressed informally; less formal than the target programming language.</p><span class="gt-s">slide 13</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">Flowchart</b><br><span>مخطط سير</span></td><td class="gt-def"><p>تمثيل رسومي للخوارزمية، بيوضّح الانتقالات ويسهّل تحليل مسارات التنفيذ. الشريحة بتعرّفه من غير ما ترسم واحد.</p><p class="e">A graphical representation of an algorithm that visualizes transitions and execution paths. The deck defines it without drawing one.</p><span class="gt-s">slide 13</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">while loop</b><br><span>حلقة while</span></td><td class="gt-def"><p>بتكرر طول ما الشرط صح (valid / True). مثال الشريحة: «While not well mixed» في وصفة الأومليت.</p><p class="e">Repeats as long as a condition remains valid (True). The deck's example: "While not well mixed" in the omelette recipe.</p><span class="gt-s">slide 8</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">for loop</b><br><span>حلقة for</span></td><td class="gt-def"><p>بتكرر عدد معروف من المرات (count). مثال الشريحة: «Repeat 5 times» لعمل ٥ أطباق.</p><p class="e">Repeats a known number of times (the count). The deck's example: "Repeat 5 times" to make five plates.</p><span class="gt-s">slide 9</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">Flowchart</b><br><span>مخطط سير</span></td><td class="gt-def"><p>تمثيل رسومي للخوارزمية، بيوضّح الانتقالات ويسهّل تحليل مسارات التنفيذ. الـعرّفه من غير ما ترسم واحد.</p><p class="e">A graphical representation of an algorithm that visualizes transitions and execution paths. The deck defines it without drawing one.</p><span class="gt-s">slide 13</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">while loop</b><br><span>حلقة while</span></td><td class="gt-def"><p>بتكرر طول ما الشرط صح (valid / True). مثال: «While not well mixed» في وصفة الأومليت.</p><p class="e">Repeats as long as a condition remains valid (True). The deck's example: "While not well mixed" in the omelette recipe.</p><span class="gt-s">slide 8</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">for loop</b><br><span>حلقة for</span></td><td class="gt-def"><p>بتكرر عدد معروف من المرات (count). مثال: «Repeat 5 times» لعمل ٥ أطباق.</p><p class="e">Repeats a known number of times (the count). The deck's example: "Repeat 5 times" to make five plates.</p><span class="gt-s">slide 9</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Dependencies</b><br><span>الاعتماديات</span></td><td class="gt-def"><p>كل خطوة بتبني على اللي قبلها، وهي المفتاح اللي بيحدد الترتيب الصح للخطوات.</p><p class="e">Each step builds on the previous ones; dependencies are the key to determining the correct order.</p><span class="gt-s">slide 7</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Testing</b><br><span>الاختبار</span></td><td class="gt-def"><p>مقارنة ناتج البرنامج بنتيجة بشر متوقعة — مش مجرد إن الكود اشتغل.</p><p class="e">Comparing the program's result against a human result — not merely that the code ran.</p><span class="gt-s">slide 10</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Input range</b><br><span>مدى الإدخال</span></td><td class="gt-def"><p>حدود القيم اللي الإدخال ممكن يكون فيها؛ بتتحدد في الخطوة الأولى مع الـ output والعلاقة بينهم.</p><p class="e">The bounds the input can take; identified in step 1 together with the output and the relationship between them.</p><span class="gt-s">slide 10</span></td></tr>
@@ -2820,7 +2805,7 @@ print(r)</code></pre>
 <tr><td class="gt-term"><b dir="ltr">Memory location</b><br><span>مكان في الذاكرة</span></td><td class="gt-def"><p>٤ أو ٨ بايت بتكوّنه، وبيتخزن فيه عدد صحيح أو عدد عشري (زي 10.2345).</p><p class="e">Formed by 4 or 8 bytes; it stores an integer or a floating number (e.g. 10.2345).</p><span class="gt-s">slide 20</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Variable</b><br><span>متغير</span></td><td class="gt-def"><p>مساحة ليها اسم لتخزين قيمة. الاسم لازم يبدأ بحرف أو _، وبعدها حروف وأرقام و _.</p><p class="e">A named space for storing a value. The name must start with a letter or _, then letters, digits or _.</p><span class="gt-s">slide 21</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Case sensitive</b><br><span>حساس لحالة الحروف</span></td><td class="gt-def"><p>area و Area متغيرين مختلفين، لأن Python (زي معظم اللغات) بيفرّق بين الحروف الكبيرة والصغيرة.</p><p class="e">area and Area are different variables, because Python (like most languages) is case sensitive.</p><span class="gt-s">slide 21</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">Reserved words</b><br><span>كلمات محجوزة</span></td><td class="gt-def"><p>كلمات محجوزة للغة نفسها؛ الشريحة بتقول استخدم أسماء معبّرة وابعد عنها.</p><p class="e">Words reserved by the language itself; the deck says use meaningful names and avoid them.</p><span class="gt-s">slide 21</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">Reserved words</b><br><span>كلمات محجوزة</span></td><td class="gt-def"><p>كلمات محجوزة للغة نفسها؛ الأفضل استخدم أسماء معبّرة وابعد عنها.</p><p class="e">Words reserved by the language itself; the deck says use meaningful names and avoid them.</p><span class="gt-s">slide 21</span></td></tr>
   </table></section>
 <section class="p-sec"><h2 class="ph">الأنواع والتحويل <span class="ph-en">Types &amp; conversion</span></h2>
   <p class="ph-sub">slides 22–25</p>
@@ -2854,7 +2839,7 @@ print(r)</code></pre>
 <tr><td class="gt-term"><b dir="ltr">Exponentiation (**)</b><br><span>الأس</span></td><td class="gt-def"><p>** هي الأس: 5**2 = 25.</p><p class="e">** is exponentiation: 5**2 = 25.</p><span class="gt-s">slide 30</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Division (/)</b><br><span>القسمة</span></td><td class="gt-def"><p>القسمة العادية بترجع الناتج بالكسر: 5/2 = 2.5.</p><p class="e">Ordinary division keeps the fraction: 5/2 = 2.5.</p><span class="gt-s">slide 30</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Floor division (//)</b><br><span>القسمة الصحيحة</span></td><td class="gt-def"><p>قسمة بترمي الكسر، وهي نفس math.floor(N / 12).</p><p class="e">Division that drops the fraction; it is the same as math.floor(N / 12).</p><span class="gt-s">slide 39</span></td></tr>
-<tr><td class="gt-term"><b dir="ltr">Remainder (%)</b><br><span>الباقي</span></td><td class="gt-def"><p>باقي القسمة: N % 12. الشريحة 30 مش كاتبة % في قايمة العمليات، مع إن الشريحة 39 بتستخدمه.</p><p class="e">The remainder of a division: N % 12. Slide 30 does not list % among the operations, although slide 39 uses it.</p><span class="gt-s">slide 39</span></td></tr>
+<tr><td class="gt-term"><b dir="ltr">Remainder (%)</b><br><span>الباقي</span></td><td class="gt-def"><p>باقي القسمة: N % 12. أحياناً بيتكتب في قايمة العمليات وأحياناً لأ، وبيتستخدم في البرامج فعلاً.</p><p class="e">The remainder of a division: N % 12. It is easy to leave out of an operator list and still use in code.</p><span class="gt-s">slide 39</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Semicolon (;)</b><br><span>الفاصلة المنقوطة</span></td><td class="gt-def"><p>بتفصل أكتر من جملة في سطر واحد: x = 4; y = 3.5; z = 2.</p><p class="e">Separates multiple statements on one line: x = 4; y = 3.5; z = 2.</p><span class="gt-s">slide 30</span></td></tr>
 <tr><td class="gt-term"><b dir="ltr">Precedence</b><br><span>أسبقية العمليات</span></td><td class="gt-def"><p>العمليات بتتنفذ واحدة في المرة حسب أولويتها. الشرائح بتقول إنها هتتدرس في محاضرة جاية، فالمحاضرة دي مابتديش الجدول الكامل.</p><p class="e">Operations are executed one at a time according to their precedence. The deck defers this to a future lecture, so this lecture gives no full table.</p><span class="gt-s">slide 30</span></td></tr>
   </table></section>

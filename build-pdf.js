@@ -11,6 +11,9 @@ const site = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const siteCSS = site.match(/<style>([\s\S]*?)<\/style>/)[1];
 
 const articles = [...site.matchAll(/<article class="sec" id="s\d+">[\s\S]*?<\/article>/g)].map(m => m[0]);
+const notesSrc = fs.readFileSync(path.join(root, 'src', '10-deck-notes.html'), 'utf8');
+const notesArticle = (notesSrc.match(/<article class="sec" id="s9">[\s\S]*?<\/article>/) || [''])[0];
+if (notesArticle) articles.push(notesArticle);
 
 /* use the normalised data that build.js writes, so bilingual option pairs match the site */
 const dataCode = src('04-data.gen.js').replace(/<\/?script>/g, '');

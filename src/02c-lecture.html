@@ -7,11 +7,10 @@
       <p class="h-en">Building our first program</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 31–35</p>
 
   <p class="bi">
-    <span class="ar">الشريحة 31 بتعيد الخطوات الأربعة قبل أول برنامج — عشان تشوف الخطوات وهي بتشتغل على مسألة حقيقية.</span>
-    <span class="en">Slide 31 repeats the four steps before the first program, so you see them applied to a real problem.</span>
+    <span class="ar">الخطوات الأربعة بتتطبق هنا على مسألة حقيقية من أولها لآخرها.</span>
+    <span class="en">The four steps are applied here to a real problem, start to finish.</span>
   </p>
 
   <h4>مساحة المستطيل · Area of a rectangle</h4>
@@ -25,7 +24,7 @@
     </tbody>
   </table>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slides 33–34 · program and testing</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">program and testing</span></div>
     <pre><code>h = int(input('Enter height: '))
 w = int(input('Enter width: '))
 area = h * w
@@ -39,7 +38,7 @@ Enter width: 4
 
   <h4>مساحة الدائرة · Area of a circle</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 35</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code>import math
 
 r = int(input('Enter radius:'))
@@ -51,8 +50,8 @@ print(area)</code></pre>
 # memory after running:  radius = 5   area = 78.5398</div>
   </div>
   <p class="bi">
-    <span class="ar">الخوارزمية في الشريحة: 1) خد نصف القطر r، 2) احسب area = pi*r**2، 3) اطبع area. الـ <span class="term">math.pi</span> جاية من مكتبة <span class="term">math</span>، عشان كده في <span class="term">import math</span> في الأول.</span>
-    <span class="en">The slide's algorithm: 1) get radius r, 2) calculate area = pi*r**2, 3) print area. math.pi comes from the math library, which is why the program starts with import math.</span>
+    <span class="ar">الخوارزمية: 1) خد نصف القطر r، 2) احسب area = pi*r**2، 3) اطبع area. الـ <span class="term">math.pi</span> جاية من مكتبة <span class="term">math</span>، عشان كده في <span class="term">import math</span> في الأول.</span>
+    <span class="en">The algorithm: 1) get radius r, 2) calculate area = pi*r**2, 3) print area. math.pi comes from the math library, which is why the program starts with import math.</span>
   </p>
 
   <div class="callout trap">
@@ -62,8 +61,8 @@ print(area)</code></pre>
       <p class="en">Leave out int() and h is a string, so h * w repeats text instead of computing an area. Use math.pi without import math and you get a NameError. Print area before computing it and you get one too.</p>
     </div>
     <div class="bi">
-      <p class="ar">الـ <span class="term">r = int(...)</span> معناه إن نص القطر لازم يكون عدد صحيح — الشريحة بتاخده int، فمفيش 5.5.</p>
-      <p class="en">r = int(...) means the radius must be a whole number — the slide takes it as an int, so 5.5 is not accepted.</p>
+      <p class="ar">الـ <span class="term">r = int(...)</span> معناه إن نص القطر لازم يكون عدد صحيح، وهو بيتقرا int، فمفيش 5.5.</p>
+      <p class="en">r = int(...) means the radius must be a whole number, and it is read as an int, so 5.5 is not accepted.</p>
     </div>
   </div>
 </article>
@@ -77,11 +76,10 @@ print(area)</code></pre>
       <p class="h-en">Sample programs</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 36–39</p>
 
   <h4>عدد الأتوبيسات · Number of buses</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 36 · algorithm</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">algorithm</span></div>
     <pre><code>1. Get number of students as numS
 2. Get the bus capacity as busC
 3. Calculate num of buses as
@@ -89,7 +87,7 @@ print(area)</code></pre>
 4. Print numB</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 37 · program</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">program</span></div>
     <pre><code>import math
 numS = int(input('Enter number of students:'))
 busC = int(input('Enter bus capacity:'))
@@ -103,7 +101,7 @@ math.floor(1.2) = 1   (floor rounds down to the nearest integer)</div>
 
   <h4>عدد الدرزن والباقي · Dozens and remainder</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 38 · algorithm</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">algorithm</span></div>
     <pre><code>1. Get a number as N
 2. Calculate dozen = N/12 (no fraction)
 3. Calculate the remainder (r) of dividing N by 12
@@ -111,7 +109,7 @@ math.floor(1.2) = 1   (floor rounds down to the nearest integer)</div>
 5. Print r</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 39 · program</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">program</span></div>
     <pre><code>import math
 N = int(input('Enter a number'))
 dozen = N // 12
@@ -141,46 +139,7 @@ print(r)</code></pre>
 </article>
 
 <!-- DECK NOTES -->
-<article class="sec" id="s9">
-  <div class="sec-head">
-    <span class="sec-num">◇</span>
-    <div>
-      <h2>ملاحظات على الشرائح نفسها</h2>
-      <p class="h-en">Notes on the deck itself</p>
-    </div>
-  </div>
-  <p class="sec-slides">أشياء تخص الشرائح، مش شرح زيادة · About the slides, not extra teaching</p>
-  <ul class="points">
-    <li><div class="bi">
-      <p class="ar">الشرائح بتكتب علامات التنصيص بشكل مطبعي <span class="term">‘ ’</span>. الكود هنا مكتوب بعلامات عادية <span class="term">' '</span> عشان تشتغل لو نسخته — ده الفرق الوحيد بين الكود هنا والكود في الشريحة.</p>
-      <p class="en">The deck uses typographic quotes ‘ ’. The code here uses straight quotes ' ' so it actually runs when you copy it — that is the only difference between this code and the slides.</p>
-    </div></li>
-    <li><div class="bi">
-      <p class="ar">قايمة العمليات في الشريحة 30 مافيهاش <span class="term">%</span>، مع إن الشريحة 39 بتستخدمه.</p>
-      <p class="en">Slide 30's operator list has no %, although slide 39 uses it.</p>
-    </div></li>
-    <li><div class="bi">
-      <p class="ar">برنامج الدرزن (شريحة 39) فيه <span class="term">import math</span> بس مابيستخدمش أي حاجة منه — الـ <span class="term">//</span> و <span class="term">%</span> مش محتاجين المكتبة.</p>
-      <p class="en">The dozens program (slide 39) has import math but never uses anything from it — // and % do not need the library.</p>
-    </div></li>
-    <li><div class="bi">
-      <p class="ar">الشريحة 11 بتكتب «Bagdad»، والشريحة 12 فيها فاصلة زيادة في تعريف الخوارزمية («an ordered set , executable steps»).</p>
-      <p class="en">Slide 11 spells "Bagdad"; slide 12 has a stray comma in the algorithm definition ("an ordered set , executable steps").</p>
-    </div></li>
-    <li><div class="bi">
-      <p class="ar">حاجات المحاضرة دي مابتغطيهاش خالص: if/else، وشرح while/for بالكود، وflowchart مرسوم، وجدول precedence كامل. مش موجودة هنا برضه — مفيش إضافة من برّه الشرائح.</p>
-      <p class="en">What this lecture does not cover at all: if/else, while/for in code, a drawn flowchart, a full precedence table. They are not here either — nothing is added from outside the deck.</p>
-    </div></li>
-  </ul>
 
-  <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> المصدر</div>
-    <div class="bi">
-      <p class="ar">المحتوى كله من ملف المحاضرة: <span class="term">CSAI101_L01_FirstProgram</span> — 39 شريحة، عنوانها «CSAI 101: Fundamentals of Programming and Computer Science — Lecture 01: First Program». مفيش أي معلومة عن الدكتور أو الامتحان هنا، لأن مفيش حاجة منها في الشرائح.</p>
-      <p class="en">All content comes from the lecture file CSAI101_L01_FirstProgram — 39 slides titled "CSAI 101: Fundamentals of Programming and Computer Science — Lecture 01: First Program". Nothing here claims anything about the instructor or the exam, because the deck says nothing about them.</p>
-    </div>
-  </div>
-</article>
 
     </div><!-- /content -->
 
@@ -197,7 +156,6 @@ print(r)</code></pre>
           <li><a href="#s6">التعابير الحسابية</a></li>
           <li><a href="#s7">أول برنامج</a></li>
           <li><a href="#s8">برامج نموذجية</a></li>
-          <li class="appx"><a href="#s9">ملاحظات على الشرائح</a></li>
         </ol>
       </nav>
     </aside>
@@ -212,15 +170,15 @@ print(r)</code></pre>
       <span class="pill t-slide" id="bankCount">150 questions</span>
     </div>
     <p class="bi">
-      <span class="ar">كل سؤال هنا من الشرائح، وكل إجابة ليها شرح والشريحة اللي جاية منها. الأسئلة بتتصحح، وفي آخر أي جلسة بتشوف درجتك والأسئلة اللي غلطت فيها والصح بتاعها.</span>
-      <span class="en">Every question comes from the deck, and every answer carries an explanation and its slide. Answers are graded: at the end of a session you get your score, the ones you missed, and the correct answer for each.</span>
+      <span class="ar">كل إجابة بتتصحح وليها شرح، وفي آخر أي جلسة بتشوف درجتك والأسئلة اللي غلطت فيها والصح بتاعها.</span>
+      <span class="en">Every answer is graded, and each one comes with an explanation. At the end of a session you get your score, the ones you missed, and the correct answer for each.</span>
     </p>
 
     <div class="modes">
       <button class="mode primary" data-mode="section">
         <span class="mt">تدريب بقسم <span class="mh">ابدأ من هنا</span></span>
-        <span class="md">اختار قسم وركّز عليه، وبعد كل سؤال تشوف الشرح والشريحة.
-          <span class="en">Practice one section at a time; every answer shows its explanation and slide.</span>
+        <span class="md">اختار قسم وركّز عليه، وبعد كل سؤال تشوف الشرح.
+          <span class="en">Practice one section at a time; every answer shows its explanation.</span>
         </span>
       </button>
       <button class="mode" data-mode="mixed">
@@ -260,7 +218,6 @@ print(r)</code></pre>
         <div class="meta-row">
           <span class="pill num" id="qProg">1 / 25</span>
           <span class="pill t-type" id="qType">recall</span>
-          <span class="pill t-slide" id="qSlide">slide 4</span>
         </div>
       </div>
       <button class="btn btn-ghost btn-sm" id="quitBtn">خروج</button>

@@ -1,5 +1,5 @@
 /* CSAI 101 L01 — offline cache */
-const CACHE = 'csai101-l01-v14';
+const CACHE = 'csai101-l01-v15';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './assets/portrait.jpg'];
 
 self.addEventListener('install', e => {

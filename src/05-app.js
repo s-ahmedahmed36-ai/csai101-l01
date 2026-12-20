@@ -110,7 +110,6 @@ function renderQ(){
   const it = S.items[S.i], q = it.q;
   $('#qProg').textContent = (S.i+1)+' / '+S.items.length;
   $('#qType').textContent = TYPE_AR[q.t]||q.t;
-  $('#qSlide').textContent = 'slide '+q.slide;
   $('#qSec').textContent = (SECBY[q.s]? (SECBY[q.s].n+'. '+SECBY[q.s].ar) : q.s);
   $('#qBar').style.width = (S.i/S.items.length*100)+'%';
   $('#qText').innerHTML = q.ar;
@@ -153,7 +152,7 @@ function answer(idx){
   v.innerHTML = '<div class="verdict '+(ok?'ok':'no')+'">'+
     '<div class="vt">'+(ok?'صح ✓':'مش صح ✗')+'</div>'+
     '<div class="bi"><p class="ar">'+whyAr+'</p>'+(whyEn?'<p class="en">'+esc(whyEn)+'</p>':'')+'</div>'+
-    '<div class="meta-row" style="margin-top:8px"><span class="pill t-slide">slide '+q.slide+'</span></div>'+
+    ''+
     '</div>';
   S.results.push({id:q.id, ok, chosen:idx, correct:it.opts.findIndex(o=>o.ok)});
   // persist per-question
@@ -214,7 +213,7 @@ function renderResults(total,right,pct,bySec){
       '<p class="yours">إجابتك: '+esc(chosen[0])+'</p>'+
       '<p class="ans"><b>الصح: '+esc(splitBi(q.o[q.a])[0])+'</b></p>'+
       '<p class="why">'+whyAr+(whyEn?'<span class="en">'+esc(whyEn)+'</span>':'')+'</p>'+
-      '<div class="meta-row" style="margin-top:6px"><span class="pill t-slide">slide '+q.slide+'</span><span class="pill">'+(SECBY[q.s]?SECBY[q.s].ar:q.s)+'</span></div>';
+      '<div class="meta-row" style="margin-top:6px"><span class="pill">'+(SECBY[q.s]?SECBY[q.s].ar:q.s)+'</span></div>';
     list.appendChild(div);
   });
   window.scrollTo({top:0,behavior:'instant'});
@@ -277,7 +276,7 @@ function renderProgress(){
   if(!weakQ.length){ wl.innerHTML='<div class="empty">مفيش أسئلة غلطت فيها لسه.</div>'; }
   weakQ.forEach(q=>{
     const div=document.createElement('div'); div.className='rv';
-    div.innerHTML='<p class="rq">'+q.ar+'<span class="en">'+esc(q.en)+'</span></p><div class="meta-row"><span class="pill t-slide">slide '+q.slide+'</span><span class="pill">'+ans[q.id].wrong+' ✗</span></div>';
+    div.innerHTML='<p class="rq">'+q.ar+'<span class="en">'+esc(q.en)+'</span></p><div class="meta-row"><span class="pill">'+ans[q.id].wrong+' ✗</span></div>';
     wl.appendChild(div);
   });
 }
@@ -308,9 +307,9 @@ function renderGlossary(){
     const items = GLOSSARY.filter(t=>t.g===g.id && match(t));
     if(!items.length) return;
     total += items.length;
-    html += '<div class="ghead"><span>'+g.ar+'</span><span class="en">'+g.en+'</span><span class="sl">slides '+g.slides+'</span></div><div class="glist">';
+    html += '<div class="ghead"><span>'+g.ar+'</span><span class="en">'+g.en+'</span></div><div class="glist">';
     items.forEach(t=>{
-      html += '<div class="gitem"><div class="gtop"><span class="gen">'+esc(t.en)+'</span><span class="gar">'+esc(t.ar)+'</span><span class="gs">slide '+t.s+'</span></div>'+
+      html += '<div class="gitem"><div class="gtop"><span class="gen">'+esc(t.en)+'</span><span class="gar">'+esc(t.ar)+'</span></div>'+
               '<p class="gd">'+esc(t.da)+'</p><p class="gd en2">'+esc(t.de)+'</p></div>';
     });
     html += '</div>';

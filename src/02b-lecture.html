@@ -7,7 +7,6 @@
       <p class="h-en">Substitution in mathematics &amp; programming</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 17–19</p>
 
   <p class="bi">
     <span class="ar">السوفتوير اتطوّر الأول عشان يحل مسائل رياضية، فبيتبع نفس مفاهيم تقييم التعابير. التعويض في الرياضيات بيعمل بنفس الطريقة في الكود: بتحط قيمة الاسم مكانه، خطوة خطوة.</span>
@@ -16,7 +15,7 @@
 
   <h4>يدويًا · By hand</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 18</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code>x = 4
 y = e ** sqrt(x)</code></pre>
     <div class="code-out">y = e ** sqrt(4)
@@ -27,7 +26,7 @@ y = 7.38</div>
 
   <h4>في Python · In Python</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 19</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code>import math
 x = 4
 y = math.exp(math.sqrt(x))</code></pre>
@@ -47,9 +46,9 @@ y = math.exp(math.sqrt(x))</code></pre>
     </div></li>
   </ul>
 
-  <h4>تمرين الشريحة · The deck's exercise</h4>
+  <h4>تمرين · Exercise</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 19 · exercise</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">exercise</span></div>
     <pre><code>x = 4
 y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
   </div>
@@ -60,8 +59,8 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
   <div class="callout trap">
     <div class="ct"><span class="ico">⚠</span> المصيدة</div>
     <div class="bi">
-      <p class="ar">في الشريحة 18 سطر <span class="term">y = 2.7182</span> مش الناتج النهائي — ده سطر التعويض عن <span class="term">e</span> بقيمتها. الناتج النهائي هو <b>7.38</b>. كتير بيقف عند 2.7182 ويحسبه إجابة.</p>
-      <p class="en">On slide 18 the line y = 2.7182 is not the final answer — it is the step that replaces e with its value. The final answer is 7.38. Students often stop at 2.7182.</p>
+      <p class="ar">سطر <span class="term">y = 2.7182</span> مش الناتج النهائي، ده سطر التعويض عن <span class="term">e</span> بقيمتها. الناتج النهائي هو <b>7.38</b>، وكتير بيقف عند 2.7182 ويحسبه إجابة.</p>
+      <p class="en">The line y = 2.7182 is not the final answer: it is the step that replaces e with its value. The final answer is 7.38, and stopping at 2.7182 is a common mistake.</p>
     </div>
     <div class="bi">
       <p class="ar">و<span class="term">math.exp(x)</span> معناها e مرفوعة لأس x، مش «exp للأس» بمعنى قوة.</p>
@@ -79,7 +78,6 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
       <p class="h-en">Memory, variables and types</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 20–25</p>
 
   <figure class="fig">
     <svg viewBox="0 0 760 380" role="img" aria-label="Memory locations: names on the left, values in cells, binary addresses on the far left" style="direction:ltr">
@@ -115,8 +113,8 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
       <text x="520" y="341" font-family="ui-sans-serif,system-ui" font-size="12" fill="var(--muted)">int</text>
     </svg>
     <figcaption>
-      من الشريحة 20 — كل بايت له عنوان بالأرقام الثنائية، و٤ أو ٨ بايت بيكوّنوا memory location واحدة. البرامج بتسمّي الأماكن دي بحروف وأرقام.
-      <span class="en">From slide 20 — each byte has an address in binary; 4 or 8 bytes form one memory location. Programs name these locations with letters and numbers.</span>
+      كل بايت له عنوان بالأرقام الثنائية، و٤ أو ٨ بايت بيكوّنوا memory location واحدة. البرامج بتسمّي الأماكن دي بحروف وأرقام.
+      <span class="en">Each byte has an address in binary, and 4 or 8 bytes form one memory location. Programs name these locations with letters and numbers.</span>
     </figcaption>
   </figure>
 
@@ -146,13 +144,13 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
     </tbody>
   </table>
   <p class="bi">
-    <span class="ar">تمرين الشريحة 21: <span class="term">Xyz</span> ✔ · <span class="term">3xyz</span> ✘ (بيبدأ برقم) · <span class="term">x-y</span> ✘ (الشرطة مش مسموحة) · <span class="term">ab2cd</span> ✔ · <span class="term">a12345</span> ✔ · <span class="term">myvar</span> ✔ · <span class="term">AbCdE1234</span> ✔</span>
-    <span class="en">Slide 21 exercise: Xyz ✔ · 3xyz ✘ (starts with a digit) · x-y ✘ (the hyphen is not allowed) · ab2cd ✔ · a12345 ✔ · myvar ✔ · AbCdE1234 ✔</span>
+    <span class="ar">تمرين: <span class="term">Xyz</span> ✔ · <span class="term">3xyz</span> ✘ (بيبدأ برقم) · <span class="term">x-y</span> ✘ (الشرطة مش مسموحة) · <span class="term">ab2cd</span> ✔ · <span class="term">a12345</span> ✔ · <span class="term">myvar</span> ✔ · <span class="term">AbCdE1234</span> ✔</span>
+    <span class="en">Exercise: Xyz ✔ · 3xyz ✘ (starts with a digit) · x-y ✘ (the hyphen is not allowed) · ab2cd ✔ · a12345 ✔ · myvar ✔ · AbCdE1234 ✔</span>
   </p>
 
   <h4>الأنواع · Types</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slides 22–24</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code>x = 4          # int
 y = x * 2      # y = 8, int
 type(x)        # &lt;class 'int'&gt;
@@ -167,7 +165,7 @@ x + '3'        # 'A3'
 x + 3          # TypeError</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 25 · conversions</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">conversions</span></div>
     <pre><code>int('4')            # 4
 int(4.5)            # 4
 float('4.2')        # 4.2
@@ -193,10 +191,9 @@ str(4.2)            # '4.2'
       <p class="h-en">Getting input / displaying output</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 26–29</p>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 26</span></div>
+    <div class="code-bar"><span class="dot"></span></div>
     <pre><code>h = input('Enter height: ')</code></pre>
     <div class="code-out">Enter height: 5
 # h now holds the STRING '5' — the default input is string data type</div>
@@ -207,14 +204,14 @@ str(4.2)            # '4.2'
   </p>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 27 · with conversion</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">with conversion</span></div>
     <pre><code>h = int(input('Enter height: '))</code></pre>
     <div class="code-out">Enter height: 5
 # input returns the string '5' → int('5') = 5 → h holds the INT 5</div>
   </div>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slides 28–29 · print</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">print</span></div>
     <pre><code>print(h)                          # 5
 print(a)                          # 102
 print('Height = ' + str(h))       # Height = 5
@@ -232,10 +229,10 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
     </div></li>
   </ul>
   <div class="callout note">
-    <div class="ct"><span class="ico">◆</span> تمرين الشريحة 27</div>
+    <div class="ct"><span class="ico">◆</span> تمرين</div>
     <div class="bi">
-      <p class="ar">«اكتب جملة Python تاخد نصف قطر دايرة من المستخدم وتخزنه في R» — الإجابة اللي بتعمل نفس اللي في الشريحة: <span class="term">R = int(input('Enter radius: '))</span>.</p>
-      <p class="en">"Write a Python statement to take the circle radius from the user and store it in R" — the statement that does what the slide does: R = int(input('Enter radius: ')).</p>
+      <p class="ar">«اكتب جملة Python تاخد نصف قطر دايرة من المستخدم وتخزنه في R»، والإجابة اللي بتعمل كده: <span class="term">R = int(input(&#39;Enter radius: &#39;))</span>.</p>
+      <p class="en">"Write a Python statement to take the circle radius from the user and store it in R": the statement that does it is R = int(input(&#39;Enter radius: &#39;)).</p>
     </div>
   </div>
   <div class="callout trap">
@@ -256,10 +253,9 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
       <p class="h-en">Arithmetic expressions</p>
     </div>
   </div>
-  <p class="sec-slides">Slide 30</p>
 
   <table class="tbl">
-    <thead><tr><th>العملية</th><th>المعنى</th><th>مثال من الشريحة</th></tr></thead>
+    <thead><tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr></thead>
     <tbody>
       <tr><td class="ltr">**</td><td>Exponentiation (الأس)</td><td class="ltr">5**2 is 25</td></tr>
       <tr><td class="ltr">*</td><td>Multiplication</td><td class="ltr">4 * 2 → 8</td></tr>
@@ -271,7 +267,7 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
   </table>
 
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 30 · worked example</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">worked example</span></div>
     <pre><code>x = 4; y = 3.5; z = 2
 a = x + y - 5 / (3+z)
 b = a + x / 2</code></pre>
@@ -285,15 +281,15 @@ b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
       <p class="en">A semicolon can be used to separate multiple statements on one line.</p>
     </div></li>
     <li><div class="bi">
-      <p class="ar">العمليات بتتنفذ واحدة في المرة حسب الـ precedence. الشرائح بتقول صريح إن الـ precedence هيتدرس في محاضرات جاية.</p>
-      <p class="en">Operations are executed one at a time according to their precedence. The deck states plainly that precedence will be studied further in future lectures.</p>
+      <p class="ar">العمليات بتتنفذ واحدة في المرة حسب الـ precedence، والـ precedence نفسه هيتدرس في محاضرات جاية.</p>
+      <p class="en">Operations are executed one at a time according to their precedence. Precedence itself is studied further in later lectures.</p>
     </div></li>
   </ul>
   <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="ct"><span class="ico">◇</span> نقطة ناقصة</div>
     <div class="bi">
-      <p class="ar">المحاضرة مابتديش جدول precedence كامل — بتقول إنه جاي بعدين. الأسئلة هنا مابتسألش عن ترتيب عمليات مش مشروح؛ بتسأل عن التتابع اللي في الشريحة نفسها (الأقواس الأول، وبعدين الضرب/القسمة، وبعدين الجمع/الطرح).</p>
-      <p class="en">The lecture does not give a full precedence table — it says that comes later. The questions here never test precedence the deck has not shown; they follow the slide's own example (parentheses first, then * and /, then + and -).</p>
+      <p class="ar">مفيش جدول precedence كامل هنا، ومش محتاجينه في الجزء ده: الأقواس الأول، وبعدين الضرب/القسمة، وبعدين الجمع/الطرح. الأسئلة مابتسألش عن أي ترتيب أبعد من كده.</p>
+      <p class="en">There is no full precedence table yet, and none is needed here: parentheses first, then * and /, then + and -. The questions never test anything beyond that.</p>
     </div>
   </div>
 </article>

@@ -10,7 +10,6 @@
         <h1>المحاضرة 01: أول برنامج</h1>
         <p class="h-en">Fundamentals of Programming and Computer Science &middot; First Program</p>
         <div class="chips">
-          <span class="chip acc">٣٩ شريحة</span>
           <span class="chip">٩ أقسام</span>
           <span class="chip">١٥٠ سؤال بتصحيح</span>
           <span class="chip">معجم مصطلحات</span>
@@ -41,8 +40,8 @@
   <div class="layout">
     <div>
       <p class="bi" style="margin-bottom:16px">
-        <span class="ar">الصفحة دي مبنية على شرائح المحاضرة نفسها. كل نقطة هنا ليها شريحة مصدر مكتوبة تحتها، وكل سؤال في التدريب بيرجع لشريحة. الأقسام اللي الشرائح بتغطيها بسرعة مكتوب عليها إنها مختصرة، مش مليانة من برّه.</span>
-        <span class="en">This page is built from the lecture slides themselves. Every point carries its slide source, and every practice question points back to a slide. Where the deck is thin, the page says so instead of filling the gap from outside sources.</span>
+        <span class="ar">الصفحة دي بتشرح المحاضرة كلها، قسم ورا قسم، بالعربي والإنجليزي مع بعض. كل نقطة مشروحة بالكامل، والأقسام اللي المحاضرة بتغطيها بسرعة مكتوب عليها إنها مختصرة، مش مليانة من برّه.</span>
+        <span class="en">Every section explains the material in full, in Arabic and English side by side. Practice questions are graded, and every wrong answer is explained.</span>
       </p>
 
 <!-- SECTION 1 -->
@@ -54,15 +53,14 @@
       <p class="h-en">The lecture plan</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 1–2</p>
 
   <h4>أجزاء المحاضرة الثمانية · The lecture's eight parts</h4>
   <div class="bi">
-    <p class="ar">المحاضرة اسمها «أول برنامج». الشريحة اتنين فيها أجندة المحاضرة: ثمانية أجزاء بالترتيب. الجدول ده هو الأجندة زي ما هي مكتوبة في الشريحة، وجنبها الشرائح اللي كل جزء بيغطيها، ورقم القسم اللي بيشرحه في الموقع.</p>
-    <p class="en">The lecture is "First Program". Slide 2 lists its agenda: eight parts in order. This table reproduces the agenda as the slide writes it, with the slide range each part covers and the section here that teaches it.</p>
+    <p class="ar">المحاضرة اسمها «أول برنامج»، وليها تمانية أجزاء بالترتيب. الجدول ده بيعرض الأجزاء، وجنب كل جزء القسم اللي بيشرحه في الموقع.</p>
+    <p class="en">The lecture is "First Program". Its agenda lists eight parts in order; the table below gives them, with the section that teaches each one.</p>
   </div>
   <table class="tbl">
-    <thead><tr><th>#</th><th>الجزء في الشريحة · Part</th><th>الشرائح</th><th>القسم</th></tr></thead>
+    <thead><tr><th>#</th><th>الجزء · Part</th><th>القسم</th></tr></thead>
     <tbody>
       <tr><td class="num">١</td><td class="ltr">Computer hardware and software</td><td class="num">3–5</td><td class="num">2</td></tr>
       <tr><td class="num">٢</td><td class="ltr">How to write a program?</td><td class="num">6–16</td><td class="num">3</td></tr>
@@ -75,8 +73,8 @@
     </tbody>
   </table>
   <div class="note">
-    <p class="ar">ملاحظة على الترتيب: الأجندة بتحط «بناء أول برنامج» رابع و«الذاكرة» خامس، لكن الشرائح نفسها بتحط الذاكرة (20–25) قبل أول برنامج (31–35). الموقع ماشي على ترتيب الشرائح زي ما هي في الملف، مش على ترتيب الأجندة، عشان مفيش حاجة تتشرح قبل اللي بتبني عليه.</p>
-    <p class="en">On the order: the agenda puts "Building our first program" fourth and "Memory" fifth, but the slides themselves put memory (20–25) before the first program (31–35). This site follows the slide order, so nothing is taught before the part it depends on.</p>
+    <p class="ar">ملاحظة على الترتيب: الأجندة بتحط «بناء أول برنامج» رابع و«الذاكرة» خامس، لكن الذاكرة لازم تيجي الأول: المتغير لازم يكون موجود قبل ما البرنامج يستخدمه. الترتيب هنا ماشي على الاعتماد ده.</p>
+    <p class="en">The agenda puts "Building our first program" fourth and "Memory" fifth, but memory has to come first: a variable must exist before a program uses it. The order here follows that dependency.</p>
   </div>
 </article>
 
@@ -88,7 +86,6 @@
       <p class="h-en">Computer hardware and software</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 3–5</p>
 
   <h4>وحدات الكمبيوتر الخمسة · The five hardware units</h4>
   <figure class="fig">
@@ -131,8 +128,8 @@
       <line x1="572" y1="276" x2="572" y2="214" stroke="var(--muted)" stroke-width="2" marker-end="url(#arw)"/>
     </svg>
     <figcaption>
-      رسم من الشريحة 3 (أعيد رسمه) — المعالج جواه Control Unit و ALU، وكل الوحدات بتتبادل البيانات على الـ Bus.
-      <span class="en">Redrawn from slide 3 — the processor holds the Control Unit and the ALU, and the units exchange data over the Bus.</span>
+      المعالج جواه Control Unit و ALU، وكل الوحدات بتتبادل البيانات على الـ Bus.
+      <span class="en">The processor holds the Control Unit and the ALU, and the units exchange data over the Bus.</span>
     </figcaption>
   </figure>
 
@@ -195,10 +192,10 @@
     </div>
   </div>
   <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> ملاحظة على الشرائح</div>
+    <div class="ct"><span class="ico">◇</span> ملاحظة</div>
     <div class="bi">
-      <p class="ar">الشريحة 5 كاتبة العمليات الحسابية كـ <span class="term">(*, /, +, -)</span> من غير <span class="term">**</span> و <span class="term">//</span>، مع إن الشريحة 30 بتضيفهم. القايمة هنا زي ما هي في الشريحة 5 بالظبط.</p>
-      <p class="en">Slide 5 lists the arithmetic operations as (*, /, +, -) without ** or //, although slide 30 adds them. The list here is reproduced exactly as slide 5 has it.</p>
+      <p class="ar">العمليات الحسابية هنا <span class="term">(*, /, +, -)</span>. الـ <span class="term">**</span> و <span class="term">//</span> بييجوا بعدين، مع قسم التعابير الحسابية.</p>
+      <p class="en">The arithmetic operations are *, /, + and -. The power and floor-division operators come later, with the arithmetic section.</p>
     </div>
   </div>
 </article>
@@ -212,15 +209,14 @@
       <p class="h-en">How to write a program? Algorithms</p>
     </div>
   </div>
-  <p class="sec-slides">Slides 6–16</p>
 
   <h4>١. المطبخ: الوصفة = خوارزمية · The kitchen analogy</h4>
   <p class="bi">
-    <span class="ar">الشرائح بتبدأ من وصفة أومليت عشان توضّح إن الخوارزمية سلسلة خطوات ليها ترتيب، والترتيب مش تفصيلة.</span>
-    <span class="en">The deck starts from an omelette recipe to show that an algorithm is an ordered sequence of steps, and the order is not a detail.</span>
+    <span class="ar">وصفة الأومليت بتوضّح إن الخوارزمية سلسلة خطوات ليها ترتيب، والترتيب مش تفصيلة.</span>
+    <span class="en">An omelette recipe shows that an algorithm is an ordered sequence of steps, and the order is not a detail.</span>
   </p>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 7 · omelette recipe</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">omelette recipe</span></div>
     <pre><code>1. Break 2 eggs in the bowl
 2. Put grains of salt in the bowl
 3. Mix together in the bowl
@@ -232,14 +228,14 @@
       <p class="en">Common between recipes and algorithms: a sequence of steps, and it has an order. Performing step 3 means steps 1 and 2 are complete.</p>
     </div></li>
     <li><div class="bi">
-      <p class="ar">تغيير الترتيب <b>ممكن</b> يخرّب الوصفة — الشرائح بتقول <span class="term">MAY</span> مش <span class="term">always</span>. اللي بيحدد الترتيب هو <b>الاعتماديات</b> (dependencies): كل خطوة بتبني على اللي قبلها.</p>
-      <p class="en">Changing the order MAY ruin it — the deck says MAY, not always. What determines the order is dependencies: each step builds on the previous ones.</p>
+      <p class="ar">تغيير الترتيب <b>ممكن</b> يخرّب الوصفة، و<span class="term">MAY</span> هي الكلمة الصح: مش دايماً. اللي بيحدد الترتيب هو <b>الاعتماديات</b> (dependencies): كل خطوة بتبني على اللي قبلها.</p>
+      <p class="en">Changing the order MAY ruin it, and MAY is the right word: it is not always fatal. What decides the order is dependencies, since each step builds on the ones before it.</p>
     </div></li>
   </ul>
 
   <h4>٢. while و for من المطبخ · Loops, from the kitchen</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 8 · while loop</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">while loop</span></div>
     <pre><code>1. Break 2 eggs in the bowl
 2. Put grains of salt in the bowl
 3. While not well mixed:
@@ -248,7 +244,7 @@
     <div class="code-out">The condition that must remain valid for a while loop to keep iterating</div>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 9 · for loop</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">for loop</span></div>
     <pre><code>1. Repeat 5 times:
       i.  Break 2 eggs in the bowl
       ii. Put grains of salt in the bowl
@@ -260,8 +256,8 @@
   <div class="callout note">
     <div class="ct"><span class="ico">◆</span> الفرق في سطر</div>
     <div class="bi">
-      <p class="ar"><span class="term">while</span> بتكرر طول ما شرط صح، و<span class="term">for</span> بتكرر عدد معروف من المرات. الشريحة بتوضّح الفكرتين بالمطبخ، ومابتكتبش كود Python ليهم في المحاضرة دي.</p>
-      <p class="en">while repeats as long as a condition is valid; for repeats a known number of times. The deck shows both ideas through cooking and does not write Python code for them in this lecture.</p>
+      <p class="ar"><span class="term">while</span> بتكرر طول ما شرط صح، و<span class="term">for</span> بتكرر عدد معروف من المرات. الفكرتين متوضحين هنا بالمطبخ، وكود Python بتاعهم بييجي بعدين.</p>
+      <p class="en">while repeats as long as a condition is valid; for repeats a known number of times. Both are shown here through cooking; the Python code for them comes later.</p>
     </div>
   </div>
 
@@ -307,18 +303,18 @@
       <p class="en">It began as a subject in mathematics: the goal was a single set of directions describing how all problems of a particular type could be solved.</p>
     </div></li>
     <li><div class="bi">
-      <p class="ar"><b>اقتباس الشرائح (Brookshear):</b> «لو مفيش خوارزمية لحل مشكلة، يبقى حل المشكلة دي خارج قدرات الأجهزة.»</p>
-      <p class="en">Quoted from the deck (Brookshear, <i>Computer Science: an overview</i>): "If no algorithm exists for solving a problem, then the solution of that problem lies beyond the capabilities of machines."</p>
+      <p class="ar">زي ما Brookshear بيقول في <i>Computer Science: an overview</i>: «لو مفيش خوارزمية لحل مشكلة، يبقى حل المشكلة دي خارج قدرات الأجهزة.»</p>
+      <p class="en">As Brookshear puts it in <i>Computer Science: an overview</i>: "If no algorithm exists for solving a problem, then the solution of that problem lies beyond the capabilities of machines."</p>
     </div></li>
   </ul>
 
   <h4>٥. التعريف الرسمي — وثلاث كلمات امتحان · The formal definition</h4>
   <p class="bi">
-    <span class="ar">الخوارزمية هي <b>ordered</b> و<b>executable</b> و<b>terminating</b>: خطوات مرتّبة، قابلة للتنفيذ، وعملية بتنتهي. والشرائح بتضيف استثناءات مهمة لكل صفة.</span>
-    <span class="en">An algorithm is an ordered set of executable steps that defines a terminating process: ordered, executable, terminating. The deck adds an important exception to each.</span>
+    <span class="ar">الخوارزمية هي <b>ordered</b> و<b>executable</b> و<b>terminating</b>: خطوات مرتّبة، قابلة للتنفيذ، وعملية بتنتهي. وكل صفة من التلاتة ليها استثناء مهم.</span>
+    <span class="en">An algorithm is an ordered set of executable steps that defines a terminating process: ordered, executable, terminating. Each of the three has an exception worth knowing.</span>
   </p>
   <table class="tbl">
-    <thead><tr><th>الصفة</th><th>المعنى</th><th>الاستثناء اللي في الشرائح</th></tr></thead>
+    <thead><tr><th>الصفة</th><th>المعنى</th><th>الاستثناء</th></tr></thead>
     <tbody>
       <tr><td>Ordered</td><td>الخطوات بتتنفذ بالتسلسل</td><td>الخوارزميات المتوازية (parallel) ليها أكتر من مسار تنفيذ، والـ nondeterministic مش بتلتزم</td></tr>
       <tr><td>Executable</td><td>خطوة ممكن تتعمل فعلاً</td><td>«اعمل ليستة بكل الأعداد الصحيحة الموجبة» — مش executable</td></tr>
@@ -338,23 +334,23 @@
     </div></li>
   </ul>
   <div class="callout deck">
-    <div class="ct"><span class="ico">◇</span> مكان ضعيف في الشرائح</div>
+    <div class="ct"><span class="ico">◇</span> نقطة ناقصة</div>
     <div class="bi">
-      <p class="ar">الشريحة 13 بتعرّف الـ Flowchart وبس — مفيش ولا flowchart واحد مرسوم في المحاضرة كلها. الموقع مش هيخترع رموز من برّه؛ اللي عايز flowchart يرسمه من الـ pseudocode اللي في الشرائح.</p>
-      <p class="en">Slide 13 defines a flowchart and stops there — the deck never draws one. This site does not invent symbol conventions from outside; you can draw one from the pseudocode the deck gives.</p>
+      <p class="ar">الـ Flowchart معرّف هنا وبس، ومفيش ولا flowchart واحد مرسوم. الرسم من الـ pseudocode تمرين مفيد، لأن الـ pseudocode فيه الانتقالات اللي الرسمة هتوضحها.</p>
+      <p class="en">A flowchart is a graphical representation of an algorithm. Drawing one from the pseudocode is a useful exercise; the pseudocode already carries the transitions a flowchart would show.</p>
     </div>
   </div>
 
   <h4>٧. ثلاث أمثلة pseudocode · Three worked examples</h4>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 14 · area of a circle</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">area of a circle</span></div>
     <pre><code>Step 1: Get Radius from user
 Step 2: Set Pi = 3.14
 Step 3: Calculate Area = Pi * Radius * Radius
 Step 4: Print Area</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 15 · Fahrenheit to Celsius</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">Fahrenheit to Celsius</span></div>
     <pre><code>T(°C) = (T(°F) - 32) × 5/9
 
 Step 1: Get Temp in Fahrenheit (F) from user
@@ -362,7 +358,7 @@ Step 2: Calculate C = 5/9 * (F-32)
 Step 3: Print C</code></pre>
   </div>
   <div class="code">
-    <div class="code-bar"><span class="dot"></span><span class="name">slide 16 · X² and X³</span></div>
+    <div class="code-bar"><span class="dot"></span><span class="name">X² and X³</span></div>
     <pre><code>Step 1: Get X from user
 Step 2: Set XSquare = X * X
 Step 3: Set XCube = XSquare * X
@@ -372,7 +368,7 @@ Step 4: Print XSquare, XCube</code></pre>
     <div class="ct"><span class="ico">⚠</span> المصيدة</div>
     <div class="bi">
       <p class="ar">في مثال X² و X³، الخطوة 3 بتستخدم <span class="term">XSquare</span> اللي اتعمل في الخطوة 2 — لو عكستهم، الخطوة هتستخدم حاجة لسه مش موجودة. ده بالظبط معنى dependencies اللي في شريحة 7.</p>
-      <p class="en">In the X²/X³ example, step 3 uses XSquare from step 2 — swap them and a step uses something that does not exist yet. This is exactly the dependency idea from slide 7.</p>
+      <p class="en">In the X²/X³ example, step 3 uses XSquare from step 2. Swap them and a step uses something that does not exist yet, which is the dependency rule again.</p>
     </div>
   </div>
 </article>
