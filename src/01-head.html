@@ -63,8 +63,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 /* ---------- shell ---------- */
 .topbar{
   position:sticky; top:0; z-index:50;
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  background:var(--bg);
   border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top);
 }
@@ -199,6 +198,7 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 .sec{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
   padding:20px; margin-bottom:18px; box-shadow:var(--shadow); scroll-margin-top:132px;
+  content-visibility:auto; contain-intrinsic-size:auto 2400px;
 }
 @media(max-width:939px){.sec{scroll-margin-top:126px}}
 .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
@@ -455,8 +455,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 
 /* sticky action bar on mobile */
 .actionbar{
-  position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  position:sticky;bottom:0;z-index:40;background:var(--bg);
   border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   display:flex;gap:10px;align-items:center;
 }

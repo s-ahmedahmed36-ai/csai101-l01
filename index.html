@@ -63,8 +63,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 /* ---------- shell ---------- */
 .topbar{
   position:sticky; top:0; z-index:50;
-  background:color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  background:var(--bg);
   border-bottom:1px solid var(--line);
   padding-top:env(safe-area-inset-top);
 }
@@ -199,6 +198,7 @@ html[data-theme="dark"] .btn-primary, html[data-theme="auto"] .btn-primary{color
 .sec{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
   padding:20px; margin-bottom:18px; box-shadow:var(--shadow); scroll-margin-top:132px;
+  content-visibility:auto; contain-intrinsic-size:auto 2400px;
 }
 @media(max-width:939px){.sec{scroll-margin-top:126px}}
 .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
@@ -455,8 +455,7 @@ html[data-theme="dark"] .sec-num{color:#06231f}
 
 /* sticky action bar on mobile */
 .actionbar{
-  position:sticky;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  position:sticky;bottom:0;z-index:40;background:var(--bg);
   border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   display:flex;gap:10px;align-items:center;
 }
@@ -4773,7 +4772,7 @@ function answer(idx){
 }
 
 $('#qNext').addEventListener('click',()=>{
-  if(S.i < S.items.length-1){ S.i++; renderQ(); window.scrollTo({top:0,behavior:'smooth'}); }
+  if(S.i < S.items.length-1){ S.i++; renderQ(); window.scrollTo({top:0,behavior:'instant'}); }
   else finish();
 });
 $('#quitBtn').addEventListener('click',()=>{ if(confirm('تخرج من الجلسة؟ الإجابات اللي جاوبتها اتحفظت.')) { S=null; $('#quizRun').style.display='none'; $('#quizHome').style.display='block'; } });
@@ -4830,10 +4829,10 @@ function renderResults(total,right,pct,bySec){
 $('#lenBtns').innerHTML = [25,50,150].map(n=>'<button data-len="'+n+'"><span class="n">'+n+'</span><span class="lbl">سؤال<span class="en">questions</span></span></button>').join('');
 $$('.mode').forEach(b=>b.addEventListener('click',()=>{
   const mode=b.dataset.mode;
-  if(mode==='section'){ $('#secPick').style.display='block'; $('#lenPick').style.display='none'; $('#secPick').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if(mode==='section'){ $('#secPick').style.display='block'; $('#lenPick').style.display='none'; $('#secPick').scrollIntoView({behavior:'instant',block:'center'}); return; }
   if(mode==='wrong'){ const n=QUESTIONS.filter(q=>{const a=STORE.answers[q.id];return a&&a.last==='w';}).length; if(!n){ alert('مفيش أسئلة غلطت فيها لسه. ابدأ بجلسة تدريب.'); return; } buildSession('wrong'); return; }
   if(mode==='full'){ buildSession('full'); return; }
-  $('#lenPick').style.display='block'; $('#secPick').style.display='none'; $('#lenPick').scrollIntoView({behavior:'smooth',block:'center'});
+  $('#lenPick').style.display='block'; $('#secPick').style.display='none'; $('#lenPick').scrollIntoView({behavior:'instant',block:'center'});
 }));
 $('#lenBtns').addEventListener('click',e=>{ const b=e.target.closest('[data-len]'); if(b) buildSession('mixed', null, +b.dataset.len); });
 $('#secBtns').innerHTML = SECTIONS.map(s=>{
