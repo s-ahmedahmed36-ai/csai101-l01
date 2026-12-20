@@ -117,7 +117,8 @@
     VX.beats = beatsOf(s.id);
     VX.steps = buildSteps(VX.beats, s.id);
     VX.capIdx = -1; VX.lastBeat = -1; VX.lastUpto = -1;
-    VX.cues = (CUES[s.id] && CUES[s.id].cues) || null;
+    VX.baseCues = (CUES[s.id] && CUES[s.id].cues) || null;
+    VX.cues = VX.baseCues;
     VX.dur = (CUES[s.id] && CUES[s.id].dur) || estDur(s.id);
     VX.t = 0;
     renderSecHead(s);
@@ -127,6 +128,15 @@
     A.pause();
     A.src = 'audio/' + TRACK + '/' + s.id + '.mp3';
     VX.silent = false;
+    A.onloadedmetadata = () => {
+      if(!isFinite(A.duration) || A.duration <= 0) return;
+      const base = (CUES[s.id] && CUES[s.id].dur) || VX.dur;
+      const k = A.duration / base;
+      if(VX.baseCues && Math.abs(1 - k) > 0.08){
+        VX.cues = VX.baseCues.map(c => ({ ar: c.ar, en: c.en, t0: c.t0 * k, t1: c.t1 * k }));
+      }
+      VX.dur = A.duration;
+    };
     const p = A.play();
     if(p && p.catch) p.catch(() => { VX.silent = true; });
     VX.playing = true;
@@ -173,7 +183,7 @@
       if(ci !== VX.capIdx){
         VX.capIdx = ci;
         const c = VX.cues[ci];
-        $('#vxCapAr').textContent = c ? c.ar : '';
+        $('#vxCapAr').innerHTML = c ? c.ar.replace(/([A-Za-z][A-Za-z0-9_.()]*)/g, '<b class="vx-kw">$1</b>') : '';
         $('#vxCapEn').textContent = c ? (c.en || '') : '';
       }
       const c = VX.cues[VX.capIdx];

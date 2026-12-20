@@ -502,7 +502,7 @@ body.vxing{overflow:hidden}
 .vx-sec .n{font:800 clamp(34px,7vmin,92px)/1 var(--font-en);color:#45d2ba;opacity:.42;letter-spacing:-.03em}
 .vx-sec b{display:block;font:800 clamp(24px,4.2vmin,58px)/1.25 var(--font-ar);color:#fff}
 .vx-sec .en{display:block;margin-top:6px;font:400 clamp(13px,1.7vmin,22px)/1.4 var(--font-en);color:rgba(242,239,231,.5);direction:ltr;text-align:right}
-.vx-h{margin:0 0 18px;font:700 clamp(19px,3vmin,42px)/1.35 var(--font-ar);color:#45d2ba}
+.vx-h{margin:0 0 18px;font:700 clamp(19px,3vmin,42px)/1.35 var(--font-ar);color:#45d2ba;text-wrap:balance}
 .vx-beat{animation:vxIn .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes vxIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .vx-step{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -566,6 +566,33 @@ body.vxing{overflow:hidden}
 }
 @media (max-width:400px){
   .tab{padding:7px 7px;font-size:13px}
+}
+
+/* ---- motion while the narration plays ---- */
+.vx::before{content:'';position:absolute;inset:-20%;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 48% at 72% 18%,rgba(69,210,186,.11),transparent 70%),
+             radial-gradient(46% 38% at 18% 88%,rgba(69,210,186,.07),transparent 70%);
+  animation:vxDrift 26s ease-in-out infinite alternate}
+@keyframes vxDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,2%,0) scale(1.06)}}
+.vx-stage,.vx-cap{position:relative;z-index:1}
+.vx-prog::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to left,transparent 0 calc(12.5% - 1px),rgba(12,14,17,.85) calc(12.5% - 1px) 12.5%)}
+.vx-step{position:relative}
+.vx-step::before{content:'';position:absolute;inset-inline-start:-16px;top:.3em;bottom:.3em;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,#45d2ba,rgba(69,210,186,.15));transform:scaleY(0);transform-origin:top;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1) .12s}
+.vx-step.on::before{transform:scaleY(1)}
+.vx-h{position:relative;padding-bottom:9px}
+.vx-h::after{content:'';position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;border-radius:2px;
+  background:linear-gradient(to left,#45d2ba,rgba(69,210,186,0));animation:vxLine .9s cubic-bezier(.2,.7,.2,1) .15s forwards}
+@keyframes vxLine{to{width:min(140px,32%)}}
+.vx-body .fig svg{animation:vxKen 22s ease-out both}
+@keyframes vxKen{from{transform:scale(1) translateY(0)}to{transform:scale(1.035) translateY(-.7%)}}
+.vx-kw{color:#6ee0cb;font-weight:600}
+.vx-opt.right{animation:vxPop .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes vxPop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  .vx::before,.vx-body .fig svg,.vx-h::after{animation:none}
 }
 
 /* ---------- print overrides ---------- */

@@ -9,7 +9,9 @@ silencedetect and snapping the expected boundary onto the nearest pause.
 """
 import json, os, re, subprocess, sys
 
-track = sys.argv[1] if len(sys.argv) > 1 else 'ar'
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+track = args[0] if args else 'ar'
+proportional = '--proportional' in sys.argv
 root = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(root, 'src', '03-narration.js'), encoding='utf-8').read()
 N = json.loads(src[src.index('{'):src.rindex('}') + 1])
@@ -38,7 +40,7 @@ for sid, lines in N.items():
     for i in range(len(lines) - 1):
         acc += w[i]
         expect.append(D * acc / tot)
-    mids = silences(path)
+    mids = [] if proportional else silences(path)
     bounds = []
     for t in expect:
         cand = [m for m in mids if abs(m - t) <= 3.0]
