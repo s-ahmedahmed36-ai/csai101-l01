@@ -601,6 +601,7 @@ body.vxing{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   .vx::before,.vx-body .fig svg,.vx-h::after{animation:none}
 }
+.tbl td.num{direction:ltr;unicode-bidi:isolate;text-align:center}
 </style>
 </head>
 <body>
@@ -671,9 +672,43 @@ body.vxing{overflow:hidden}
       </p>
 
 <!-- SECTION 1 -->
-<article class="sec" id="s1">
+<article class="sec" id="s0">
   <div class="sec-head">
     <span class="sec-num">1</span>
+    <div>
+      <h2>خطة المحاضرة</h2>
+      <p class="h-en">The lecture plan</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 1–2</p>
+
+  <h4>أجزاء المحاضرة الثمانية · The lecture's eight parts</h4>
+  <div class="bi">
+    <p class="ar">المحاضرة اسمها «أول برنامج». الشريحة اتنين فيها أجندة المحاضرة: ثمانية أجزاء بالترتيب. الجدول ده هو الأجندة زي ما هي مكتوبة في الشريحة، وجنبها الشرائح اللي كل جزء بيغطيها، ورقم القسم اللي بيشرحه في الموقع.</p>
+    <p class="en">The lecture is "First Program". Slide 2 lists its agenda: eight parts in order. This table reproduces the agenda as the slide writes it, with the slide range each part covers and the section here that teaches it.</p>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>الجزء في الشريحة · Part</th><th>الشرائح</th><th>القسم</th></tr></thead>
+    <tbody>
+      <tr><td class="num">١</td><td class="ltr">Computer hardware and software</td><td class="num">3–5</td><td class="num">2</td></tr>
+      <tr><td class="num">٢</td><td class="ltr">How to write a program?</td><td class="num">6–16</td><td class="num">3</td></tr>
+      <tr><td class="num">٣</td><td class="ltr">Substitution in mathematics &amp; programming</td><td class="num">17–19</td><td class="num">4</td></tr>
+      <tr><td class="num">٤</td><td class="ltr">Memory</td><td class="num">20–25</td><td class="num">5</td></tr>
+      <tr><td class="num">٥</td><td class="ltr">Getting input / Displaying output</td><td class="num">26–29</td><td class="num">6</td></tr>
+      <tr><td class="num">٦</td><td class="ltr">Arithmetic expressions</td><td class="num">30</td><td class="num">7</td></tr>
+      <tr><td class="num">٧</td><td class="ltr">Building our first program</td><td class="num">31–35</td><td class="num">8</td></tr>
+      <tr><td class="num">٨</td><td class="ltr">Sample programs</td><td class="num">36–39</td><td class="num">9</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <p class="ar">ملاحظة على الترتيب: الأجندة بتحط «بناء أول برنامج» رابع و«الذاكرة» خامس، لكن الشرائح نفسها بتحط الذاكرة (20–25) قبل أول برنامج (31–35). الموقع ماشي على ترتيب الشرائح زي ما هي في الملف، مش على ترتيب الأجندة، عشان مفيش حاجة تتشرح قبل اللي بتبني عليه.</p>
+    <p class="en">On the order: the agenda puts "Building our first program" fourth and "Memory" fifth, but the slides themselves put memory (20–25) before the first program (31–35). This site follows the slide order, so nothing is taught before the part it depends on.</p>
+  </div>
+</article>
+
+<article class="sec" id="s1">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
     <div>
       <h2>الهاردوير والسوفتوير</h2>
       <p class="h-en">Computer hardware and software</p>
@@ -797,7 +832,7 @@ body.vxing{overflow:hidden}
 <!-- SECTION 2 -->
 <article class="sec" id="s2">
   <div class="sec-head">
-    <span class="sec-num">2</span>
+    <span class="sec-num">3</span>
     <div>
       <h2>إزاي تكتب برنامج؟ الخوارزميات</h2>
       <p class="h-en">How to write a program? Algorithms</p>
@@ -971,7 +1006,7 @@ Step 4: Print XSquare, XCube</code></pre>
 <!-- SECTION 3 -->
 <article class="sec" id="s3">
   <div class="sec-head">
-    <span class="sec-num">3</span>
+    <span class="sec-num">4</span>
     <div>
       <h2>التعويض في الرياضيات والبرمجة</h2>
       <p class="h-en">Substitution in mathematics &amp; programming</p>
@@ -1043,7 +1078,7 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
 <!-- SECTION 4 -->
 <article class="sec" id="s4">
   <div class="sec-head">
-    <span class="sec-num">4</span>
+    <span class="sec-num">5</span>
     <div>
       <h2>الذاكرة والمتغيرات وأنواع البيانات</h2>
       <p class="h-en">Memory, variables and types</p>
@@ -1157,7 +1192,7 @@ str(4.2)            # '4.2'
 <!-- SECTION 5 -->
 <article class="sec" id="s5">
   <div class="sec-head">
-    <span class="sec-num">5</span>
+    <span class="sec-num">6</span>
     <div>
       <h2>الإدخال والإخراج</h2>
       <p class="h-en">Getting input / displaying output</p>
@@ -1220,7 +1255,7 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
 <!-- SECTION 6 -->
 <article class="sec" id="s6">
   <div class="sec-head">
-    <span class="sec-num">6</span>
+    <span class="sec-num">7</span>
     <div>
       <h2>التعابير الحسابية</h2>
       <p class="h-en">Arithmetic expressions</p>
@@ -1271,7 +1306,7 @@ b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
 <!-- SECTION 7 -->
 <article class="sec" id="s7">
   <div class="sec-head">
-    <span class="sec-num">7</span>
+    <span class="sec-num">8</span>
     <div>
       <h2>أول برنامج: مساحة المستطيل والدائرة</h2>
       <p class="h-en">Building our first program</p>
@@ -1341,7 +1376,7 @@ print(area)</code></pre>
 <!-- SECTION 8 -->
 <article class="sec" id="s8">
   <div class="sec-head">
-    <span class="sec-num">8</span>
+    <span class="sec-num">9</span>
     <div>
       <h2>برامج نموذجية: الأتوبيسات والدرزن</h2>
       <p class="h-en">Sample programs</p>
@@ -1682,6 +1717,13 @@ print(r)</code></pre>
 <script>
 /* Narration scripts — one track per section, Egyptian colloquial, written to be spoken slowly and to leave nothing unexplained. */
 const NARRATION = {
+ "s0": [
+  "قبل ما نبدأ في أي حاجة، خلينا نشوف المحاضرة كلها من فوق.",
+  "المحاضرة اسمها أول برنامج، والشريحة اتنين فيها أجندتها: تمانية أجزاء بالترتيب.",
+  "هاردوير وسوفتوير، وإزاي تكتب برنامج، والتعويض، والذاكرة، والإدخال والإخراج، والتعابير الحسابية، وأول برنامج، وبرامج نموذجية.",
+  "وكل جزء من دول ليه قسم في الموقع، ومكتوب جنبه أرقام الشرائح اللي جاي منها.",
+  "وحاجة صغيرة بس مهمة: الأجندة بتحط بناء أول برنامج قبل الذاكرة، لكن الشرائح نفسها بتحط الذاكرة الأول. الموقع ماشي على ترتيب الشرائح زي ما هي في الملف."
+ ],
  "s1": [
   "بص، خلينا نبدأ من أول حاجة، ومن غير أي كلام كبير.",
   "الكمبيوتر ده جهاز، بس مش جهاز واحد، ده خمس وحدات شغالة مع بعض.",
@@ -1868,57 +1910,64 @@ const NARRATION = {
 <script>
 const SECTIONS = [
  {
-  "id": "s1",
+  "id": "s0",
   "n": 1,
+  "ar": "خطة المحاضرة",
+  "en": "The lecture plan",
+  "slides": "1–2"
+ },
+ {
+  "id": "s1",
+  "n": 2,
   "ar": "الهاردوير والسوفتوير",
   "en": "Hardware & software",
   "slides": "3–5"
  },
  {
   "id": "s2",
-  "n": 2,
+  "n": 3,
   "ar": "الخوارزميات وإزاي تكتب برنامج",
   "en": "Algorithms: how to write a program",
   "slides": "6–16"
  },
  {
   "id": "s3",
-  "n": 3,
+  "n": 4,
   "ar": "التعويض",
   "en": "Substitution",
   "slides": "17–19"
  },
  {
   "id": "s4",
-  "n": 4,
+  "n": 5,
   "ar": "الذاكرة والمتغيرات والأنواع",
   "en": "Memory, variables, types",
   "slides": "20–25"
  },
  {
   "id": "s5",
-  "n": 5,
+  "n": 6,
   "ar": "الإدخال والإخراج",
   "en": "Input and output",
   "slides": "26–29"
  },
  {
   "id": "s6",
-  "n": 6,
+  "n": 7,
   "ar": "التعابير الحسابية",
   "en": "Arithmetic expressions",
   "slides": "30"
  },
  {
   "id": "s7",
-  "n": 7,
+  "n": 8,
   "ar": "أول برنامج",
   "en": "First program",
   "slides": "31–35"
  },
  {
   "id": "s8",
-  "n": 8,
+  "n": 9,
   "ar": "برامج نموذجية",
   "en": "Sample programs",
   "slides": "36–39"

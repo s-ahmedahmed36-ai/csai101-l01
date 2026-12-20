@@ -1,57 +1,64 @@
 <script>
 const SECTIONS = [
  {
-  "id": "s1",
+  "id": "s0",
   "n": 1,
+  "ar": "خطة المحاضرة",
+  "en": "The lecture plan",
+  "slides": "1–2"
+ },
+ {
+  "id": "s1",
+  "n": 2,
   "ar": "الهاردوير والسوفتوير",
   "en": "Hardware & software",
   "slides": "3–5"
  },
  {
   "id": "s2",
-  "n": 2,
+  "n": 3,
   "ar": "الخوارزميات وإزاي تكتب برنامج",
   "en": "Algorithms: how to write a program",
   "slides": "6–16"
  },
  {
   "id": "s3",
-  "n": 3,
+  "n": 4,
   "ar": "التعويض",
   "en": "Substitution",
   "slides": "17–19"
  },
  {
   "id": "s4",
-  "n": 4,
+  "n": 5,
   "ar": "الذاكرة والمتغيرات والأنواع",
   "en": "Memory, variables, types",
   "slides": "20–25"
  },
  {
   "id": "s5",
-  "n": 5,
+  "n": 6,
   "ar": "الإدخال والإخراج",
   "en": "Input and output",
   "slides": "26–29"
  },
  {
   "id": "s6",
-  "n": 6,
+  "n": 7,
   "ar": "التعابير الحسابية",
   "en": "Arithmetic expressions",
   "slides": "30"
  },
  {
   "id": "s7",
-  "n": 7,
+  "n": 8,
   "ar": "أول برنامج",
   "en": "First program",
   "slides": "31–35"
  },
  {
   "id": "s8",
-  "n": 8,
+  "n": 9,
   "ar": "برامج نموذجية",
   "en": "Sample programs",
   "slides": "36–39"

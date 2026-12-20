@@ -594,6 +594,7 @@ body.vxing{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   .vx::before,.vx-body .fig svg,.vx-h::after{animation:none}
 }
+.tbl td.num{direction:ltr;unicode-bidi:isolate;text-align:center}
 
 /* ---------- print overrides ---------- */
 @page { size: A4; margin: 15mm 13mm 16mm; }
@@ -714,7 +715,7 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
 <section class="toc">
   <h1>المحتويات</h1>
   <p class="lead">الدليل ده مبني بالكامل على شرائح المحاضرة الأولى: الأقسام، النقاط، الكود زي ما هو في الشرائح، المصايد، وبعدها الـ١٥٠ سؤال بأجوبتهم وشرحهم، وفي الآخر معجم المصطلحات. كل نقطة مربوطة برقم الشريحة اللي جاية منها.</p>
-  <table class="toc-t"><tr><td class="tc-n">1</td><td class="tc-t">الهاردوير والسوفتوير<br><span>Hardware &amp; software</span></td><td class="tc-p">slides 3–5</td><td class="tc-p">16 سؤال</td></tr><tr><td class="tc-n">2</td><td class="tc-t">الخوارزميات وإزاي تكتب برنامج<br><span>Algorithms: how to write a program</span></td><td class="tc-p">slides 6–16</td><td class="tc-p">30 سؤال</td></tr><tr><td class="tc-n">3</td><td class="tc-t">التعويض<br><span>Substitution</span></td><td class="tc-p">slides 17–19</td><td class="tc-p">18 سؤال</td></tr><tr><td class="tc-n">4</td><td class="tc-t">الذاكرة والمتغيرات والأنواع<br><span>Memory, variables, types</span></td><td class="tc-p">slides 20–25</td><td class="tc-p">26 سؤال</td></tr><tr><td class="tc-n">5</td><td class="tc-t">الإدخال والإخراج<br><span>Input and output</span></td><td class="tc-p">slides 26–29</td><td class="tc-p">18 سؤال</td></tr><tr><td class="tc-n">6</td><td class="tc-t">التعابير الحسابية<br><span>Arithmetic expressions</span></td><td class="tc-p">slides 30</td><td class="tc-p">14 سؤال</td></tr><tr><td class="tc-n">7</td><td class="tc-t">أول برنامج<br><span>First program</span></td><td class="tc-p">slides 31–35</td><td class="tc-p">16 سؤال</td></tr><tr><td class="tc-n">8</td><td class="tc-t">برامج نموذجية<br><span>Sample programs</span></td><td class="tc-p">slides 36–39</td><td class="tc-p">12 سؤال</td></tr></table>
+  <table class="toc-t"><tr><td class="tc-n">1</td><td class="tc-t">خطة المحاضرة<br><span>The lecture plan</span></td><td class="tc-p">slides 1–2</td><td class="tc-p">0 سؤال</td></tr><tr><td class="tc-n">2</td><td class="tc-t">الهاردوير والسوفتوير<br><span>Hardware &amp; software</span></td><td class="tc-p">slides 3–5</td><td class="tc-p">16 سؤال</td></tr><tr><td class="tc-n">3</td><td class="tc-t">الخوارزميات وإزاي تكتب برنامج<br><span>Algorithms: how to write a program</span></td><td class="tc-p">slides 6–16</td><td class="tc-p">30 سؤال</td></tr><tr><td class="tc-n">4</td><td class="tc-t">التعويض<br><span>Substitution</span></td><td class="tc-p">slides 17–19</td><td class="tc-p">18 سؤال</td></tr><tr><td class="tc-n">5</td><td class="tc-t">الذاكرة والمتغيرات والأنواع<br><span>Memory, variables, types</span></td><td class="tc-p">slides 20–25</td><td class="tc-p">26 سؤال</td></tr><tr><td class="tc-n">6</td><td class="tc-t">الإدخال والإخراج<br><span>Input and output</span></td><td class="tc-p">slides 26–29</td><td class="tc-p">18 سؤال</td></tr><tr><td class="tc-n">7</td><td class="tc-t">التعابير الحسابية<br><span>Arithmetic expressions</span></td><td class="tc-p">slides 30</td><td class="tc-p">14 سؤال</td></tr><tr><td class="tc-n">8</td><td class="tc-t">أول برنامج<br><span>First program</span></td><td class="tc-p">slides 31–35</td><td class="tc-p">16 سؤال</td></tr><tr><td class="tc-n">9</td><td class="tc-t">برامج نموذجية<br><span>Sample programs</span></td><td class="tc-p">slides 36–39</td><td class="tc-p">12 سؤال</td></tr></table>
   <p class="toc-note">
     ملاحظة: الشرائح بتكتب علامات التنصيص بشكل مطبعي ‘ ’؛ الكود هنا مكتوب بعلامات عادية عشان يشتغل لو نسخته. وقايمة العمليات في الشريحة 30 مافيهاش %، مع إن الشريحة 39 بتستخدمه — الاتنين متسجلين في قسم «ملاحظات على الشرائح».
     <br><span class="rtl-note" dir="ltr" style="display:block;text-align:left;font-family:var(--font-en);margin-top:2mm">The slides use typographic quotes; the code here uses straight quotes so it runs. Slide 30's operator list omits %, which slide 39 uses.</span>
@@ -724,9 +725,42 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
 <section class="p-sec"><h2 class="ph">المحاضرة<span class="ph-en">The lecture, section by section</span></h2>
 <p class="ph-sub">كل الأقسام، النقاط، الرسومات، الكود والمصايد — من الشرائح 3 إلى 39.</p></section>
 
-<article class="sec" id="s1">
+<article class="sec" id="s0">
   <div class="sec-head">
     <span class="sec-num">1</span>
+    <div>
+      <h2>خطة المحاضرة</h2>
+      <p class="h-en">The lecture plan</p>
+    </div>
+  </div>
+  <p class="sec-slides">Slides 1–2</p>
+
+  <h4>أجزاء المحاضرة الثمانية · The lecture's eight parts</h4>
+  <div class="bi">
+    <p class="ar">المحاضرة اسمها «أول برنامج». الشريحة اتنين فيها أجندة المحاضرة: ثمانية أجزاء بالترتيب. الجدول ده هو الأجندة زي ما هي مكتوبة في الشريحة، وجنبها الشرائح اللي كل جزء بيغطيها، ورقم القسم اللي بيشرحه في الموقع.</p>
+    <p class="en">The lecture is "First Program". Slide 2 lists its agenda: eight parts in order. This table reproduces the agenda as the slide writes it, with the slide range each part covers and the section here that teaches it.</p>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>#</th><th>الجزء في الشريحة · Part</th><th>الشرائح</th><th>القسم</th></tr></thead>
+    <tbody>
+      <tr><td class="num">١</td><td class="ltr">Computer hardware and software</td><td class="num">3–5</td><td class="num">2</td></tr>
+      <tr><td class="num">٢</td><td class="ltr">How to write a program?</td><td class="num">6–16</td><td class="num">3</td></tr>
+      <tr><td class="num">٣</td><td class="ltr">Substitution in mathematics &amp; programming</td><td class="num">17–19</td><td class="num">4</td></tr>
+      <tr><td class="num">٤</td><td class="ltr">Memory</td><td class="num">20–25</td><td class="num">5</td></tr>
+      <tr><td class="num">٥</td><td class="ltr">Getting input / Displaying output</td><td class="num">26–29</td><td class="num">6</td></tr>
+      <tr><td class="num">٦</td><td class="ltr">Arithmetic expressions</td><td class="num">30</td><td class="num">7</td></tr>
+      <tr><td class="num">٧</td><td class="ltr">Building our first program</td><td class="num">31–35</td><td class="num">8</td></tr>
+      <tr><td class="num">٨</td><td class="ltr">Sample programs</td><td class="num">36–39</td><td class="num">9</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <p class="ar">ملاحظة على الترتيب: الأجندة بتحط «بناء أول برنامج» رابع و«الذاكرة» خامس، لكن الشرائح نفسها بتحط الذاكرة (20–25) قبل أول برنامج (31–35). الموقع ماشي على ترتيب الشرائح زي ما هي في الملف، مش على ترتيب الأجندة، عشان مفيش حاجة تتشرح قبل اللي بتبني عليه.</p>
+    <p class="en">On the order: the agenda puts "Building our first program" fourth and "Memory" fifth, but the slides themselves put memory (20–25) before the first program (31–35). This site follows the slide order, so nothing is taught before the part it depends on.</p>
+  </div>
+</article>
+<article class="sec" id="s1">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
     <div>
       <h2>الهاردوير والسوفتوير</h2>
       <p class="h-en">Computer hardware and software</p>
@@ -848,7 +882,7 @@ table.gt td{padding:2.2mm 0;border-bottom:0.4pt solid #e6e1d6;vertical-align:top
 </article>
 <article class="sec" id="s2">
   <div class="sec-head">
-    <span class="sec-num">2</span>
+    <span class="sec-num">3</span>
     <div>
       <h2>إزاي تكتب برنامج؟ الخوارزميات</h2>
       <p class="h-en">How to write a program? Algorithms</p>
@@ -1020,7 +1054,7 @@ Step 4: Print XSquare, XCube</code></pre>
 </article>
 <article class="sec" id="s3">
   <div class="sec-head">
-    <span class="sec-num">3</span>
+    <span class="sec-num">4</span>
     <div>
       <h2>التعويض في الرياضيات والبرمجة</h2>
       <p class="h-en">Substitution in mathematics &amp; programming</p>
@@ -1090,7 +1124,7 @@ y = math.cos(math.exp(x/2-2)*math.pi)/math.sin(math.pi/2)</code></pre>
 </article>
 <article class="sec" id="s4">
   <div class="sec-head">
-    <span class="sec-num">4</span>
+    <span class="sec-num">5</span>
     <div>
       <h2>الذاكرة والمتغيرات وأنواع البيانات</h2>
       <p class="h-en">Memory, variables and types</p>
@@ -1202,7 +1236,7 @@ str(4.2)            # '4.2'
 </article>
 <article class="sec" id="s5">
   <div class="sec-head">
-    <span class="sec-num">5</span>
+    <span class="sec-num">6</span>
     <div>
       <h2>الإدخال والإخراج</h2>
       <p class="h-en">Getting input / displaying output</p>
@@ -1263,7 +1297,7 @@ print('Height =', h, 'and area =', a)   # Height = 5 and area = 102</code></pre>
 </article>
 <article class="sec" id="s6">
   <div class="sec-head">
-    <span class="sec-num">6</span>
+    <span class="sec-num">7</span>
     <div>
       <h2>التعابير الحسابية</h2>
       <p class="h-en">Arithmetic expressions</p>
@@ -1312,7 +1346,7 @@ b = 6.5 + 4/2         = 6.5 + 2.0     = 8.5</div>
 </article>
 <article class="sec" id="s7">
   <div class="sec-head">
-    <span class="sec-num">7</span>
+    <span class="sec-num">8</span>
     <div>
       <h2>أول برنامج: مساحة المستطيل والدائرة</h2>
       <p class="h-en">Building our first program</p>
@@ -1380,7 +1414,7 @@ print(area)</code></pre>
 </article>
 <article class="sec" id="s8">
   <div class="sec-head">
-    <span class="sec-num">8</span>
+    <span class="sec-num">9</span>
     <div>
       <h2>برامج نموذجية: الأتوبيسات والدرزن</h2>
       <p class="h-en">Sample programs</p>
@@ -1491,7 +1525,9 @@ print(r)</code></pre>
 
 <section class="p-sec"><h2 class="ph">الأسئلة والأجوبة<span class="ph-en">150 questions with answers</span></h2>
 <p class="ph-sub">الإجابة الصح معلمة بـ ✓، وتحتها شرح مختصر والشريحة اللي السؤال جاي منها.</p></section>
-<section class="p-sec"><h2 class="ph">1. الهاردوير والسوفتوير <span class="ph-en">Hardware &amp; software</span></h2>
+<section class="p-sec"><h2 class="ph">1. خطة المحاضرة <span class="ph-en">The lecture plan</span></h2>
+  <p class="ph-sub">0 سؤال · slides 1–2</p></section>
+<section class="p-sec"><h2 class="ph">2. الهاردوير والسوفتوير <span class="ph-en">Hardware &amp; software</span></h2>
   <p class="ph-sub">16 سؤال · slides 3–5</p><div class="pq">
   <div class="pq-h"><span class="pq-n">1</span><span class="pq-meta">الهاردوير والسوفتوير · slide 4</span></div>
   <p class="pq-q">إيه الوحدة اللي بتنسّق عمل كل الوحدات التانية، وتبعت إشارات التحكم، وتحس بحالتها؟</p>
@@ -1620,7 +1656,7 @@ print(r)</code></pre>
   <p class="pq-w">الشريحة 4 بتقول «stores programs and data». والذاكرة وحدة مستقلة، مش جزء من الـ ALU.</p>
   <p class="pq-w e">Slide 4 says "stores programs and data". Memory is its own unit, not part of the ALU.</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">2. الخوارزميات وإزاي تكتب برنامج <span class="ph-en">Algorithms: how to write a program</span></h2>
+<section class="p-sec"><h2 class="ph">3. الخوارزميات وإزاي تكتب برنامج <span class="ph-en">Algorithms: how to write a program</span></h2>
   <p class="ph-sub">30 سؤال · slides 6–16</p><div class="pq">
   <div class="pq-h"><span class="pq-n">17</span><span class="pq-meta">الخوارزميات وإزاي تكتب برنامج · slide 10</span></div>
   <p class="pq-q">إيه الترتيب الصح للخطوات الأربعة لكتابة برنامج؟</p>
@@ -1861,7 +1897,7 @@ print(r)</code></pre>
   <p class="pq-w">الشريحة 7 بتقول المشترك: sequence of steps، وليه ترتيب، والترتيب بيتحدد بالاعتماديات.</p>
   <p class="pq-w e">Slide 7 states the common ground: a sequence of steps, with an order, and dependencies determine that order.</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">3. التعويض <span class="ph-en">Substitution</span></h2>
+<section class="p-sec"><h2 class="ph">4. التعويض <span class="ph-en">Substitution</span></h2>
   <p class="ph-sub">18 سؤال · slides 17–19</p><div class="pq">
   <div class="pq-h"><span class="pq-n">47</span><span class="pq-meta">التعويض · slide 17</span></div>
   <p class="pq-q">ليه الشرائح بتقول إن السوفتوير بيتبع نفس مفاهيم تقييم التعابير الرياضية؟</p>
@@ -2006,7 +2042,7 @@ print(r)</code></pre>
   <p class="pq-w">الشريحة بتستبدل e بـ 2.7182 وبعدها بتحسب 2.7182² = 7.38. الناتج النهائي هو 7.38.</p>
   <p class="pq-w e">The slide replaces e with 2.7182 and then computes 2.7182² = 7.38. The final answer is 7.38.</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">4. الذاكرة والمتغيرات والأنواع <span class="ph-en">Memory, variables, types</span></h2>
+<section class="p-sec"><h2 class="ph">5. الذاكرة والمتغيرات والأنواع <span class="ph-en">Memory, variables, types</span></h2>
   <p class="ph-sub">26 سؤال · slides 20–25</p><div class="pq">
   <div class="pq-h"><span class="pq-n">65</span><span class="pq-meta">الذاكرة والمتغيرات والأنواع · slide 20</span></div>
   <p class="pq-q">الذاكرة بتتقسم لإيه؟</p>
@@ -2215,7 +2251,7 @@ print(r)</code></pre>
   <p class="pq-w">الشريحة 20: «Software programs use letters and numbers to name the memory location» — الاسم عنوان مقروء، والقيمة جوه المكان.</p>
   <p class="pq-w e">Slide 20: "Software programs use letters and numbers to name the memory location" — the name is a readable address; the value sits inside the location.</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">5. الإدخال والإخراج <span class="ph-en">Input and output</span></h2>
+<section class="p-sec"><h2 class="ph">6. الإدخال والإخراج <span class="ph-en">Input and output</span></h2>
   <p class="ph-sub">18 سؤال · slides 26–29</p><div class="pq">
   <div class="pq-h"><span class="pq-n">91</span><span class="pq-meta">الإدخال والإخراج · slide 26</span></div>
   <p class="pq-q">لو المستخدم كتب 5 في <span class="term">input()</span>، إيه نوع القيمة اللي بترجع؟</p>
@@ -2360,7 +2396,7 @@ print(r)</code></pre>
   <p class="pq-w">الشريحة 29 بتعرض الاتنين بنفس الناتج: المسافة مرة جاية من النص، ومرة من الفاصلة.</p>
   <p class="pq-w e">Slide 29 shows both with the same output: the space comes from the string in one case and from the comma in the other.</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">6. التعابير الحسابية <span class="ph-en">Arithmetic expressions</span></h2>
+<section class="p-sec"><h2 class="ph">7. التعابير الحسابية <span class="ph-en">Arithmetic expressions</span></h2>
   <p class="ph-sub">14 سؤال · slides 30</p><div class="pq">
   <div class="pq-h"><span class="pq-n">109</span><span class="pq-meta">التعابير الحسابية · slide 30</span></div>
   <p class="pq-q"><span class="term">**</span> في Python معناها إيه؟</p>
@@ -2473,7 +2509,7 @@ print(r)</code></pre>
   <p class="pq-w">3+2 = 5، و5/5 = 1.0 (والـ / بترجع float).</p>
   <p class="pq-w e">3+2 = 5, and 5/5 = 1.0 (and / returns a float).</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">7. أول برنامج <span class="ph-en">First program</span></h2>
+<section class="p-sec"><h2 class="ph">8. أول برنامج <span class="ph-en">First program</span></h2>
   <p class="ph-sub">16 سؤال · slides 31–35</p><div class="pq">
   <div class="pq-h"><span class="pq-n">123</span><span class="pq-meta">أول برنامج · slide 32</span></div>
   <p class="pq-q">في خوارزمية مساحة المستطيل، إيه ترتيب الخطوات؟</p>
@@ -2602,7 +2638,7 @@ print(r)</code></pre>
   <p class="pq-w">π × 1² = π ≈ 3.14159 — نفس العلاقة area = math.pi*r**2.</p>
   <p class="pq-w e">π × 1² = π ≈ 3.14159 — the same relationship, area = math.pi*r**2.</p>
 </div></section>
-<section class="p-sec"><h2 class="ph">8. برامج نموذجية <span class="ph-en">Sample programs</span></h2>
+<section class="p-sec"><h2 class="ph">9. برامج نموذجية <span class="ph-en">Sample programs</span></h2>
   <p class="ph-sub">12 سؤال · slides 36–39</p><div class="pq">
   <div class="pq-h"><span class="pq-n">139</span><span class="pq-meta">برامج نموذجية · slide 36</span></div>
   <p class="pq-q">خوارزمية عدد الأتوبيسات بتبدأ إزاي؟</p>
