@@ -623,17 +623,11 @@ body.vxing{overflow:hidden}
 .cover-photo.portrait::after{display:none}
 .cover-photo.portrait img{
   object-position:50% 16%;
-  filter:grayscale(1) contrast(1.12) brightness(1.01);
 }
-.cover-photo.portrait .tone{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(158deg,#0b6b5f 0%,#14413d 46%,#121417 100%);
-  mix-blend-mode:color;opacity:.72;
-}
+.cover-photo.portrait .tone{display:none}
 .cover-photo.portrait .vignette{
   position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 12%,transparent 42%,rgba(8,14,13,.42) 100%),
-             linear-gradient(180deg,transparent 62%,rgba(8,14,13,.72) 100%);
+  background:linear-gradient(180deg,transparent 66%,rgba(8,14,13,.62) 100%);
 }
 .cover-photo.portrait .cover-cap{
   inset-inline:16px;bottom:16px;display:flex;flex-direction:column;gap:2px;
@@ -648,7 +642,7 @@ body.vxing{overflow:hidden}
 @media(max-width:819px){.cover-photo.portrait{aspect-ratio:1/1;max-height:none}}
 .cover-photo.portrait::before{
   content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), inset 0 0 60px rgba(8,20,18,.35);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
 }
 </style>
 </head>
