@@ -260,7 +260,6 @@
     VX.totalDur = SECTIONS.reduce((a, s) => a + ((CUES[s.id] && CUES[s.id].dur) || estDur(s.id)), 0);
     const el = $('#vx'); el.hidden = false; el.setAttribute('aria-hidden', 'false');
     document.body.classList.add('vxing');
-    if(!from) return showTitle();
     startSection(from || 0);
   }
 
